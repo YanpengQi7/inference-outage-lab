@@ -1,0 +1,421 @@
+{"started": 1797974677.988226, "url": "http://127.0.0.1:4100", "key": "sk-local-test", "model": "m", "rate": 7.0, "seconds": 60.0, "max_tokens": 200, "timeout": 30, "out": "results/load7-kill-timeout-1.jsonl"}
+{"n": 0, "sent": 0.0, "status": 200, "tokens": 200, "ttft": 0.189, "max_gap": 0.011, "seconds": 1.06, "result": "ok"}
+{"n": 1, "sent": 0.148, "status": 200, "tokens": 200, "ttft": 0.038, "max_gap": 0.011, "seconds": 0.899, "result": "ok"}
+{"n": 2, "sent": 0.288, "status": 200, "tokens": 200, "ttft": 0.028, "max_gap": 0.018, "seconds": 0.906, "result": "ok"}
+{"n": 3, "sent": 0.432, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.015, "seconds": 0.924, "result": "ok"}
+{"n": 4, "sent": 0.577, "status": 200, "tokens": 200, "ttft": 0.04, "max_gap": 0.015, "seconds": 0.955, "result": "ok"}
+{"n": 5, "sent": 0.715, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.014, "seconds": 0.95, "result": "ok"}
+{"n": 6, "sent": 0.86, "status": 200, "tokens": 200, "ttft": 0.037, "max_gap": 0.019, "seconds": 0.961, "result": "ok"}
+{"n": 7, "sent": 1.002, "status": 200, "tokens": 200, "ttft": 0.067, "max_gap": 0.013, "seconds": 0.961, "result": "ok"}
+{"n": 8, "sent": 1.144, "status": 200, "tokens": 200, "ttft": 0.05, "max_gap": 0.014, "seconds": 0.955, "result": "ok"}
+{"n": 9, "sent": 1.29, "status": 200, "tokens": 200, "ttft": 0.075, "max_gap": 0.012, "seconds": 0.995, "result": "ok"}
+{"n": 10, "sent": 1.431, "status": 200, "tokens": 200, "ttft": 0.032, "max_gap": 0.011, "seconds": 0.958, "result": "ok"}
+{"n": 11, "sent": 1.574, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.014, "seconds": 0.949, "result": "ok"}
+{"n": 12, "sent": 1.715, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.012, "seconds": 0.955, "result": "ok"}
+{"n": 13, "sent": 1.862, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.012, "seconds": 0.95, "result": "ok"}
+{"n": 14, "sent": 2.001, "status": 200, "tokens": 200, "ttft": 0.033, "max_gap": 0.01, "seconds": 0.946, "result": "ok"}
+{"n": 15, "sent": 2.144, "status": 200, "tokens": 200, "ttft": 0.032, "max_gap": 0.013, "seconds": 0.942, "result": "ok"}
+{"n": 16, "sent": 2.286, "status": 200, "tokens": 200, "ttft": 0.04, "max_gap": 0.016, "seconds": 0.949, "result": "ok"}
+{"n": 17, "sent": 2.43, "status": 200, "tokens": 200, "ttft": 0.249, "max_gap": 0.014, "seconds": 1.17, "result": "ok"}
+{"n": 18, "sent": 2.573, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.011, "seconds": 0.948, "result": "ok"}
+{"n": 19, "sent": 2.719, "status": 200, "tokens": 200, "ttft": 0.102, "max_gap": 0.017, "seconds": 1.024, "result": "ok"}
+{"n": 20, "sent": 2.859, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.012, "seconds": 0.955, "result": "ok"}
+{"n": 21, "sent": 3.003, "status": 200, "tokens": 200, "ttft": 0.092, "max_gap": 0.011, "seconds": 1.032, "result": "ok"}
+{"n": 22, "sent": 3.143, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.011, "seconds": 0.973, "result": "ok"}
+{"n": 23, "sent": 3.291, "status": 200, "tokens": 200, "ttft": 0.037, "max_gap": 0.011, "seconds": 0.975, "result": "ok"}
+{"n": 24, "sent": 3.432, "status": 200, "tokens": 200, "ttft": 0.037, "max_gap": 0.011, "seconds": 0.983, "result": "ok"}
+{"n": 25, "sent": 3.572, "status": 200, "tokens": 200, "ttft": 0.039, "max_gap": 0.012, "seconds": 0.979, "result": "ok"}
+{"n": 26, "sent": 3.716, "status": 200, "tokens": 200, "ttft": 0.038, "max_gap": 0.012, "seconds": 0.992, "result": "ok"}
+{"n": 27, "sent": 3.861, "status": 200, "tokens": 200, "ttft": 0.033, "max_gap": 0.013, "seconds": 1.0, "result": "ok"}
+{"n": 28, "sent": 4.002, "status": 200, "tokens": 200, "ttft": 0.043, "max_gap": 0.013, "seconds": 1.005, "result": "ok"}
+{"n": 29, "sent": 4.146, "status": 200, "tokens": 200, "ttft": 0.03, "max_gap": 0.012, "seconds": 1.005, "result": "ok"}
+{"n": 30, "sent": 4.286, "status": 200, "tokens": 200, "ttft": 0.141, "max_gap": 0.011, "seconds": 1.115, "result": "ok"}
+{"n": 31, "sent": 4.429, "status": 200, "tokens": 200, "ttft": 0.135, "max_gap": 0.011, "seconds": 1.11, "result": "ok"}
+{"n": 32, "sent": 4.572, "status": 200, "tokens": 200, "ttft": 0.038, "max_gap": 0.012, "seconds": 1.039, "result": "ok"}
+{"n": 33, "sent": 4.715, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.023, "seconds": 1.037, "result": "ok"}
+{"n": 34, "sent": 4.858, "status": 200, "tokens": 200, "ttft": 0.049, "max_gap": 0.023, "seconds": 1.064, "result": "ok"}
+{"n": 35, "sent": 5.003, "status": 200, "tokens": 200, "ttft": 0.056, "max_gap": 0.017, "seconds": 1.102, "result": "ok"}
+{"n": 36, "sent": 5.147, "status": 200, "tokens": 200, "ttft": 0.478, "max_gap": 0.027, "seconds": 1.63, "result": "ok"}
+{"n": 37, "sent": 5.287, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.019, "seconds": 1.082, "result": "ok"}
+{"n": 38, "sent": 5.433, "status": 200, "tokens": 200, "ttft": 0.332, "max_gap": 0.027, "seconds": 1.497, "result": "ok"}
+{"n": 39, "sent": 5.577, "status": 200, "tokens": 200, "ttft": 0.378, "max_gap": 0.027, "seconds": 1.483, "result": "ok"}
+{"n": 40, "sent": 5.717, "status": 200, "tokens": 200, "ttft": 0.051, "max_gap": 0.02, "seconds": 1.213, "result": "ok"}
+{"n": 41, "sent": 5.862, "status": 200, "tokens": 200, "ttft": 0.077, "max_gap": 0.03, "seconds": 1.182, "result": "ok"}
+{"n": 42, "sent": 6.005, "status": 200, "tokens": 200, "ttft": 0.113, "max_gap": 0.031, "seconds": 1.181, "result": "ok"}
+{"n": 43, "sent": 6.146, "status": 200, "tokens": 200, "ttft": 0.096, "max_gap": 0.024, "seconds": 1.129, "result": "ok"}
+{"n": 44, "sent": 6.288, "status": 200, "tokens": 200, "ttft": 0.089, "max_gap": 0.031, "seconds": 1.119, "result": "ok"}
+{"n": 45, "sent": 6.431, "status": 200, "tokens": 200, "ttft": 0.514, "max_gap": 0.017, "seconds": 1.409, "result": "ok"}
+{"n": 46, "sent": 6.577, "status": 200, "tokens": 200, "ttft": 0.218, "max_gap": 0.022, "seconds": 1.139, "result": "ok"}
+{"n": 47, "sent": 6.715, "status": 200, "tokens": 200, "ttft": 0.347, "max_gap": 0.015, "seconds": 1.262, "result": "ok"}
+{"n": 48, "sent": 6.862, "status": 200, "tokens": 200, "ttft": 0.339, "max_gap": 0.018, "seconds": 1.262, "result": "ok"}
+{"n": 49, "sent": 7.002, "status": 200, "tokens": 200, "ttft": 0.415, "max_gap": 0.019, "seconds": 1.345, "result": "ok"}
+{"n": 50, "sent": 7.144, "status": 200, "tokens": 200, "ttft": 0.706, "max_gap": 0.013, "seconds": 1.649, "result": "ok"}
+{"n": 51, "sent": 7.291, "status": 200, "tokens": 200, "ttft": 0.696, "max_gap": 0.013, "seconds": 1.653, "result": "ok"}
+{"n": 52, "sent": 7.43, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.017, "seconds": 0.989, "result": "ok"}
+{"n": 53, "sent": 7.574, "status": 200, "tokens": 200, "ttft": 0.56, "max_gap": 0.016, "seconds": 1.522, "result": "ok"}
+{"n": 54, "sent": 7.715, "status": 200, "tokens": 200, "ttft": 0.06, "max_gap": 0.012, "seconds": 1.024, "result": "ok"}
+{"n": 55, "sent": 7.86, "status": 200, "tokens": 200, "ttft": 0.497, "max_gap": 0.019, "seconds": 1.453, "result": "ok"}
+{"n": 56, "sent": 8.004, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.014, "seconds": 0.997, "result": "ok"}
+{"n": 57, "sent": 8.145, "status": 200, "tokens": 200, "ttft": 0.658, "max_gap": 0.014, "seconds": 1.597, "result": "ok"}
+{"n": 58, "sent": 8.289, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.014, "seconds": 0.992, "result": "ok"}
+{"n": 59, "sent": 8.433, "status": 200, "tokens": 200, "ttft": 0.523, "max_gap": 0.014, "seconds": 1.493, "result": "ok"}
+{"n": 60, "sent": 8.573, "status": 200, "tokens": 187, "ttft": 0.535, "max_gap": 0.021, "error": "{\"message\": \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>\", \"type\": \"internal_server_error\", \"param\": null, \"code\": \"500\"}", "seconds": 1.551, "result": "cut"}
+{"n": 61, "sent": 8.718, "status": 200, "tokens": 140, "ttft": 0.605, "max_gap": 0.024, "error": "{\"message\": \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>\", \"type\": \"internal_server_error\", \"param\": null, \"code\": \"500\"}", "seconds": 1.407, "result": "cut"}
+{"n": 62, "sent": 8.86, "status": 200, "tokens": 200, "ttft": 0.049, "max_gap": 0.01, "seconds": 0.992, "result": "ok"}
+{"n": 63, "sent": 9.005, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.015, "seconds": 0.996, "result": "ok"}
+{"n": 64, "sent": 9.146, "status": 200, "tokens": 48, "ttft": 0.606, "max_gap": 0.025, "error": "{\"message\": \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>\", \"type\": \"internal_server_error\", \"param\": null, \"code\": \"500\"}", "seconds": 0.979, "result": "cut"}
+{"n": 65, "sent": 9.289, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.05, "seconds": 0.924, "result": "ok"}
+{"n": 66, "sent": 9.432, "status": 200, "tokens": 18, "ttft": 0.516, "max_gap": 0.005, "error": "{\"message\": \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>\", \"type\": \"internal_server_error\", \"param\": null, \"code\": \"500\"}", "seconds": 0.693, "result": "cut"}
+{"n": 67, "sent": 9.577, "status": 200, "tokens": 200, "ttft": 0.643, "max_gap": 0.021, "seconds": 1.364, "result": "ok"}
+{"n": 68, "sent": 9.715, "status": 200, "tokens": 200, "ttft": 0.038, "max_gap": 0.034, "seconds": 0.827, "result": "ok"}
+{"n": 69, "sent": 9.859, "status": 200, "tokens": 200, "ttft": 0.096, "max_gap": 0.035, "seconds": 0.799, "result": "ok"}
+{"n": 70, "sent": 10.005, "status": 200, "tokens": 200, "ttft": 0.03, "max_gap": 0.034, "seconds": 0.755, "result": "ok"}
+{"n": 71, "sent": 10.148, "status": 200, "tokens": 200, "ttft": 0.399, "max_gap": 0.011, "seconds": 1.116, "result": "ok"}
+{"n": 72, "sent": 10.287, "status": 200, "tokens": 200, "ttft": 0.377, "max_gap": 0.011, "seconds": 1.094, "result": "ok"}
+{"n": 73, "sent": 10.434, "status": 200, "tokens": 200, "ttft": 0.331, "max_gap": 0.011, "seconds": 1.051, "result": "ok"}
+{"n": 74, "sent": 10.574, "status": 200, "tokens": 200, "ttft": 0.372, "max_gap": 0.012, "seconds": 1.088, "result": "ok"}
+{"n": 75, "sent": 10.715, "status": 200, "tokens": 200, "ttft": 0.554, "max_gap": 0.012, "seconds": 1.269, "result": "ok"}
+{"n": 76, "sent": 10.862, "status": 200, "tokens": 200, "ttft": 0.525, "max_gap": 0.013, "seconds": 1.242, "result": "ok"}
+{"n": 77, "sent": 11.001, "status": 200, "tokens": 200, "ttft": 0.49, "max_gap": 0.013, "seconds": 1.205, "result": "ok"}
+{"n": 78, "sent": 11.148, "status": 200, "tokens": 200, "ttft": 0.519, "max_gap": 0.013, "seconds": 1.235, "result": "ok"}
+{"n": 79, "sent": 11.286, "status": 200, "tokens": 200, "ttft": 0.703, "max_gap": 0.013, "seconds": 1.416, "result": "ok"}
+{"n": 80, "sent": 11.429, "status": 200, "tokens": 200, "ttft": 0.681, "max_gap": 0.01, "seconds": 1.389, "result": "ok"}
+{"n": 81, "sent": 11.575, "status": 200, "tokens": 200, "ttft": 0.635, "max_gap": 0.011, "seconds": 1.343, "result": "ok"}
+{"n": 82, "sent": 11.719, "status": 200, "tokens": 200, "ttft": 0.668, "max_gap": 0.011, "seconds": 1.376, "result": "ok"}
+{"n": 83, "sent": 11.858, "status": 200, "tokens": 200, "ttft": 0.849, "max_gap": 0.011, "seconds": 1.556, "result": "ok"}
+{"n": 84, "sent": 12.005, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11b88e350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.051, "result": "failed"}
+{"n": 85, "sent": 12.148, "status": 200, "tokens": 200, "ttft": 0.675, "max_gap": 0.011, "seconds": 1.383, "result": "ok"}
+{"n": 86, "sent": 12.29, "status": 200, "tokens": 200, "ttft": 0.634, "max_gap": 0.011, "seconds": 1.342, "result": "ok"}
+{"n": 87, "sent": 12.434, "status": 200, "tokens": 200, "ttft": 0.667, "max_gap": 0.011, "seconds": 1.375, "result": "ok"}
+{"n": 88, "sent": 12.572, "status": 200, "tokens": 200, "ttft": 0.847, "max_gap": 0.011, "seconds": 1.557, "result": "ok"}
+{"n": 89, "sent": 12.719, "status": 200, "tokens": 200, "ttft": 0.817, "max_gap": 0.009, "seconds": 1.526, "result": "ok"}
+{"n": 90, "sent": 12.861, "status": 200, "tokens": 200, "ttft": 0.776, "max_gap": 0.009, "seconds": 1.486, "result": "ok"}
+{"n": 91, "sent": 13.005, "status": 200, "tokens": 200, "ttft": 0.808, "max_gap": 0.011, "seconds": 1.519, "result": "ok"}
+{"n": 92, "sent": 13.144, "status": 200, "tokens": 200, "ttft": 0.99, "max_gap": 0.011, "seconds": 1.699, "result": "ok"}
+{"n": 93, "sent": 13.289, "status": 200, "tokens": 200, "ttft": 0.961, "max_gap": 0.01, "seconds": 1.67, "result": "ok"}
+{"n": 94, "sent": 13.434, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11b88e350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.04, "result": "failed"}
+{"n": 95, "sent": 13.577, "status": 200, "tokens": 200, "ttft": 0.775, "max_gap": 0.01, "seconds": 1.483, "result": "ok"}
+{"n": 96, "sent": 13.719, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11b88e350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.039, "result": "failed"}
+{"n": 97, "sent": 13.862, "status": 200, "tokens": 200, "ttft": 0.666, "max_gap": 0.011, "seconds": 1.374, "result": "ok"}
+{"n": 98, "sent": 14.004, "status": 200, "tokens": 200, "ttft": 0.844, "max_gap": 0.011, "seconds": 1.557, "result": "ok"}
+{"n": 99, "sent": 14.145, "status": 200, "tokens": 200, "ttft": 0.819, "max_gap": 0.011, "seconds": 1.533, "result": "ok"}
+{"n": 100, "sent": 14.291, "status": 200, "tokens": 200, "ttft": 0.773, "max_gap": 0.011, "seconds": 1.488, "result": "ok"}
+{"n": 101, "sent": 14.43, "status": 200, "tokens": 200, "ttft": 0.811, "max_gap": 0.009, "seconds": 1.525, "result": "ok"}
+{"n": 102, "sent": 14.577, "status": 200, "tokens": 200, "ttft": 0.989, "max_gap": 0.011, "seconds": 1.698, "result": "ok"}
+{"n": 103, "sent": 14.718, "status": 200, "tokens": 200, "ttft": 0.964, "max_gap": 0.009, "seconds": 1.672, "result": "ok"}
+{"n": 104, "sent": 14.862, "status": 200, "tokens": 200, "ttft": 0.921, "max_gap": 0.009, "seconds": 1.63, "result": "ok"}
+{"n": 105, "sent": 15.001, "status": 200, "tokens": 200, "ttft": 0.959, "max_gap": 0.011, "seconds": 1.668, "result": "ok"}
+{"n": 106, "sent": 15.145, "status": 200, "tokens": 200, "ttft": 1.134, "max_gap": 0.011, "seconds": 1.843, "result": "ok"}
+{"n": 107, "sent": 15.289, "status": 200, "tokens": 200, "ttft": 1.107, "max_gap": 0.01, "seconds": 1.817, "result": "ok"}
+{"n": 108, "sent": 15.429, "status": 200, "tokens": 200, "ttft": 1.068, "max_gap": 0.011, "seconds": 1.779, "result": "ok"}
+{"n": 109, "sent": 15.573, "status": 200, "tokens": 200, "ttft": 1.101, "max_gap": 0.011, "seconds": 1.812, "result": "ok"}
+{"n": 110, "sent": 15.717, "status": 200, "tokens": 200, "ttft": 1.276, "max_gap": 0.01, "seconds": 1.987, "result": "ok"}
+{"n": 111, "sent": 15.858, "status": 200, "tokens": 200, "ttft": 1.253, "max_gap": 0.01, "seconds": 1.962, "result": "ok"}
+{"n": 112, "sent": 16.005, "status": 200, "tokens": 200, "ttft": 1.207, "max_gap": 0.01, "seconds": 1.915, "result": "ok"}
+{"n": 113, "sent": 16.148, "status": 200, "tokens": 200, "ttft": 1.242, "max_gap": 0.011, "seconds": 1.949, "result": "ok"}
+{"n": 114, "sent": 16.287, "status": 200, "tokens": 200, "ttft": 1.422, "max_gap": 0.011, "seconds": 2.131, "result": "ok"}
+{"n": 115, "sent": 16.434, "status": 200, "tokens": 200, "ttft": 1.391, "max_gap": 0.009, "seconds": 2.101, "result": "ok"}
+{"n": 116, "sent": 16.576, "status": 200, "tokens": 200, "ttft": 1.349, "max_gap": 0.009, "seconds": 2.06, "result": "ok"}
+{"n": 117, "sent": 16.718, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11b88e350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.041, "result": "failed"}
+{"n": 118, "sent": 16.862, "status": 200, "tokens": 200, "ttft": 1.24, "max_gap": 0.011, "seconds": 1.95, "result": "ok"}
+{"n": 119, "sent": 17.001, "status": 200, "tokens": 200, "ttft": 1.422, "max_gap": 0.011, "seconds": 2.135, "result": "ok"}
+{"n": 120, "sent": 17.148, "status": 200, "tokens": 200, "ttft": 1.391, "max_gap": 0.009, "seconds": 2.104, "result": "ok"}
+{"n": 121, "sent": 17.288, "status": 200, "tokens": 200, "ttft": 1.352, "max_gap": 0.009, "seconds": 2.066, "result": "ok"}
+{"n": 122, "sent": 17.434, "status": 200, "tokens": 200, "ttft": 1.383, "max_gap": 0.009, "seconds": 2.098, "result": "ok"}
+{"n": 123, "sent": 17.573, "status": 200, "tokens": 200, "ttft": 1.568, "max_gap": 0.011, "seconds": 2.282, "result": "ok"}
+{"n": 124, "sent": 17.719, "status": 200, "tokens": 200, "ttft": 1.537, "max_gap": 0.009, "seconds": 2.253, "result": "ok"}
+{"n": 125, "sent": 17.862, "status": 200, "tokens": 200, "ttft": 1.497, "max_gap": 0.009, "seconds": 2.211, "result": "ok"}
+{"n": 126, "sent": 18.005, "status": 200, "tokens": 200, "ttft": 1.531, "max_gap": 0.009, "seconds": 2.245, "result": "ok"}
+{"n": 127, "sent": 18.145, "status": 200, "tokens": 200, "ttft": 1.715, "max_gap": 0.011, "seconds": 2.425, "result": "ok"}
+{"n": 128, "sent": 18.289, "status": 200, "tokens": 200, "ttft": 1.688, "max_gap": 0.009, "seconds": 2.398, "result": "ok"}
+{"n": 129, "sent": 18.434, "status": 200, "tokens": 200, "ttft": 1.645, "max_gap": 0.009, "seconds": 2.365, "result": "ok"}
+{"n": 130, "sent": 18.577, "status": 200, "tokens": 200, "ttft": 1.679, "max_gap": 0.011, "seconds": 2.416, "result": "ok"}
+{"n": 131, "sent": 18.715, "status": 200, "tokens": 200, "ttft": 1.86, "max_gap": 0.01, "seconds": 2.634, "result": "ok"}
+{"n": 132, "sent": 18.862, "status": 200, "tokens": 200, "ttft": 1.831, "max_gap": 0.012, "seconds": 2.613, "result": "ok"}
+{"n": 133, "sent": 19.005, "status": 200, "tokens": 200, "ttft": 1.8, "max_gap": 0.011, "seconds": 2.581, "result": "ok"}
+{"n": 134, "sent": 19.144, "status": 200, "tokens": 200, "ttft": 1.856, "max_gap": 0.015, "seconds": 2.634, "result": "ok"}
+{"n": 135, "sent": 19.291, "status": 200, "tokens": 200, "ttft": 4.021, "max_gap": 0.009, "seconds": 4.747, "result": "ok"}
+{"n": 136, "sent": 19.431, "status": 200, "tokens": 200, "ttft": 1.925, "max_gap": 0.011, "seconds": 2.701, "result": "ok"}
+{"n": 137, "sent": 19.574, "status": 200, "tokens": 200, "ttft": 1.908, "max_gap": 0.015, "seconds": 2.684, "result": "ok"}
+{"n": 138, "sent": 19.716, "status": 200, "tokens": 200, "ttft": 1.883, "max_gap": 0.012, "seconds": 2.654, "result": "ok"}
+{"n": 139, "sent": 19.862, "status": 200, "tokens": 200, "ttft": 1.923, "max_gap": 0.013, "seconds": 2.699, "result": "ok"}
+{"n": 140, "sent": 20.001, "status": 200, "tokens": 200, "ttft": 6.028, "max_gap": 0.009, "seconds": 6.739, "result": "ok"}
+{"n": 141, "sent": 20.148, "status": 200, "tokens": 200, "ttft": 1.991, "max_gap": 0.011, "seconds": 2.751, "result": "ok"}
+{"n": 142, "sent": 20.289, "status": 200, "tokens": 200, "ttft": 1.976, "max_gap": 0.013, "seconds": 2.728, "result": "ok"}
+{"n": 143, "sent": 20.432, "status": 200, "tokens": 200, "ttft": 1.946, "max_gap": 0.017, "seconds": 2.684, "result": "ok"}
+{"n": 144, "sent": 20.574, "status": 200, "tokens": 200, "ttft": 1.994, "max_gap": 0.012, "seconds": 2.731, "result": "ok"}
+{"n": 145, "sent": 20.717, "status": 200, "tokens": 200, "ttft": 6.028, "max_gap": 0.009, "seconds": 6.767, "result": "ok"}
+{"n": 146, "sent": 20.863, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.045, "result": "failed"}
+{"n": 147, "sent": 21.003, "status": 200, "tokens": 200, "ttft": 1.901, "max_gap": 0.012, "seconds": 2.63, "result": "ok"}
+{"n": 148, "sent": 21.148, "status": 200, "tokens": 200, "ttft": 1.877, "max_gap": 0.009, "seconds": 2.603, "result": "ok"}
+{"n": 149, "sent": 21.291, "status": 200, "tokens": 200, "ttft": 1.83, "max_gap": 0.009, "seconds": 2.561, "result": "ok"}
+{"n": 150, "sent": 21.429, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.059, "result": "failed"}
+{"n": 151, "sent": 21.577, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.067, "result": "failed"}
+{"n": 152, "sent": 21.719, "status": 200, "tokens": 200, "ttft": 1.919, "max_gap": 0.01, "seconds": 2.641, "result": "ok"}
+{"n": 153, "sent": 21.862, "status": 200, "tokens": 200, "ttft": 1.894, "max_gap": 0.01, "seconds": 2.615, "result": "ok"}
+{"n": 154, "sent": 22.005, "status": 200, "tokens": 200, "ttft": 1.852, "max_gap": 0.01, "seconds": 2.573, "result": "ok"}
+{"n": 155, "sent": 22.144, "status": 200, "tokens": 200, "ttft": 1.9, "max_gap": 0.009, "seconds": 2.625, "result": "ok"}
+{"n": 156, "sent": 22.291, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.047, "result": "failed"}
+{"n": 157, "sent": 22.43, "status": 200, "tokens": 200, "ttft": 1.936, "max_gap": 0.011, "seconds": 2.659, "result": "ok"}
+{"n": 158, "sent": 22.575, "status": 200, "tokens": 200, "ttft": 1.907, "max_gap": 0.009, "seconds": 2.63, "result": "ok"}
+{"n": 159, "sent": 22.719, "status": 200, "tokens": 200, "ttft": 1.87, "max_gap": 0.009, "seconds": 2.587, "result": "ok"}
+{"n": 160, "sent": 22.862, "status": 200, "tokens": 200, "ttft": 1.913, "max_gap": 0.011, "seconds": 2.629, "result": "ok"}
+{"n": 161, "sent": 23.005, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.058, "result": "failed"}
+{"n": 162, "sent": 23.146, "status": 200, "tokens": 200, "ttft": 1.947, "max_gap": 0.032, "seconds": 2.662, "result": "ok"}
+{"n": 163, "sent": 23.287, "status": 200, "tokens": 200, "ttft": 1.923, "max_gap": 0.032, "seconds": 2.637, "result": "ok"}
+{"n": 164, "sent": 23.434, "status": 200, "tokens": 200, "ttft": 1.878, "max_gap": 0.033, "seconds": 2.59, "result": "ok"}
+{"n": 165, "sent": 23.574, "status": 200, "tokens": 200, "ttft": 1.922, "max_gap": 0.036, "seconds": 2.633, "result": "ok"}
+{"n": 166, "sent": 23.719, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.046, "result": "failed"}
+{"n": 167, "sent": 23.858, "status": 200, "tokens": 200, "ttft": 1.955, "max_gap": 0.01, "seconds": 2.664, "result": "ok"}
+{"n": 168, "sent": 24.005, "status": 200, "tokens": 200, "ttft": 1.923, "max_gap": 0.009, "seconds": 2.633, "result": "ok"}
+{"n": 169, "sent": 24.148, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.048, "result": "failed"}
+{"n": 170, "sent": 24.29, "status": 200, "tokens": 200, "ttft": 1.922, "max_gap": 0.014, "seconds": 2.641, "result": "ok"}
+{"n": 171, "sent": 24.429, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.046, "result": "failed"}
+{"n": 172, "sent": 24.577, "status": 200, "tokens": 200, "ttft": 1.95, "max_gap": 0.012, "seconds": 2.675, "result": "ok"}
+{"n": 173, "sent": 24.715, "status": 200, "tokens": 200, "ttft": 1.928, "max_gap": 0.009, "seconds": 2.653, "result": "ok"}
+{"n": 174, "sent": 24.862, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.056, "result": "failed"}
+{"n": 175, "sent": 25.005, "status": 200, "tokens": 200, "ttft": 1.931, "max_gap": 0.012, "seconds": 2.656, "result": "ok"}
+{"n": 176, "sent": 25.148, "status": 200, "tokens": 200, "ttft": 5.993, "max_gap": 0.009, "seconds": 6.76, "result": "ok"}
+{"n": 177, "sent": 25.29, "status": 200, "tokens": 200, "ttft": 1.967, "max_gap": 0.013, "seconds": 2.688, "result": "ok"}
+{"n": 178, "sent": 25.432, "status": 200, "tokens": 200, "ttft": 1.942, "max_gap": 0.013, "seconds": 2.662, "result": "ok"}
+{"n": 179, "sent": 25.577, "status": 200, "tokens": 200, "ttft": 1.912, "max_gap": 0.01, "seconds": 2.624, "result": "ok"}
+{"n": 180, "sent": 25.719, "status": 200, "tokens": 200, "ttft": 1.947, "max_gap": 0.012, "seconds": 2.667, "result": "ok"}
+{"n": 181, "sent": 25.862, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.052, "result": "failed"}
+{"n": 182, "sent": 26.005, "status": 200, "tokens": 200, "ttft": 1.979, "max_gap": 0.009, "seconds": 2.696, "result": "ok"}
+{"n": 183, "sent": 26.147, "status": 200, "tokens": 200, "ttft": 1.952, "max_gap": 0.011, "seconds": 2.67, "result": "ok"}
+{"n": 184, "sent": 26.291, "status": 200, "tokens": 200, "ttft": 1.915, "max_gap": 0.009, "seconds": 2.632, "result": "ok"}
+{"n": 185, "sent": 26.432, "status": 200, "tokens": 200, "ttft": 1.96, "max_gap": 0.011, "seconds": 2.673, "result": "ok"}
+{"n": 186, "sent": 26.573, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.041, "result": "failed"}
+{"n": 187, "sent": 26.719, "status": 200, "tokens": 200, "ttft": 1.987, "max_gap": 0.009, "seconds": 2.702, "result": "ok"}
+{"n": 188, "sent": 26.862, "status": 200, "tokens": 200, "ttft": 1.96, "max_gap": 0.011, "seconds": 2.676, "result": "ok"}
+{"n": 189, "sent": 27.005, "status": 200, "tokens": 200, "ttft": 1.923, "max_gap": 0.009, "seconds": 2.638, "result": "ok"}
+{"n": 190, "sent": 27.145, "status": 200, "tokens": 200, "ttft": 1.965, "max_gap": 0.01, "seconds": 2.679, "result": "ok"}
+{"n": 191, "sent": 27.289, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.06, "result": "failed"}
+{"n": 192, "sent": 27.434, "status": 200, "tokens": 200, "ttft": 1.993, "max_gap": 0.009, "seconds": 2.714, "result": "ok"}
+{"n": 193, "sent": 27.574, "status": 200, "tokens": 200, "ttft": 1.969, "max_gap": 0.011, "seconds": 2.697, "result": "ok"}
+{"n": 194, "sent": 27.719, "status": 200, "tokens": 200, "ttft": 1.929, "max_gap": 0.01, "seconds": 2.662, "result": "ok"}
+{"n": 195, "sent": 27.858, "status": 200, "tokens": 200, "ttft": 1.972, "max_gap": 0.01, "seconds": 2.716, "result": "ok"}
+{"n": 196, "sent": 28.005, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.047, "result": "failed"}
+{"n": 197, "sent": 28.148, "status": 200, "tokens": 200, "ttft": 2.009, "max_gap": 0.011, "seconds": 2.769, "result": "ok"}
+{"n": 198, "sent": 28.291, "status": 200, "tokens": 200, "ttft": 1.986, "max_gap": 0.012, "seconds": 2.738, "result": "ok"}
+{"n": 199, "sent": 28.429, "status": 200, "tokens": 200, "ttft": 1.958, "max_gap": 0.01, "seconds": 2.706, "result": "ok"}
+{"n": 200, "sent": 28.573, "status": 200, "tokens": 200, "ttft": 2.01, "max_gap": 0.01, "seconds": 2.759, "result": "ok"}
+{"n": 201, "sent": 28.719, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.048, "result": "failed"}
+{"n": 202, "sent": 28.86, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11b88e350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 4.048, "result": "failed"}
+{"n": 203, "sent": 29.004, "status": 200, "tokens": 200, "ttft": 1.917, "max_gap": 0.009, "seconds": 2.651, "result": "ok"}
+{"n": 204, "sent": 29.148, "status": 200, "tokens": 200, "ttft": 1.886, "max_gap": 0.011, "seconds": 2.634, "result": "ok"}
+{"n": 205, "sent": 29.291, "status": 200, "tokens": 200, "ttft": 4.028, "max_gap": 0.01, "seconds": 4.779, "result": "ok"}
+{"n": 206, "sent": 29.431, "status": 200, "tokens": 200, "ttft": 1.907, "max_gap": 0.014, "seconds": 2.66, "result": "ok"}
+{"n": 207, "sent": 29.574, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.063, "result": "failed"}
+{"n": 208, "sent": 29.719, "status": 200, "tokens": 200, "ttft": 1.942, "max_gap": 0.013, "seconds": 2.71, "result": "ok"}
+{"n": 209, "sent": 29.857, "status": 200, "tokens": 200, "ttft": 1.931, "max_gap": 0.023, "seconds": 2.694, "result": "ok"}
+{"n": 210, "sent": 30.004, "status": 200, "tokens": 200, "ttft": 1.91, "max_gap": 0.012, "seconds": 2.664, "result": "ok"}
+{"n": 211, "sent": 30.148, "status": 200, "tokens": 200, "ttft": 1.949, "max_gap": 0.01, "seconds": 2.706, "result": "ok"}
+{"n": 212, "sent": 30.291, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.045, "result": "failed"}
+{"n": 213, "sent": 30.429, "status": 200, "tokens": 200, "ttft": 2.008, "max_gap": 0.01, "seconds": 2.76, "result": "ok"}
+{"n": 214, "sent": 30.574, "status": 200, "tokens": 200, "ttft": 1.982, "max_gap": 0.012, "seconds": 2.739, "result": "ok"}
+{"n": 215, "sent": 30.715, "status": 200, "tokens": 200, "ttft": 1.959, "max_gap": 0.01, "seconds": 2.716, "result": "ok"}
+{"n": 216, "sent": 30.862, "status": 200, "tokens": 200, "ttft": 1.999, "max_gap": 0.014, "seconds": 2.759, "result": "ok"}
+{"n": 217, "sent": 31.002, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.046, "result": "failed"}
+{"n": 218, "sent": 31.147, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.046, "result": "failed"}
+{"n": 219, "sent": 31.287, "status": 200, "tokens": 200, "ttft": 1.912, "max_gap": 0.01, "seconds": 2.661, "result": "ok"}
+{"n": 220, "sent": 31.429, "status": 200, "tokens": 200, "ttft": 2.012, "max_gap": 0.011, "seconds": 2.757, "result": "ok"}
+{"n": 221, "sent": 31.576, "status": 200, "tokens": 200, "ttft": 4.027, "max_gap": 0.011, "seconds": 4.77, "result": "ok"}
+{"n": 222, "sent": 31.718, "status": 200, "tokens": 200, "ttft": 1.908, "max_gap": 0.01, "seconds": 2.651, "result": "ok"}
+{"n": 223, "sent": 31.86, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.053, "result": "failed"}
+{"n": 224, "sent": 32.005, "status": 200, "tokens": 200, "ttft": 1.948, "max_gap": 0.01, "seconds": 2.697, "result": "ok"}
+{"n": 225, "sent": 32.147, "status": 200, "tokens": 200, "ttft": 1.928, "max_gap": 0.014, "seconds": 2.681, "result": "ok"}
+{"n": 226, "sent": 32.291, "status": 200, "tokens": 200, "ttft": 1.9, "max_gap": 0.01, "seconds": 2.654, "result": "ok"}
+{"n": 227, "sent": 32.434, "status": 200, "tokens": 200, "ttft": 1.942, "max_gap": 0.01, "seconds": 2.694, "result": "ok"}
+{"n": 228, "sent": 32.573, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.057, "result": "failed"}
+{"n": 229, "sent": 32.719, "status": 200, "tokens": 200, "ttft": 1.988, "max_gap": 0.009, "seconds": 2.749, "result": "ok"}
+{"n": 230, "sent": 32.858, "status": 200, "tokens": 200, "ttft": 1.975, "max_gap": 0.009, "seconds": 2.739, "result": "ok"}
+{"n": 231, "sent": 33.001, "status": 200, "tokens": 200, "ttft": 1.95, "max_gap": 0.012, "seconds": 2.706, "result": "ok"}
+{"n": 232, "sent": 33.145, "status": 200, "tokens": 200, "ttft": 1.988, "max_gap": 0.01, "seconds": 2.753, "result": "ok"}
+{"n": 233, "sent": 33.291, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.047, "result": "failed"}
+{"n": 234, "sent": 33.431, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.064, "result": "failed"}
+{"n": 235, "sent": 33.577, "status": 200, "tokens": 200, "ttft": 1.897, "max_gap": 0.009, "seconds": 2.647, "result": "ok"}
+{"n": 236, "sent": 33.719, "status": 200, "tokens": 200, "ttft": 1.993, "max_gap": 0.009, "seconds": 2.743, "result": "ok"}
+{"n": 237, "sent": 33.858, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.072, "result": "failed"}
+{"n": 238, "sent": 34.005, "status": 200, "tokens": 200, "ttft": 1.898, "max_gap": 0.01, "seconds": 2.639, "result": "ok"}
+{"n": 239, "sent": 34.148, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: Timeout Error: Hosted_vllmException - litellm.Timeout: Connection timed out. Timeout passed=2.0, time taken=2.001 seconds\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No f", "seconds": 6.048, "result": "failed"}
+{"n": 240, "sent": 34.286, "status": 200, "tokens": 200, "ttft": 1.942, "max_gap": 0.01, "seconds": 2.687, "result": "ok"}
+{"n": 241, "sent": 34.434, "status": 200, "tokens": 200, "ttft": 1.917, "max_gap": 0.015, "seconds": 2.663, "result": "ok"}
+{"n": 242, "sent": 34.572, "status": 200, "tokens": 200, "ttft": 1.895, "max_gap": 0.015, "seconds": 2.644, "result": "ok"}
+{"n": 243, "sent": 34.718, "status": 200, "tokens": 200, "ttft": 1.932, "max_gap": 0.01, "seconds": 2.681, "result": "ok"}
+{"n": 244, "sent": 34.861, "status": 200, "tokens": 200, "ttft": 5.883, "max_gap": 0.023, "seconds": 6.742, "result": "ok"}
+{"n": 245, "sent": 35.004, "status": 200, "tokens": 200, "ttft": 1.975, "max_gap": 0.01, "seconds": 2.725, "result": "ok"}
+{"n": 246, "sent": 35.148, "status": 200, "tokens": 200, "ttft": 1.955, "max_gap": 0.014, "seconds": 2.701, "result": "ok"}
+{"n": 247, "sent": 35.288, "status": 200, "tokens": 200, "ttft": 1.935, "max_gap": 0.011, "seconds": 2.676, "result": "ok"}
+{"n": 248, "sent": 35.434, "status": 200, "tokens": 200, "ttft": 1.971, "max_gap": 0.011, "seconds": 2.707, "result": "ok"}
+{"n": 249, "sent": 35.577, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: Timeout Error: Hosted_vllmException - litellm.Timeout: Connection timed out. Timeout passed=2.0, time taken=2.0 seconds\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fal", "seconds": 6.059, "result": "failed"}
+{"n": 250, "sent": 35.719, "status": 200, "tokens": 200, "ttft": 2.02, "max_gap": 0.009, "seconds": 2.759, "result": "ok"}
+{"n": 251, "sent": 35.862, "status": 200, "tokens": 200, "ttft": 1.992, "max_gap": 0.012, "seconds": 2.761, "result": "ok"}
+{"n": 252, "sent": 36.005, "status": 200, "tokens": 200, "ttft": 1.964, "max_gap": 0.014, "seconds": 2.735, "result": "ok"}
+{"n": 253, "sent": 36.145, "status": 200, "tokens": 200, "ttft": 2.003, "max_gap": 0.016, "seconds": 2.773, "result": "ok"}
+{"n": 254, "sent": 36.291, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.067, "result": "failed"}
+{"n": 255, "sent": 36.429, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.055, "result": "failed"}
+{"n": 256, "sent": 36.575, "status": 200, "tokens": 200, "ttft": 1.911, "max_gap": 0.014, "seconds": 2.671, "result": "ok"}
+{"n": 257, "sent": 36.719, "status": 200, "tokens": 200, "ttft": 1.912, "max_gap": 0.01, "seconds": 2.655, "result": "ok"}
+{"n": 258, "sent": 36.857, "status": 200, "tokens": 200, "ttft": 1.888, "max_gap": 0.01, "seconds": 2.635, "result": "ok"}
+{"n": 259, "sent": 37.005, "status": 200, "tokens": 200, "ttft": 1.919, "max_gap": 0.01, "seconds": 2.659, "result": "ok"}
+{"n": 260, "sent": 37.148, "status": 200, "tokens": 200, "ttft": 3.73, "max_gap": 0.023, "seconds": 4.57, "result": "ok"}
+{"n": 261, "sent": 37.289, "status": 200, "tokens": 200, "ttft": 1.962, "max_gap": 0.014, "seconds": 2.702, "result": "ok"}
+{"n": 262, "sent": 37.432, "status": 200, "tokens": 200, "ttft": 1.948, "max_gap": 0.013, "seconds": 2.686, "result": "ok"}
+{"n": 263, "sent": 37.577, "status": 200, "tokens": 200, "ttft": 1.921, "max_gap": 0.013, "seconds": 2.649, "result": "ok"}
+{"n": 264, "sent": 37.719, "status": 200, "tokens": 200, "ttft": 1.951, "max_gap": 0.014, "seconds": 2.691, "result": "ok"}
+{"n": 265, "sent": 37.86, "status": 200, "tokens": 200, "ttft": 3.939, "max_gap": 0.014, "seconds": 4.618, "result": "ok"}
+{"n": 266, "sent": 38.005, "status": 200, "tokens": 200, "ttft": 3.833, "max_gap": 0.019, "seconds": 4.572, "result": "ok"}
+{"n": 267, "sent": 38.145, "status": 200, "tokens": 200, "ttft": 1.852, "max_gap": 0.016, "seconds": 2.594, "result": "ok"}
+{"n": 268, "sent": 38.287, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.043, "result": "failed"}
+{"n": 269, "sent": 38.429, "status": 200, "tokens": 200, "ttft": 1.695, "max_gap": 0.014, "seconds": 2.437, "result": "ok"}
+{"n": 270, "sent": 38.573, "status": 200, "tokens": 200, "ttft": 4.017, "max_gap": 0.017, "seconds": 4.771, "result": "ok"}
+{"n": 271, "sent": 38.716, "status": 200, "tokens": 200, "ttft": 1.514, "max_gap": 0.015, "seconds": 2.312, "result": "ok"}
+{"n": 272, "sent": 38.862, "status": 200, "tokens": 200, "ttft": 1.555, "max_gap": 0.023, "seconds": 2.38, "result": "ok"}
+{"n": 273, "sent": 39.003, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.067, "result": "failed"}
+{"n": 274, "sent": 39.144, "status": 200, "tokens": 200, "ttft": 3.963, "max_gap": 0.017, "seconds": 4.728, "result": "ok"}
+{"n": 275, "sent": 39.291, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.086, "result": "failed"}
+{"n": 276, "sent": 39.429, "status": 200, "tokens": 200, "ttft": 1.616, "max_gap": 0.07, "seconds": 2.404, "result": "ok"}
+{"n": 277, "sent": 39.577, "status": 200, "tokens": 200, "ttft": 6.042, "max_gap": 0.022, "seconds": 7.065, "result": "ok"}
+{"n": 278, "sent": 39.719, "status": 200, "tokens": 200, "ttft": 1.53, "max_gap": 0.072, "seconds": 2.313, "result": "ok"}
+{"n": 279, "sent": 39.86, "status": 200, "tokens": 200, "ttft": 1.751, "max_gap": 0.073, "seconds": 2.494, "result": "ok"}
+{"n": 280, "sent": 40.005, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.054, "result": "failed"}
+{"n": 281, "sent": 40.143, "status": 200, "tokens": 200, "ttft": 1.893, "max_gap": 0.014, "seconds": 2.619, "result": "ok"}
+{"n": 282, "sent": 40.291, "status": 200, "tokens": 200, "ttft": 6.049, "max_gap": 0.023, "seconds": 7.029, "result": "ok"}
+{"n": 283, "sent": 40.432, "status": 200, "tokens": 200, "ttft": 1.927, "max_gap": 0.014, "seconds": 2.668, "result": "ok"}
+{"n": 284, "sent": 40.577, "status": 200, "tokens": 200, "ttft": 1.909, "max_gap": 0.016, "seconds": 2.663, "result": "ok"}
+{"n": 285, "sent": 40.717, "status": 200, "tokens": 200, "ttft": 4.013, "max_gap": 0.022, "seconds": 4.772, "result": "ok"}
+{"n": 286, "sent": 40.861, "status": 200, "tokens": 200, "ttft": 1.906, "max_gap": 0.021, "seconds": 2.673, "result": "ok"}
+{"n": 287, "sent": 41.005, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.089, "result": "failed"}
+{"n": 288, "sent": 41.148, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.094, "result": "failed"}
+{"n": 289, "sent": 41.291, "status": 200, "tokens": 200, "ttft": 1.954, "max_gap": 0.013, "seconds": 2.707, "result": "ok"}
+{"n": 290, "sent": 41.434, "status": 200, "tokens": 200, "ttft": 1.915, "max_gap": 0.013, "seconds": 2.663, "result": "ok"}
+{"n": 291, "sent": 41.573, "status": 200, "tokens": 200, "ttft": 1.967, "max_gap": 0.011, "seconds": 2.697, "result": "ok"}
+{"n": 292, "sent": 41.719, "status": 200, "tokens": 200, "ttft": 5.898, "max_gap": 0.025, "seconds": 6.868, "result": "ok"}
+{"n": 293, "sent": 41.86, "status": 200, "tokens": 200, "ttft": 2.022, "max_gap": 0.011, "seconds": 2.735, "result": "ok"}
+{"n": 294, "sent": 42.0, "status": 200, "tokens": 200, "ttft": 2.002, "max_gap": 0.011, "seconds": 2.719, "result": "ok"}
+{"n": 295, "sent": 42.147, "status": 200, "tokens": 200, "ttft": 1.954, "max_gap": 0.015, "seconds": 2.671, "result": "ok"}
+{"n": 296, "sent": 42.286, "status": 200, "tokens": 200, "ttft": 1.989, "max_gap": 0.018, "seconds": 2.709, "result": "ok"}
+{"n": 297, "sent": 42.434, "status": 200, "tokens": 200, "ttft": 5.147, "max_gap": 0.015, "seconds": 6.111, "result": "ok"}
+{"n": 298, "sent": 42.574, "status": 200, "tokens": 200, "ttft": 4.067, "max_gap": 0.022, "seconds": 5.045, "result": "ok"}
+{"n": 299, "sent": 42.718, "status": 200, "tokens": 200, "ttft": 1.893, "max_gap": 0.02, "seconds": 2.659, "result": "ok"}
+{"n": 300, "sent": 42.862, "status": 200, "tokens": 200, "ttft": 1.961, "max_gap": 0.023, "seconds": 2.748, "result": "ok"}
+{"n": 301, "sent": 43.005, "status": 200, "tokens": 200, "ttft": 1.995, "max_gap": 0.023, "seconds": 2.843, "result": "ok"}
+{"n": 302, "sent": 43.147, "status": 200, "tokens": 200, "ttft": 2.422, "max_gap": 0.018, "seconds": 3.439, "result": "ok"}
+{"n": 303, "sent": 43.288, "status": 200, "tokens": 200, "ttft": 2.283, "max_gap": 0.018, "seconds": 3.299, "result": "ok"}
+{"n": 304, "sent": 43.432, "status": 200, "tokens": 200, "ttft": 1.953, "max_gap": 0.018, "seconds": 2.891, "result": "ok"}
+{"n": 305, "sent": 43.572, "status": 200, "tokens": 200, "ttft": 1.924, "max_gap": 0.019, "seconds": 2.911, "result": "ok"}
+{"n": 306, "sent": 43.718, "status": 200, "tokens": 200, "ttft": 2.883, "max_gap": 0.014, "seconds": 3.85, "result": "ok"}
+{"n": 307, "sent": 43.862, "status": 200, "tokens": 200, "ttft": 1.996, "max_gap": 0.023, "seconds": 2.973, "result": "ok"}
+{"n": 308, "sent": 44.002, "status": 200, "tokens": 200, "ttft": 2.6, "max_gap": 0.015, "seconds": 3.566, "result": "ok"}
+{"n": 309, "sent": 44.148, "status": 408, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.Timeout: APITimeoutError - Request timed out. Error_str: Timeout on reading data from socket\\n\\nDeployment Info: request_timeout: None\\ntimeout: None\\nstream_timeout: None\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"type\":\"invali", "seconds": 6.077, "result": "failed"}
+{"n": 310, "sent": 44.289, "status": 200, "tokens": 200, "ttft": 3.288, "max_gap": 0.015, "seconds": 4.223, "result": "ok"}
+{"n": 311, "sent": 44.434, "status": 200, "tokens": 200, "ttft": 3.149, "max_gap": 0.013, "seconds": 4.111, "result": "ok"}
+{"n": 312, "sent": 44.577, "status": 200, "tokens": 200, "ttft": 1.916, "max_gap": 0.02, "seconds": 2.887, "result": "ok"}
+{"n": 313, "sent": 44.719, "status": 200, "tokens": 200, "ttft": 3.885, "max_gap": 0.027, "seconds": 4.855, "result": "ok"}
+{"n": 314, "sent": 44.858, "status": 200, "tokens": 200, "ttft": 1.989, "max_gap": 0.019, "seconds": 2.966, "result": "ok"}
+{"n": 315, "sent": 45.005, "status": 200, "tokens": 200, "ttft": 3.555, "max_gap": 0.015, "seconds": 4.527, "result": "ok"}
+{"n": 316, "sent": 45.145, "status": 200, "tokens": 200, "ttft": 0.42, "max_gap": 0.018, "seconds": 1.388, "result": "ok"}
+{"n": 317, "sent": 45.287, "status": 200, "tokens": 200, "ttft": 0.283, "max_gap": 0.018, "seconds": 1.299, "result": "ok"}
+{"n": 318, "sent": 45.429, "status": 200, "tokens": 200, "ttft": 1.903, "max_gap": 0.02, "seconds": 2.878, "result": "ok"}
+{"n": 319, "sent": 45.573, "status": 200, "tokens": 200, "ttft": 1.024, "max_gap": 0.014, "seconds": 1.94, "result": "ok"}
+{"n": 320, "sent": 45.718, "status": 200, "tokens": 200, "ttft": 1.756, "max_gap": 0.023, "seconds": 2.75, "result": "ok"}
+{"n": 321, "sent": 45.857, "status": 200, "tokens": 200, "ttft": 1.976, "max_gap": 0.025, "seconds": 2.959, "result": "ok"}
+{"n": 322, "sent": 46.002, "status": 200, "tokens": 200, "ttft": 0.602, "max_gap": 0.015, "seconds": 1.559, "result": "ok"}
+{"n": 323, "sent": 46.144, "status": 200, "tokens": 200, "ttft": 3.41, "max_gap": 0.021, "seconds": 4.347, "result": "ok"}
+{"n": 324, "sent": 46.29, "status": 200, "tokens": 200, "ttft": 1.289, "max_gap": 0.012, "seconds": 2.25, "result": "ok"}
+{"n": 325, "sent": 46.429, "status": 200, "tokens": 200, "ttft": 1.894, "max_gap": 0.026, "seconds": 2.863, "result": "ok"}
+{"n": 326, "sent": 46.577, "status": 200, "tokens": 200, "ttft": 1.977, "max_gap": 0.015, "seconds": 2.932, "result": "ok"}
+{"n": 327, "sent": 46.718, "status": 200, "tokens": 200, "ttft": 1.762, "max_gap": 0.03, "seconds": 2.724, "result": "ok"}
+{"n": 328, "sent": 46.857, "status": 200, "tokens": 200, "ttft": 1.699, "max_gap": 0.015, "seconds": 2.671, "result": "ok"}
+{"n": 329, "sent": 47.002, "status": 200, "tokens": 200, "ttft": 1.557, "max_gap": 0.015, "seconds": 2.528, "result": "ok"}
+{"n": 330, "sent": 47.144, "status": 200, "tokens": 200, "ttft": 3.409, "max_gap": 0.017, "seconds": 4.296, "result": "ok"}
+{"n": 331, "sent": 47.289, "status": 200, "tokens": 200, "ttft": 1.54, "max_gap": 0.023, "seconds": 2.513, "result": "ok"}
+{"n": 332, "sent": 47.429, "status": 200, "tokens": 200, "ttft": 3.797, "max_gap": 0.012, "seconds": 4.534, "result": "ok"}
+{"n": 333, "sent": 47.576, "status": 200, "tokens": 200, "ttft": 1.969, "max_gap": 0.021, "seconds": 2.919, "result": "ok"}
+{"n": 334, "sent": 47.716, "status": 200, "tokens": 200, "ttft": 1.594, "max_gap": 0.023, "seconds": 2.557, "result": "ok"}
+{"n": 335, "sent": 47.858, "status": 200, "tokens": 200, "ttft": 1.637, "max_gap": 0.024, "seconds": 2.563, "result": "ok"}
+{"n": 336, "sent": 48.0, "status": 200, "tokens": 200, "ttft": 1.548, "max_gap": 0.021, "seconds": 2.49, "result": "ok"}
+{"n": 337, "sent": 48.144, "status": 200, "tokens": 200, "ttft": 1.407, "max_gap": 0.021, "seconds": 2.343, "result": "ok"}
+{"n": 338, "sent": 48.286, "status": 200, "tokens": 200, "ttft": 6.009, "max_gap": 0.016, "seconds": 6.933, "result": "ok"}
+{"n": 339, "sent": 48.433, "status": 200, "tokens": 200, "ttft": 2.07, "max_gap": 0.013, "seconds": 2.939, "result": "ok"}
+{"n": 340, "sent": 48.574, "status": 200, "tokens": 200, "ttft": 1.014, "max_gap": 0.034, "seconds": 1.971, "result": "ok"}
+{"n": 341, "sent": 48.718, "status": 200, "tokens": 200, "ttft": 1.787, "max_gap": 0.012, "seconds": 2.652, "result": "ok"}
+{"n": 342, "sent": 48.858, "status": 200, "tokens": 200, "ttft": 0.954, "max_gap": 0.026, "seconds": 1.907, "result": "ok"}
+{"n": 343, "sent": 49.005, "status": 200, "tokens": 200, "ttft": 1.279, "max_gap": 0.027, "seconds": 2.209, "result": "ok"}
+{"n": 344, "sent": 49.147, "status": 200, "tokens": 200, "ttft": 1.333, "max_gap": 0.017, "seconds": 2.211, "result": "ok"}
+{"n": 345, "sent": 49.286, "status": 200, "tokens": 200, "ttft": 1.488, "max_gap": 0.017, "seconds": 2.329, "result": "ok"}
+{"n": 346, "sent": 49.429, "status": 200, "tokens": 200, "ttft": 1.949, "max_gap": 0.011, "seconds": 2.64, "result": "ok"}
+{"n": 347, "sent": 49.574, "status": 200, "tokens": 200, "ttft": 1.877, "max_gap": 0.011, "seconds": 2.593, "result": "ok"}
+{"n": 348, "sent": 49.719, "status": 200, "tokens": 200, "ttft": 1.902, "max_gap": 0.01, "seconds": 2.636, "result": "ok"}
+{"n": 349, "sent": 49.861, "status": 200, "tokens": 200, "ttft": 3.987, "max_gap": 0.012, "seconds": 4.763, "result": "ok"}
+{"n": 350, "sent": 50.003, "status": 200, "tokens": 200, "ttft": 1.964, "max_gap": 0.012, "seconds": 2.695, "result": "ok"}
+{"n": 351, "sent": 50.145, "status": 200, "tokens": 200, "ttft": 1.931, "max_gap": 0.011, "seconds": 2.667, "result": "ok"}
+{"n": 352, "sent": 50.29, "status": 200, "tokens": 200, "ttft": 1.882, "max_gap": 0.011, "seconds": 2.618, "result": "ok"}
+{"n": 353, "sent": 50.431, "status": 200, "tokens": 200, "ttft": 1.93, "max_gap": 0.01, "seconds": 2.661, "result": "ok"}
+{"n": 354, "sent": 50.575, "status": 200, "tokens": 200, "ttft": 4.061, "max_gap": 0.141, "seconds": 5.114, "result": "ok"}
+{"n": 355, "sent": 50.719, "status": 200, "tokens": 200, "ttft": 1.986, "max_gap": 0.012, "seconds": 2.736, "result": "ok"}
+{"n": 356, "sent": 50.858, "status": 200, "tokens": 200, "ttft": 1.96, "max_gap": 0.014, "seconds": 2.708, "result": "ok"}
+{"n": 357, "sent": 51.003, "status": 200, "tokens": 200, "ttft": 1.911, "max_gap": 0.014, "seconds": 2.658, "result": "ok"}
+{"n": 358, "sent": 51.148, "status": 200, "tokens": 200, "ttft": 1.952, "max_gap": 0.014, "seconds": 2.695, "result": "ok"}
+{"n": 359, "sent": 51.289, "status": 200, "tokens": 200, "ttft": 5.923, "max_gap": 0.021, "seconds": 6.912, "result": "ok"}
+{"n": 360, "sent": 51.434, "status": 200, "tokens": 200, "ttft": 4.321, "max_gap": 0.017, "seconds": 5.293, "result": "ok"}
+{"n": 361, "sent": 51.577, "status": 200, "tokens": 200, "ttft": 1.896, "max_gap": 0.01, "seconds": 2.619, "result": "ok"}
+{"n": 362, "sent": 51.719, "status": 200, "tokens": 200, "ttft": 1.852, "max_gap": 0.01, "seconds": 2.568, "result": "ok"}
+{"n": 363, "sent": 51.858, "status": 200, "tokens": 200, "ttft": 1.809, "max_gap": 0.009, "seconds": 2.535, "result": "ok"}
+{"n": 364, "sent": 52.003, "status": 200, "tokens": 200, "ttft": 4.744, "max_gap": 0.017, "seconds": 5.703, "result": "ok"}
+{"n": 365, "sent": 52.145, "status": 200, "tokens": 200, "ttft": 5.46, "max_gap": 0.014, "seconds": 6.415, "result": "ok"}
+{"n": 366, "sent": 52.287, "status": 200, "tokens": 200, "ttft": 1.913, "max_gap": 0.016, "seconds": 2.798, "result": "ok"}
+{"n": 367, "sent": 52.431, "status": 200, "tokens": 200, "ttft": 1.971, "max_gap": 0.027, "seconds": 2.935, "result": "ok"}
+{"n": 368, "sent": 52.576, "status": 200, "tokens": 200, "ttft": 2.059, "max_gap": 0.148, "seconds": 3.113, "result": "ok"}
+{"n": 369, "sent": 52.719, "status": 200, "tokens": 200, "ttft": 1.917, "max_gap": 0.155, "seconds": 2.97, "result": "ok"}
+{"n": 370, "sent": 52.862, "status": 200, "tokens": 200, "ttft": 2.485, "max_gap": 0.152, "seconds": 3.421, "result": "ok"}
+{"n": 371, "sent": 53.005, "status": 200, "tokens": 200, "ttft": 5.336, "max_gap": 0.018, "seconds": 6.32, "result": "ok"}
+{"n": 372, "sent": 53.148, "status": 200, "tokens": 200, "ttft": 1.947, "max_gap": 0.158, "seconds": 2.937, "result": "ok"}
+{"n": 373, "sent": 53.291, "status": 200, "tokens": 200, "ttft": 1.943, "max_gap": 0.161, "seconds": 2.928, "result": "ok"}
+{"n": 374, "sent": 53.434, "status": 200, "tokens": 200, "ttft": 1.941, "max_gap": 0.147, "seconds": 2.915, "result": "ok"}
+{"n": 375, "sent": 53.577, "status": 200, "tokens": 200, "ttft": 2.722, "max_gap": 0.021, "seconds": 3.689, "result": "ok"}
+{"n": 376, "sent": 53.718, "status": 200, "tokens": 200, "ttft": 1.986, "max_gap": 0.015, "seconds": 2.928, "result": "ok"}
+{"n": 377, "sent": 53.858, "status": 200, "tokens": 200, "ttft": 5.768, "max_gap": 0.019, "seconds": 6.719, "result": "ok"}
+{"n": 378, "sent": 54.001, "status": 200, "tokens": 200, "ttft": 5.692, "max_gap": 0.021, "seconds": 6.657, "result": "ok"}
+{"n": 379, "sent": 54.146, "status": 200, "tokens": 200, "ttft": 1.949, "max_gap": 0.022, "seconds": 2.925, "result": "ok"}
+{"n": 380, "sent": 54.291, "status": 200, "tokens": 200, "ttft": 0.073, "max_gap": 0.011, "seconds": 1.01, "result": "ok"}
+{"n": 381, "sent": 54.429, "status": 200, "tokens": 200, "ttft": 1.802, "max_gap": 0.022, "seconds": 2.772, "result": "ok"}
+{"n": 382, "sent": 54.572, "status": 200, "tokens": 200, "ttft": 1.786, "max_gap": 0.023, "seconds": 2.758, "result": "ok"}
+{"n": 383, "sent": 54.716, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.145, "seconds": 1.031, "result": "ok"}
+{"n": 384, "sent": 54.859, "status": 200, "tokens": 200, "ttft": 1.793, "max_gap": 0.018, "seconds": 2.775, "result": "ok"}
+{"n": 385, "sent": 55.003, "status": 200, "tokens": 200, "ttft": 0.679, "max_gap": 0.016, "seconds": 1.584, "result": "ok"}
+{"n": 386, "sent": 55.145, "status": 200, "tokens": 200, "ttft": 1.937, "max_gap": 0.023, "seconds": 2.942, "result": "ok"}
+{"n": 387, "sent": 55.288, "status": 200, "tokens": 200, "ttft": 0.396, "max_gap": 0.016, "seconds": 1.336, "result": "ok"}
+{"n": 388, "sent": 55.434, "status": 200, "tokens": 200, "ttft": 1.908, "max_gap": 0.022, "seconds": 2.897, "result": "ok"}
+{"n": 389, "sent": 55.572, "status": 200, "tokens": 200, "ttft": 1.054, "max_gap": 0.016, "seconds": 1.994, "result": "ok"}
+{"n": 390, "sent": 55.719, "status": 200, "tokens": 200, "ttft": 1.922, "max_gap": 0.014, "seconds": 2.904, "result": "ok"}
+{"n": 391, "sent": 55.859, "status": 200, "tokens": 200, "ttft": 0.773, "max_gap": 0.021, "seconds": 1.735, "result": "ok"}
+{"n": 392, "sent": 56.002, "status": 200, "tokens": 200, "ttft": 3.636, "max_gap": 0.024, "seconds": 4.633, "result": "ok"}
+{"n": 393, "sent": 56.146, "status": 200, "tokens": 200, "ttft": 1.13, "max_gap": 0.018, "seconds": 2.111, "result": "ok"}
+{"n": 394, "sent": 56.289, "status": 200, "tokens": 200, "ttft": 1.808, "max_gap": 0.017, "seconds": 2.783, "result": "ok"}
+{"n": 395, "sent": 56.434, "status": 200, "tokens": 200, "ttft": 1.777, "max_gap": 0.014, "seconds": 2.76, "result": "ok"}
+{"n": 396, "sent": 56.572, "status": 200, "tokens": 200, "ttft": 1.039, "max_gap": 0.017, "seconds": 2.015, "result": "ok"}
+{"n": 397, "sent": 56.716, "status": 200, "tokens": 200, "ttft": 1.0, "max_gap": 0.018, "seconds": 1.985, "result": "ok"}
+{"n": 398, "sent": 56.858, "status": 200, "tokens": 200, "ttft": 1.409, "max_gap": 0.014, "seconds": 2.392, "result": "ok"}
+{"n": 399, "sent": 57.003, "status": 200, "tokens": 200, "ttft": 1.59, "max_gap": 0.015, "seconds": 2.584, "result": "ok"}
+{"n": 400, "sent": 57.148, "status": 200, "tokens": 200, "ttft": 1.446, "max_gap": 0.016, "seconds": 2.494, "result": "ok"}
+{"n": 401, "sent": 57.286, "status": 200, "tokens": 200, "ttft": 1.345, "max_gap": 0.029, "seconds": 2.396, "result": "ok"}
+{"n": 402, "sent": 57.43, "status": 200, "tokens": 200, "ttft": 1.282, "max_gap": 0.027, "seconds": 2.302, "result": "ok"}
+{"n": 403, "sent": 57.573, "status": 200, "tokens": 200, "ttft": 1.51, "max_gap": 0.031, "seconds": 2.51, "result": "ok"}
+{"n": 404, "sent": 57.717, "status": 200, "tokens": 200, "ttft": 1.544, "max_gap": 0.027, "seconds": 2.556, "result": "ok"}
+{"n": 405, "sent": 57.859, "status": 200, "tokens": 200, "ttft": 1.346, "max_gap": 0.031, "seconds": 2.351, "result": "ok"}
+{"n": 406, "sent": 58.005, "status": 200, "tokens": 200, "ttft": 1.331, "max_gap": 0.032, "seconds": 2.34, "result": "ok"}
+{"n": 407, "sent": 58.143, "status": 200, "tokens": 200, "ttft": 1.953, "max_gap": 0.02, "seconds": 2.941, "result": "ok"}
+{"n": 408, "sent": 58.291, "status": 200, "tokens": 200, "ttft": 1.934, "max_gap": 0.024, "seconds": 2.915, "result": "ok"}
+{"n": 409, "sent": 58.429, "status": 200, "tokens": 200, "ttft": 1.316, "max_gap": 0.024, "seconds": 2.294, "result": "ok"}
+{"n": 410, "sent": 58.574, "status": 200, "tokens": 200, "ttft": 1.713, "max_gap": 0.026, "seconds": 2.698, "result": "ok"}
+{"n": 411, "sent": 58.718, "status": 200, "tokens": 200, "ttft": 1.643, "max_gap": 0.024, "seconds": 2.618, "result": "ok"}
+{"n": 412, "sent": 58.857, "status": 200, "tokens": 200, "ttft": 1.807, "max_gap": 0.018, "seconds": 2.749, "result": "ok"}
+{"n": 413, "sent": 59.001, "status": 200, "tokens": 200, "ttft": 1.636, "max_gap": 0.017, "seconds": 2.569, "result": "ok"}
+{"n": 414, "sent": 59.148, "status": 200, "tokens": 200, "ttft": 1.496, "max_gap": 0.017, "seconds": 2.437, "result": "ok"}
+{"n": 415, "sent": 59.286, "status": 200, "tokens": 200, "ttft": 1.449, "max_gap": 0.014, "seconds": 2.387, "result": "ok"}
+{"n": 416, "sent": 59.432, "status": 200, "tokens": 200, "ttft": 1.663, "max_gap": 0.017, "seconds": 2.535, "result": "ok"}
+{"n": 417, "sent": 59.573, "status": 200, "tokens": 200, "ttft": 1.644, "max_gap": 0.018, "seconds": 2.478, "result": "ok"}
+{"n": 418, "sent": 59.719, "status": 200, "tokens": 200, "ttft": 1.628, "max_gap": 0.015, "seconds": 2.417, "result": "ok"}
+{"n": 419, "sent": 59.859, "status": 200, "tokens": 200, "ttft": 1.756, "max_gap": 0.007, "seconds": 2.444, "result": "ok"}

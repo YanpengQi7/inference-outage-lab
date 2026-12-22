@@ -53,6 +53,8 @@ def main():
     p.add_argument("--fault", choices=("none", "kill", "hang"), required=True)
     p.add_argument("--gateway-config", default="gateway.yaml")
     p.add_argument("--rate", type=float, default=4)
+    p.add_argument("--max-tokens", type=int, default=100)
+    p.add_argument("--slots", type=int, help="most requests one replica runs at once (vLLM --max-num-seqs)")
     p.add_argument("--fault-at", type=float, default=12)
     p.add_argument("--fault-end", type=float, default=32)
     p.add_argument("--seconds", type=float, default=45)
@@ -63,7 +65,8 @@ def main():
 
     def replica(port):
         return spawn([a.vllm, "serve", a.model, "--served-model-name", "m", "--host", "127.0.0.1", "--port", str(port),
-                      "--max-model-len", "2048", "--gpu-memory-utilization", "0.3"], f"logs/vllm-{port}.log")
+                      "--max-model-len", "2048", "--gpu-memory-utilization", "0.3",
+                      *(["--max-num-seqs", str(a.slots)] if a.slots else [])], f"logs/vllm-{port}.log")
 
     procs = {port: replica(port) for port in PORTS}
     procs["gateway"] = spawn([a.litellm, "--config", a.gateway_config, "--host", "127.0.0.1", "--port", str(GATEWAY)],
@@ -72,7 +75,7 @@ def main():
         for port in PORTS:
             wait_for(f"http://127.0.0.1:{port}/health", procs[port])
         wait_for(f"http://127.0.0.1:{GATEWAY}/health/liveliness", procs["gateway"])
-        load = [sys.executable, "load.py", "--key", "sk-local-test", "--max-tokens", "100"]
+        load = [sys.executable, "load.py", "--key", "sk-local-test", "--max-tokens", str(a.max_tokens)]
         for port in PORTS:  # warm up both replicas
             subprocess.run([*load, "--url", f"http://127.0.0.1:{port}", "--rate", "2", "--seconds", "2",
                             "--out", os.devnull], check=True)

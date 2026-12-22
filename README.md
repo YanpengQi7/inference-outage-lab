@@ -4,7 +4,9 @@ What do users see when one of your model servers breaks?
 
 This lab runs two real [vLLM](https://github.com/vllm-project/vllm) replicas behind a [LiteLLM](https://github.com/BerriAI/litellm) gateway, breaks one replica under load, and records what each client got.
 
-## First results
+## With spare capacity
+
+Light load: 4 requests per second, about 100 tokens each.
 
 | Fault on 1 of 2 replicas, for 15s | Requests sent during the fault | Failed | Waited over 1s | Longest wait for the first token |
 | --- | --- | --- | --- | --- |
@@ -22,10 +24,35 @@ Each case was run twice, and both numbers are shown.
 
 **One answer was cut off in each kill run.** The request that was running on the killed replica stopped half way. The gateway cannot retry it, because the user has already seen part of the answer.
 
+## Near full load
+
+Here each replica runs at most 4 requests at once, and each answer is 200 tokens. I measured the capacity with `capacity.py`: about 8 requests per second for both replicas, and 5.6 for one alone. One replica is broken for 20 seconds. Each run sends requests for 60 seconds, and each case was run twice.
+
+| Load | Fault | Gateway | Failed or cut off | Answered, but waited over 5s |
+| --- | --- | --- | --- | --- |
+| 5/s (300 requests) | Killed | default | 2, 7 | 0, 0 |
+| 7/s (420 requests) | None | default | 0, 0 | 0, 0 |
+| 7/s | Killed | default | 9, 7 | 83, 168 |
+| 7/s | Killed | 2s timeout, 2 retries | 43, 45 | 14, 20 |
+| 7/s | Killed | 2s timeout, no retries | 67, 73 | 0, 0 |
+| 7/s | Frozen | default | 1, 0 | 163, 181 |
+| 7/s | Frozen | 2s timeout, 2 retries | 27, 26 | 18, 15 |
+
+**Spare capacity decides how bad it gets.** At 5 requests per second, one replica could carry the load and few users noticed. At 7 it could not, and a queue built up.
+
+**The slow period lasts longer than the outage.** The killed replica was healthy again after about 13 seconds of startup. Requests sent 2 to 17 seconds later still waited a median of 4.0s and 7.6s for the first token. Without a fault it was 0.12s.
+
+**At full load, a timeout is a trade.** It turns long waits into errors. That can be the right choice, but it does not add capacity.
+
+**I expected retries to make things worse. They did not.** With the same timeout, removing the 2 retries raised the errors from 43 and 45 to 67 and 73. This is a small test, and it does not show that retries are safe in a bigger system.
+
 ## Limits
 
 - One Apple M5 Pro laptop, both replicas sharing one GPU. No Kubernetes and no NVIDIA GPU yet.
-- A small model (Qwen3-0.6B, 4-bit), 4 requests per second, 100 tokens each. This is a light load, so one replica could easily carry all of it.
+- Because the GPU is shared, the replica that is left gets about 40% faster when the other one breaks. With separate GPUs it would not, so the near-full-load results are probably too kind.
+- A small model (Qwen3-0.6B, 4-bit).
+- Two runs per case. The direction was the same both times, but the exact numbers moved a lot.
+- One extra run was started again because a replica did not become ready within 180 seconds. I did not find the cause.
 - Only LiteLLM 1.114.2 with its default routing, and vLLM 0.35.0 with vllm-metal 0.35.0.
 - The numbers show how the system behaves. They are not a speed benchmark.
 
@@ -36,10 +63,10 @@ python lab.py --vllm /path/to/vllm --litellm /path/to/litellm --model /path/to/m
   --fault hang --seconds 38 --fault-at 10 --fault-end 25 --out results/hang.jsonl
 ```
 
-`--fault` is `none`, `kill` or `hang`. Add `--gateway-config gateway-timeout.yaml` for the timeout case. The raw data for the table is in `results/`.
+`--fault` is `none`, `kill` or `hang`. Add `--gateway-config gateway-timeout.yaml` for the timeout case. For the near-full-load runs, use `--slots 4 --max-tokens 200 --rate 7 --fault-at 10 --fault-end 30 --seconds 60`. The raw data for both tables is in `results/`.
 
 ## Next
 
-- Run near full load, where losing one replica also overloads the other
+- Try limits that refuse extra work early, instead of a timeout
 - Compare other gateways and Kubernetes health checks
 - Repeat on NVIDIA GPUs with a larger model
