@@ -55,6 +55,8 @@ def main():
     p.add_argument("--rate", type=float, default=4)
     p.add_argument("--max-tokens", type=int, default=100)
     p.add_argument("--slots", type=int, help="most requests one replica runs at once (vLLM --max-num-seqs)")
+    p.add_argument("--limit", type=int, help="refuse new requests with a 503 above this many running or waiting on one replica "
+                                             "(vLLM --max-num-queued-reqs)")
     p.add_argument("--fault-at", type=float, default=12)
     p.add_argument("--fault-end", type=float, default=32)
     p.add_argument("--seconds", type=float, default=45)
@@ -66,7 +68,8 @@ def main():
     def replica(port):
         return spawn([a.vllm, "serve", a.model, "--served-model-name", "m", "--host", "127.0.0.1", "--port", str(port),
                       "--max-model-len", "2048", "--gpu-memory-utilization", "0.3",
-                      *(["--max-num-seqs", str(a.slots)] if a.slots else [])], f"logs/vllm-{port}.log")
+                      *(["--max-num-seqs", str(a.slots)] if a.slots else []),
+                      *(["--max-num-queued-reqs", str(a.limit)] if a.limit else [])], f"logs/vllm-{port}.log")
 
     procs = {port: replica(port) for port in PORTS}
     procs["gateway"] = spawn([a.litellm, "--config", a.gateway_config, "--host", "127.0.0.1", "--port", str(GATEWAY)],

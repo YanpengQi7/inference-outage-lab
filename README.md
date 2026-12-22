@@ -46,6 +46,37 @@ Here each replica runs at most 4 requests at once, and each answer is 200 tokens
 
 **I expected retries to make things worse. They did not.** With the same timeout, removing the 2 retries raised the errors from 43 and 45 to 67 and 73. This is a small test, and it does not show that retries are safe in a bigger system.
 
+## Refusing extra work early
+
+vLLM can refuse new requests with a 503 when it is full (`--max-num-queued-reqs`). Here each replica runs 4 requests and lets 4 more wait. One replica is killed for 20 seconds. Each case was run twice.
+
+At 7 requests per second (420 requests):
+
+| Setup | Failed or cut off | Answered, but waited over 5s | 95% of answers started within |
+| --- | --- | --- | --- |
+| No limit | 9, 7 | 83, 168 | 6.1s, 11.0s |
+| 2s timeout, 2 retries | 43, 45 | 14, 20 | 4.0s, 5.4s |
+| Limit of 8 per replica | 63, 63 | 4, 6 | 1.0s, 1.0s |
+
+**A limit keeps the accepted requests fast.** Half of the refused requests got their error within 0.04s, so the client can try something else. Without a fault, the limit refused nothing.
+
+**You can estimate the failures before the outage.** 7 requests per second come in and one replica can finish 5.6, so 1.4 per second have nowhere to go. The replica was gone for about 33 seconds, which makes about 46. The runs had 46 and 47 failures in that time.
+
+### Two safety features that work against each other
+
+LiteLLM stops using a replica for 5 seconds when more than half of its requests fail. That is a good way to avoid a broken replica. But a full replica that refuses extra work also returns errors.
+
+At 7 requests per second the errors stayed under half, and nothing went wrong. At 14, with one replica gone, the other had to refuse more than half. In the 18 seconds from 2s after the fault until its end:
+
+| Gateway | Answered, of 252 | Per second | Longest time with no answer |
+| --- | --- | --- | --- |
+| Default | 24, 24 | 1.3 | 4.9s, 4.9s |
+| `disable_cooldowns: true` | 98, 98 | 5.4 | 0.7s, 0.3s |
+
+**The gateway took the last healthy replica out of use, because it was protecting itself.** Clients got "No deployments available". With cooldown off, the same replica answered 4 times as many requests.
+
+Turning cooldown off has a cost: the gateway keeps trying the dead replica, and requests fail there too. If you use both features, test them together above your real capacity.
+
 ## Limits
 
 - One Apple M5 Pro laptop, both replicas sharing one GPU. No Kubernetes and no NVIDIA GPU yet.
@@ -65,11 +96,10 @@ python lab.py --vllm /path/to/vllm --litellm /path/to/litellm --model /path/to/m
   --fault hang --seconds 38 --fault-at 10 --fault-end 25 --out results/hang.jsonl
 ```
 
-`--fault` is `none`, `kill` or `hang`. Add `--gateway-config gateway-timeout.yaml` for the timeout case. For the near-full-load runs, use `--slots 4 --max-tokens 200 --rate 7 --fault-at 10 --fault-end 30 --seconds 60`. The raw data for both tables is in `results/`.
+`--fault` is `none`, `kill` or `hang`. Add `--gateway-config gateway-timeout.yaml` for the timeout case. For the near-full-load runs, use `--slots 4 --max-tokens 200 --rate 7 --fault-at 10 --fault-end 30 --seconds 60`. Add `--limit 8` to refuse extra work, and `--gateway-config gateway-no-cooldown.yaml` to turn cooldown off. The 14 per second runs use `--rate 14 --seconds 45`. The raw data for all tables is in `results/`.
 
 ## Next
 
-- Try limits that refuse extra work early, instead of a timeout
 - Compare other gateways and Kubernetes health checks
 - Repeat on NVIDIA GPUs with a larger model
 

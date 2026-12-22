@@ -1,0 +1,421 @@
+{"started": 1797977094.4599612, "url": "http://127.0.0.1:4100", "key": "sk-local-test", "model": "m", "rate": 7.0, "seconds": 60.0, "max_tokens": 200, "timeout": 30, "out": "results/load7-kill-limit-nocooldown-2.jsonl"}
+{"n": 0, "sent": 0.0, "status": 200, "tokens": 200, "ttft": 0.171, "max_gap": 0.01, "seconds": 1.004, "result": "ok"}
+{"n": 1, "sent": 0.148, "status": 200, "tokens": 200, "ttft": 0.082, "max_gap": 0.01, "seconds": 0.944, "result": "ok"}
+{"n": 2, "sent": 0.286, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.01, "seconds": 0.911, "result": "ok"}
+{"n": 3, "sent": 0.43, "status": 200, "tokens": 200, "ttft": 0.029, "max_gap": 0.013, "seconds": 0.93, "result": "ok"}
+{"n": 4, "sent": 0.575, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.013, "seconds": 0.95, "result": "ok"}
+{"n": 5, "sent": 0.719, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.011, "seconds": 0.953, "result": "ok"}
+{"n": 6, "sent": 0.858, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.012, "seconds": 0.962, "result": "ok"}
+{"n": 7, "sent": 1.003, "status": 200, "tokens": 200, "ttft": 0.047, "max_gap": 0.011, "seconds": 0.972, "result": "ok"}
+{"n": 8, "sent": 1.145, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.013, "seconds": 0.96, "result": "ok"}
+{"n": 9, "sent": 1.289, "status": 200, "tokens": 200, "ttft": 0.039, "max_gap": 0.011, "seconds": 0.962, "result": "ok"}
+{"n": 10, "sent": 1.431, "status": 200, "tokens": 200, "ttft": 0.033, "max_gap": 0.016, "seconds": 0.967, "result": "ok"}
+{"n": 11, "sent": 1.577, "status": 200, "tokens": 200, "ttft": 0.104, "max_gap": 0.01, "seconds": 1.029, "result": "ok"}
+{"n": 12, "sent": 1.719, "status": 200, "tokens": 200, "ttft": 0.04, "max_gap": 0.01, "seconds": 0.97, "result": "ok"}
+{"n": 13, "sent": 1.861, "status": 200, "tokens": 200, "ttft": 0.032, "max_gap": 0.013, "seconds": 0.963, "result": "ok"}
+{"n": 14, "sent": 2.005, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.012, "seconds": 0.964, "result": "ok"}
+{"n": 15, "sent": 2.148, "status": 200, "tokens": 200, "ttft": 0.033, "max_gap": 0.014, "seconds": 0.953, "result": "ok"}
+{"n": 16, "sent": 2.288, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.017, "seconds": 0.96, "result": "ok"}
+{"n": 17, "sent": 2.432, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.014, "seconds": 0.956, "result": "ok"}
+{"n": 18, "sent": 2.572, "status": 200, "tokens": 200, "ttft": 0.127, "max_gap": 0.013, "seconds": 1.04, "result": "ok"}
+{"n": 19, "sent": 2.716, "status": 200, "tokens": 200, "ttft": 0.037, "max_gap": 0.014, "seconds": 0.935, "result": "ok"}
+{"n": 20, "sent": 2.859, "status": 200, "tokens": 200, "ttft": 0.032, "max_gap": 0.014, "seconds": 0.946, "result": "ok"}
+{"n": 21, "sent": 3.002, "status": 200, "tokens": 200, "ttft": 0.255, "max_gap": 0.014, "seconds": 1.168, "result": "ok"}
+{"n": 22, "sent": 3.148, "status": 200, "tokens": 200, "ttft": 0.252, "max_gap": 0.018, "seconds": 1.169, "result": "ok"}
+{"n": 23, "sent": 3.286, "status": 200, "tokens": 200, "ttft": 0.336, "max_gap": 0.015, "seconds": 1.253, "result": "ok"}
+{"n": 24, "sent": 3.434, "status": 200, "tokens": 200, "ttft": 0.381, "max_gap": 0.015, "seconds": 1.313, "result": "ok"}
+{"n": 25, "sent": 3.574, "status": 200, "tokens": 200, "ttft": 0.045, "max_gap": 0.013, "seconds": 0.935, "result": "ok"}
+{"n": 26, "sent": 3.719, "status": 200, "tokens": 200, "ttft": 0.466, "max_gap": 0.016, "seconds": 1.41, "result": "ok"}
+{"n": 27, "sent": 3.862, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.016, "seconds": 0.977, "result": "ok"}
+{"n": 28, "sent": 4.005, "status": 200, "tokens": 200, "ttft": 0.319, "max_gap": 0.016, "seconds": 1.266, "result": "ok"}
+{"n": 29, "sent": 4.148, "status": 200, "tokens": 200, "ttft": 0.055, "max_gap": 0.013, "seconds": 1.027, "result": "ok"}
+{"n": 30, "sent": 4.286, "status": 200, "tokens": 200, "ttft": 0.265, "max_gap": 0.017, "seconds": 1.215, "result": "ok"}
+{"n": 31, "sent": 4.429, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.012, "seconds": 0.998, "result": "ok"}
+{"n": 32, "sent": 4.573, "status": 200, "tokens": 200, "ttft": 0.033, "max_gap": 0.012, "seconds": 0.992, "result": "ok"}
+{"n": 33, "sent": 4.715, "status": 200, "tokens": 200, "ttft": 0.046, "max_gap": 0.017, "seconds": 0.989, "result": "ok"}
+{"n": 34, "sent": 4.86, "status": 200, "tokens": 200, "ttft": 0.28, "max_gap": 0.014, "seconds": 1.208, "result": "ok"}
+{"n": 35, "sent": 5.002, "status": 200, "tokens": 200, "ttft": 0.279, "max_gap": 0.018, "seconds": 1.218, "result": "ok"}
+{"n": 36, "sent": 5.145, "status": 200, "tokens": 200, "ttft": 0.366, "max_gap": 0.014, "seconds": 1.311, "result": "ok"}
+{"n": 37, "sent": 5.289, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.011, "seconds": 0.987, "result": "ok"}
+{"n": 38, "sent": 5.434, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.011, "seconds": 0.977, "result": "ok"}
+{"n": 39, "sent": 5.574, "status": 200, "tokens": 200, "ttft": 0.139, "max_gap": 0.018, "seconds": 1.083, "result": "ok"}
+{"n": 40, "sent": 5.719, "status": 200, "tokens": 200, "ttft": 0.038, "max_gap": 0.011, "seconds": 0.988, "result": "ok"}
+{"n": 41, "sent": 5.859, "status": 200, "tokens": 200, "ttft": 0.22, "max_gap": 0.016, "seconds": 1.164, "result": "ok"}
+{"n": 42, "sent": 6.004, "status": 200, "tokens": 200, "ttft": 0.039, "max_gap": 0.012, "seconds": 0.983, "result": "ok"}
+{"n": 43, "sent": 6.143, "status": 200, "tokens": 200, "ttft": 0.088, "max_gap": 0.016, "seconds": 1.015, "result": "ok"}
+{"n": 44, "sent": 6.29, "status": 200, "tokens": 200, "ttft": 0.177, "max_gap": 0.016, "seconds": 1.091, "result": "ok"}
+{"n": 45, "sent": 6.431, "status": 200, "tokens": 200, "ttft": 0.236, "max_gap": 0.015, "seconds": 1.168, "result": "ok"}
+{"n": 46, "sent": 6.572, "status": 200, "tokens": 200, "ttft": 0.037, "max_gap": 0.011, "seconds": 0.973, "result": "ok"}
+{"n": 47, "sent": 6.716, "status": 200, "tokens": 200, "ttft": 0.037, "max_gap": 0.011, "seconds": 0.969, "result": "ok"}
+{"n": 48, "sent": 6.861, "status": 200, "tokens": 200, "ttft": 0.176, "max_gap": 0.015, "seconds": 1.096, "result": "ok"}
+{"n": 49, "sent": 7.002, "status": 200, "tokens": 200, "ttft": 0.174, "max_gap": 0.017, "seconds": 1.099, "result": "ok"}
+{"n": 50, "sent": 7.147, "status": 200, "tokens": 200, "ttft": 0.245, "max_gap": 0.012, "seconds": 1.187, "result": "ok"}
+{"n": 51, "sent": 7.286, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.01, "seconds": 0.972, "result": "ok"}
+{"n": 52, "sent": 7.431, "status": 200, "tokens": 200, "ttft": 0.04, "max_gap": 0.014, "seconds": 0.978, "result": "ok"}
+{"n": 53, "sent": 7.572, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.017, "seconds": 0.972, "result": "ok"}
+{"n": 54, "sent": 7.718, "status": 200, "tokens": 200, "ttft": 0.04, "max_gap": 0.014, "seconds": 0.982, "result": "ok"}
+{"n": 55, "sent": 7.859, "status": 200, "tokens": 200, "ttft": 0.04, "max_gap": 0.011, "seconds": 0.977, "result": "ok"}
+{"n": 56, "sent": 8.004, "status": 200, "tokens": 200, "ttft": 0.265, "max_gap": 0.016, "seconds": 1.188, "result": "ok"}
+{"n": 57, "sent": 8.143, "status": 200, "tokens": 200, "ttft": 0.032, "max_gap": 0.013, "seconds": 0.957, "result": "ok"}
+{"n": 58, "sent": 8.286, "status": 200, "tokens": 200, "ttft": 0.132, "max_gap": 0.014, "seconds": 1.073, "result": "ok"}
+{"n": 59, "sent": 8.431, "status": 200, "tokens": 200, "ttft": 0.032, "max_gap": 0.013, "seconds": 0.967, "result": "ok"}
+{"n": 60, "sent": 8.576, "status": 200, "tokens": 200, "ttft": 0.043, "max_gap": 0.016, "seconds": 0.977, "result": "ok"}
+{"n": 61, "sent": 8.719, "status": 200, "tokens": 200, "ttft": 0.033, "max_gap": 0.015, "seconds": 0.972, "result": "ok"}
+{"n": 62, "sent": 8.857, "status": 200, "tokens": 170, "ttft": 0.343, "max_gap": 0.017, "error": "{\"message\": \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>\", \"type\": \"internal_server_error\", \"param\": null, \"code\": \"500\"}", "seconds": 1.29, "result": "cut"}
+{"n": 63, "sent": 9.001, "status": 200, "tokens": 138, "ttft": 0.372, "max_gap": 0.015, "error": "{\"message\": \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>\", \"type\": \"internal_server_error\", \"param\": null, \"code\": \"500\"}", "seconds": 1.146, "result": "cut"}
+{"n": 64, "sent": 9.146, "status": 200, "tokens": 94, "ttft": 0.419, "max_gap": 0.015, "error": "{\"message\": \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>\", \"type\": \"internal_server_error\", \"param\": null, \"code\": \"500\"}", "seconds": 1.002, "result": "cut"}
+{"n": 65, "sent": 9.29, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.053, "seconds": 0.899, "result": "ok"}
+{"n": 66, "sent": 9.433, "status": 200, "tokens": 65, "ttft": 0.267, "max_gap": 0.009, "error": "{\"message\": \"litellm.APIConnectionError: APIConnectionError: Hosted_vllmException - Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>\", \"type\": \"internal_server_error\", \"param\": null, \"code\": \"500\"}", "seconds": 0.714, "result": "cut"}
+{"n": 67, "sent": 9.574, "status": 200, "tokens": 200, "ttft": 0.575, "max_gap": 0.032, "seconds": 1.29, "result": "ok"}
+{"n": 68, "sent": 9.715, "status": 200, "tokens": 200, "ttft": 0.48, "max_gap": 0.035, "seconds": 1.217, "result": "ok"}
+{"n": 69, "sent": 9.86, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.054, "seconds": 0.799, "result": "ok"}
+{"n": 70, "sent": 10.002, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.055, "seconds": 0.781, "result": "ok"}
+{"n": 71, "sent": 10.148, "status": 200, "tokens": 200, "ttft": 0.517, "max_gap": 0.017, "seconds": 1.254, "result": "ok"}
+{"n": 72, "sent": 10.289, "status": 200, "tokens": 200, "ttft": 0.5, "max_gap": 0.016, "seconds": 1.237, "result": "ok"}
+{"n": 73, "sent": 10.429, "status": 200, "tokens": 200, "ttft": 0.445, "max_gap": 0.02, "seconds": 1.202, "result": "ok"}
+{"n": 74, "sent": 10.573, "status": 200, "tokens": 200, "ttft": 0.364, "max_gap": 0.021, "seconds": 1.107, "result": "ok"}
+{"n": 75, "sent": 10.719, "status": 200, "tokens": 200, "ttft": 0.688, "max_gap": 0.021, "seconds": 1.45, "result": "ok"}
+{"n": 76, "sent": 10.86, "status": 200, "tokens": 200, "ttft": 0.671, "max_gap": 0.018, "seconds": 1.42, "result": "ok"}
+{"n": 77, "sent": 11.004, "status": 200, "tokens": 200, "ttft": 0.626, "max_gap": 0.015, "seconds": 1.358, "result": "ok"}
+{"n": 78, "sent": 11.143, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.053, "result": "failed"}
+{"n": 79, "sent": 11.289, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.044, "result": "failed"}
+{"n": 80, "sent": 11.434, "status": 200, "tokens": 200, "ttft": 0.253, "max_gap": 0.015, "seconds": 0.997, "result": "ok"}
+{"n": 81, "sent": 11.574, "status": 200, "tokens": 200, "ttft": 0.608, "max_gap": 0.011, "seconds": 1.322, "result": "ok"}
+{"n": 82, "sent": 11.715, "status": 200, "tokens": 200, "ttft": 0.571, "max_gap": 0.011, "seconds": 1.307, "result": "ok"}
+{"n": 83, "sent": 11.862, "status": 200, "tokens": 200, "ttft": 0.506, "max_gap": 0.011, "seconds": 1.237, "result": "ok"}
+{"n": 84, "sent": 12.005, "status": 200, "tokens": 200, "ttft": 0.433, "max_gap": 0.012, "seconds": 1.169, "result": "ok"}
+{"n": 85, "sent": 12.143, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.06, "result": "failed"}
+{"n": 86, "sent": 12.288, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.053, "result": "failed"}
+{"n": 87, "sent": 12.433, "status": 200, "tokens": 200, "ttft": 0.468, "max_gap": 0.011, "seconds": 1.198, "result": "ok"}
+{"n": 88, "sent": 12.574, "status": 200, "tokens": 200, "ttft": 0.454, "max_gap": 0.011, "seconds": 1.193, "result": "ok"}
+{"n": 89, "sent": 12.719, "status": 200, "tokens": 200, "ttft": 0.385, "max_gap": 0.013, "seconds": 1.114, "result": "ok"}
+{"n": 90, "sent": 12.862, "status": 200, "tokens": 200, "ttft": 0.316, "max_gap": 0.013, "seconds": 1.053, "result": "ok"}
+{"n": 91, "sent": 13.005, "status": 200, "tokens": 200, "ttft": 0.631, "max_gap": 0.014, "seconds": 1.366, "result": "ok"}
+{"n": 92, "sent": 13.144, "status": 200, "tokens": 200, "ttft": 0.631, "max_gap": 0.012, "seconds": 1.352, "result": "ok"}
+{"n": 93, "sent": 13.291, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.042, "result": "failed"}
+{"n": 94, "sent": 13.431, "status": 200, "tokens": 200, "ttft": 0.407, "max_gap": 0.013, "seconds": 1.143, "result": "ok"}
+{"n": 95, "sent": 13.572, "status": 200, "tokens": 200, "ttft": 0.344, "max_gap": 0.012, "seconds": 1.07, "result": "ok"}
+{"n": 96, "sent": 13.717, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.056, "result": "failed"}
+{"n": 97, "sent": 13.862, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.057, "result": "failed"}
+{"n": 98, "sent": 14.002, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.046, "result": "failed"}
+{"n": 99, "sent": 14.143, "status": 200, "tokens": 200, "ttft": 0.233, "max_gap": 0.012, "seconds": 0.949, "result": "ok"}
+{"n": 100, "sent": 14.291, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.044, "result": "failed"}
+{"n": 101, "sent": 14.434, "status": 200, "tokens": 200, "ttft": 0.066, "max_gap": 0.011, "seconds": 0.779, "result": "ok"}
+{"n": 102, "sent": 14.577, "status": 200, "tokens": 200, "ttft": 0.024, "max_gap": 0.011, "seconds": 0.746, "result": "ok"}
+{"n": 103, "sent": 14.719, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.041, "result": "failed"}
+{"n": 104, "sent": 14.862, "status": 200, "tokens": 200, "ttft": 0.044, "max_gap": 0.01, "seconds": 0.769, "result": "ok"}
+{"n": 105, "sent": 15.003, "status": 200, "tokens": 200, "ttft": 0.094, "max_gap": 0.01, "seconds": 0.819, "result": "ok"}
+{"n": 106, "sent": 15.145, "status": 200, "tokens": 200, "ttft": 0.072, "max_gap": 0.012, "seconds": 0.798, "result": "ok"}
+{"n": 107, "sent": 15.287, "status": 200, "tokens": 200, "ttft": 0.059, "max_gap": 0.01, "seconds": 0.786, "result": "ok"}
+{"n": 108, "sent": 15.433, "status": 200, "tokens": 200, "ttft": 0.205, "max_gap": 0.01, "seconds": 0.928, "result": "ok"}
+{"n": 109, "sent": 15.575, "status": 200, "tokens": 200, "ttft": 0.252, "max_gap": 0.012, "seconds": 0.977, "result": "ok"}
+{"n": 110, "sent": 15.714, "status": 200, "tokens": 200, "ttft": 0.234, "max_gap": 0.01, "seconds": 0.957, "result": "ok"}
+{"n": 111, "sent": 15.861, "status": 200, "tokens": 200, "ttft": 0.217, "max_gap": 0.011, "seconds": 0.943, "result": "ok"}
+{"n": 112, "sent": 16.0, "status": 200, "tokens": 200, "ttft": 0.366, "max_gap": 0.013, "seconds": 1.092, "result": "ok"}
+{"n": 113, "sent": 16.148, "status": 200, "tokens": 200, "ttft": 0.408, "max_gap": 0.01, "seconds": 1.133, "result": "ok"}
+{"n": 114, "sent": 16.287, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.042, "result": "failed"}
+{"n": 115, "sent": 16.431, "status": 200, "tokens": 200, "ttft": 0.246, "max_gap": 0.01, "seconds": 0.972, "result": "ok"}
+{"n": 116, "sent": 16.574, "status": 200, "tokens": 200, "ttft": 0.235, "max_gap": 0.011, "seconds": 0.96, "result": "ok"}
+{"n": 117, "sent": 16.719, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.045, "result": "failed"}
+{"n": 118, "sent": 16.858, "status": 200, "tokens": 200, "ttft": 0.239, "max_gap": 0.011, "seconds": 0.962, "result": "ok"}
+{"n": 119, "sent": 17.003, "status": 200, "tokens": 200, "ttft": 0.283, "max_gap": 0.009, "seconds": 1.005, "result": "ok"}
+{"n": 120, "sent": 17.148, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.044, "result": "failed"}
+{"n": 121, "sent": 17.291, "status": 200, "tokens": 200, "ttft": 0.116, "max_gap": 0.01, "seconds": 0.838, "result": "ok"}
+{"n": 122, "sent": 17.434, "status": 200, "tokens": 200, "ttft": 0.105, "max_gap": 0.011, "seconds": 0.825, "result": "ok"}
+{"n": 123, "sent": 17.577, "status": 200, "tokens": 200, "ttft": 0.249, "max_gap": 0.011, "seconds": 0.97, "result": "ok"}
+{"n": 124, "sent": 17.719, "status": 200, "tokens": 200, "ttft": 0.299, "max_gap": 0.011, "seconds": 1.017, "result": "ok"}
+{"n": 125, "sent": 17.858, "status": 200, "tokens": 200, "ttft": 0.276, "max_gap": 0.01, "seconds": 1.004, "result": "ok"}
+{"n": 126, "sent": 18.005, "status": 200, "tokens": 200, "ttft": 0.259, "max_gap": 0.012, "seconds": 0.997, "result": "ok"}
+{"n": 127, "sent": 18.144, "status": 200, "tokens": 200, "ttft": 0.407, "max_gap": 0.013, "seconds": 1.146, "result": "ok"}
+{"n": 128, "sent": 18.291, "status": 200, "tokens": 200, "ttft": 0.451, "max_gap": 0.012, "seconds": 1.19, "result": "ok"}
+{"n": 129, "sent": 18.43, "status": 200, "tokens": 200, "ttft": 0.445, "max_gap": 0.01, "seconds": 1.185, "result": "ok"}
+{"n": 130, "sent": 18.577, "status": 200, "tokens": 200, "ttft": 0.434, "max_gap": 0.011, "seconds": 1.158, "result": "ok"}
+{"n": 131, "sent": 18.719, "status": 200, "tokens": 200, "ttft": 0.581, "max_gap": 0.012, "seconds": 1.301, "result": "ok"}
+{"n": 132, "sent": 18.86, "status": 200, "tokens": 200, "ttft": 0.624, "max_gap": 0.011, "seconds": 1.347, "result": "ok"}
+{"n": 133, "sent": 19.002, "status": 200, "tokens": 200, "ttft": 0.616, "max_gap": 0.011, "seconds": 1.325, "result": "ok"}
+{"n": 134, "sent": 19.148, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.043, "result": "failed"}
+{"n": 135, "sent": 19.287, "status": 200, "tokens": 200, "ttft": 0.452, "max_gap": 0.011, "seconds": 1.172, "result": "ok"}
+{"n": 136, "sent": 19.431, "status": 200, "tokens": 200, "ttft": 0.595, "max_gap": 0.01, "seconds": 1.321, "result": "ok"}
+{"n": 137, "sent": 19.577, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.06, "result": "failed"}
+{"n": 138, "sent": 19.716, "status": 200, "tokens": 200, "ttft": 0.497, "max_gap": 0.012, "seconds": 1.216, "result": "ok"}
+{"n": 139, "sent": 19.862, "status": 200, "tokens": 200, "ttft": 0.47, "max_gap": 0.011, "seconds": 1.191, "result": "ok"}
+{"n": 140, "sent": 20.003, "status": 200, "tokens": 200, "ttft": 0.462, "max_gap": 0.011, "seconds": 1.181, "result": "ok"}
+{"n": 141, "sent": 20.148, "status": 200, "tokens": 200, "ttft": 0.612, "max_gap": 0.012, "seconds": 1.323, "result": "ok"}
+{"n": 142, "sent": 20.288, "status": 200, "tokens": 200, "ttft": 0.648, "max_gap": 0.011, "seconds": 1.37, "result": "ok"}
+{"n": 143, "sent": 20.43, "status": 200, "tokens": 200, "ttft": 0.627, "max_gap": 0.011, "seconds": 1.349, "result": "ok"}
+{"n": 144, "sent": 20.576, "status": 200, "tokens": 200, "ttft": 0.612, "max_gap": 0.012, "seconds": 1.335, "result": "ok"}
+{"n": 145, "sent": 20.719, "status": 200, "tokens": 200, "ttft": 0.757, "max_gap": 0.01, "seconds": 1.478, "result": "ok"}
+{"n": 146, "sent": 20.861, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.044, "result": "failed"}
+{"n": 147, "sent": 21.004, "status": 200, "tokens": 200, "ttft": 0.658, "max_gap": 0.009, "seconds": 1.38, "result": "ok"}
+{"n": 148, "sent": 21.145, "status": 200, "tokens": 200, "ttft": 0.639, "max_gap": 0.009, "seconds": 1.36, "result": "ok"}
+{"n": 149, "sent": 21.289, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.043, "result": "failed"}
+{"n": 150, "sent": 21.434, "status": 200, "tokens": 200, "ttft": 0.482, "max_gap": 0.011, "seconds": 1.202, "result": "ok"}
+{"n": 151, "sent": 21.577, "status": 200, "tokens": 200, "ttft": 0.625, "max_gap": 0.01, "seconds": 1.348, "result": "ok"}
+{"n": 152, "sent": 21.719, "status": 200, "tokens": 200, "ttft": 0.671, "max_gap": 0.011, "seconds": 1.396, "result": "ok"}
+{"n": 153, "sent": 21.862, "status": 200, "tokens": 200, "ttft": 0.648, "max_gap": 0.01, "seconds": 1.372, "result": "ok"}
+{"n": 154, "sent": 22.005, "status": 200, "tokens": 200, "ttft": 0.635, "max_gap": 0.011, "seconds": 1.36, "result": "ok"}
+{"n": 155, "sent": 22.148, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.037, "result": "failed"}
+{"n": 156, "sent": 22.286, "status": 200, "tokens": 200, "ttft": 0.643, "max_gap": 0.009, "seconds": 1.365, "result": "ok"}
+{"n": 157, "sent": 22.432, "status": 200, "tokens": 200, "ttft": 0.687, "max_gap": 0.01, "seconds": 1.407, "result": "ok"}
+{"n": 158, "sent": 22.577, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.042, "result": "failed"}
+{"n": 159, "sent": 22.719, "status": 200, "tokens": 200, "ttft": 0.52, "max_gap": 0.009, "seconds": 1.241, "result": "ok"}
+{"n": 160, "sent": 22.857, "status": 200, "tokens": 200, "ttft": 0.512, "max_gap": 0.009, "seconds": 1.233, "result": "ok"}
+{"n": 161, "sent": 23.001, "status": 200, "tokens": 200, "ttft": 0.655, "max_gap": 0.011, "seconds": 1.376, "result": "ok"}
+{"n": 162, "sent": 23.146, "status": 200, "tokens": 200, "ttft": 0.698, "max_gap": 0.01, "seconds": 1.418, "result": "ok"}
+{"n": 163, "sent": 23.289, "status": 200, "tokens": 200, "ttft": 0.676, "max_gap": 0.012, "seconds": 1.395, "result": "ok"}
+{"n": 164, "sent": 23.434, "status": 200, "tokens": 200, "ttft": 0.661, "max_gap": 0.012, "seconds": 1.382, "result": "ok"}
+{"n": 165, "sent": 23.574, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.035, "result": "failed"}
+{"n": 166, "sent": 23.715, "status": 200, "tokens": 200, "ttft": 0.667, "max_gap": 0.035, "seconds": 1.392, "result": "ok"}
+{"n": 167, "sent": 23.858, "status": 200, "tokens": 200, "ttft": 0.711, "max_gap": 0.036, "seconds": 1.438, "result": "ok"}
+{"n": 168, "sent": 24.005, "status": 200, "tokens": 200, "ttft": 0.683, "max_gap": 0.037, "seconds": 1.409, "result": "ok"}
+{"n": 169, "sent": 24.147, "status": 200, "tokens": 200, "ttft": 0.674, "max_gap": 0.037, "seconds": 1.397, "result": "ok"}
+{"n": 170, "sent": 24.289, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.041, "result": "failed"}
+{"n": 171, "sent": 24.431, "status": 200, "tokens": 200, "ttft": 0.681, "max_gap": 0.011, "seconds": 1.4, "result": "ok"}
+{"n": 172, "sent": 24.572, "status": 200, "tokens": 200, "ttft": 0.735, "max_gap": 0.01, "seconds": 1.448, "result": "ok"}
+{"n": 173, "sent": 24.719, "status": 200, "tokens": 200, "ttft": 0.701, "max_gap": 0.01, "seconds": 1.421, "result": "ok"}
+{"n": 174, "sent": 24.859, "status": 200, "tokens": 200, "ttft": 0.69, "max_gap": 0.012, "seconds": 1.411, "result": "ok"}
+{"n": 175, "sent": 25.002, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.084, "result": "failed"}
+{"n": 176, "sent": 25.143, "status": 200, "tokens": 200, "ttft": 0.694, "max_gap": 0.011, "seconds": 1.413, "result": "ok"}
+{"n": 177, "sent": 25.288, "status": 200, "tokens": 200, "ttft": 0.738, "max_gap": 0.011, "seconds": 1.464, "result": "ok"}
+{"n": 178, "sent": 25.431, "status": 200, "tokens": 200, "ttft": 0.713, "max_gap": 0.014, "seconds": 1.437, "result": "ok"}
+{"n": 179, "sent": 25.577, "status": 200, "tokens": 200, "ttft": 0.698, "max_gap": 0.015, "seconds": 1.42, "result": "ok"}
+{"n": 180, "sent": 25.719, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.034, "result": "failed"}
+{"n": 181, "sent": 25.862, "status": 200, "tokens": 200, "ttft": 0.7, "max_gap": 0.014, "seconds": 1.421, "result": "ok"}
+{"n": 182, "sent": 26.004, "status": 200, "tokens": 200, "ttft": 0.754, "max_gap": 0.013, "seconds": 1.481, "result": "ok"}
+{"n": 183, "sent": 26.148, "status": 200, "tokens": 200, "ttft": 0.729, "max_gap": 0.012, "seconds": 1.447, "result": "ok"}
+{"n": 184, "sent": 26.289, "status": 200, "tokens": 200, "ttft": 0.713, "max_gap": 0.011, "seconds": 1.437, "result": "ok"}
+{"n": 185, "sent": 26.43, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.038, "result": "failed"}
+{"n": 186, "sent": 26.576, "status": 200, "tokens": 200, "ttft": 0.714, "max_gap": 0.011, "seconds": 1.438, "result": "ok"}
+{"n": 187, "sent": 26.718, "status": 200, "tokens": 200, "ttft": 0.771, "max_gap": 0.016, "seconds": 1.481, "result": "ok"}
+{"n": 188, "sent": 26.86, "status": 200, "tokens": 200, "ttft": 0.739, "max_gap": 0.016, "seconds": 1.458, "result": "ok"}
+{"n": 189, "sent": 27.005, "status": 200, "tokens": 200, "ttft": 0.731, "max_gap": 0.012, "seconds": 1.445, "result": "ok"}
+{"n": 190, "sent": 27.146, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.036, "result": "failed"}
+{"n": 191, "sent": 27.286, "status": 200, "tokens": 200, "ttft": 0.736, "max_gap": 0.011, "seconds": 1.452, "result": "ok"}
+{"n": 192, "sent": 27.434, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.054, "result": "failed"}
+{"n": 193, "sent": 27.572, "status": 200, "tokens": 200, "ttft": 0.631, "max_gap": 0.01, "seconds": 1.351, "result": "ok"}
+{"n": 194, "sent": 27.715, "status": 200, "tokens": 200, "ttft": 0.608, "max_gap": 0.01, "seconds": 1.33, "result": "ok"}
+{"n": 195, "sent": 27.862, "status": 200, "tokens": 200, "ttft": 0.593, "max_gap": 0.011, "seconds": 1.321, "result": "ok"}
+{"n": 196, "sent": 28.001, "status": 200, "tokens": 200, "ttft": 0.742, "max_gap": 0.011, "seconds": 1.468, "result": "ok"}
+{"n": 197, "sent": 28.148, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.039, "result": "failed"}
+{"n": 198, "sent": 28.288, "status": 200, "tokens": 200, "ttft": 0.641, "max_gap": 0.01, "seconds": 1.362, "result": "ok"}
+{"n": 199, "sent": 28.431, "status": 200, "tokens": 200, "ttft": 0.619, "max_gap": 0.01, "seconds": 1.339, "result": "ok"}
+{"n": 200, "sent": 28.574, "status": 200, "tokens": 200, "ttft": 0.615, "max_gap": 0.01, "seconds": 1.327, "result": "ok"}
+{"n": 201, "sent": 28.718, "status": 200, "tokens": 200, "ttft": 0.762, "max_gap": 0.011, "seconds": 1.481, "result": "ok"}
+{"n": 202, "sent": 28.859, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.036, "result": "failed"}
+{"n": 203, "sent": 29.005, "status": 200, "tokens": 200, "ttft": 0.649, "max_gap": 0.011, "seconds": 1.39, "result": "ok"}
+{"n": 204, "sent": 29.148, "status": 200, "tokens": 200, "ttft": 0.628, "max_gap": 0.013, "seconds": 1.373, "result": "ok"}
+{"n": 205, "sent": 29.288, "status": 200, "tokens": 200, "ttft": 0.618, "max_gap": 0.012, "seconds": 1.367, "result": "ok"}
+{"n": 206, "sent": 29.434, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.057, "result": "failed"}
+{"n": 207, "sent": 29.572, "status": 200, "tokens": 200, "ttft": 0.633, "max_gap": 0.012, "seconds": 1.385, "result": "ok"}
+{"n": 208, "sent": 29.715, "status": 200, "tokens": 200, "ttft": 0.686, "max_gap": 0.011, "seconds": 1.433, "result": "ok"}
+{"n": 209, "sent": 29.862, "status": 200, "tokens": 200, "ttft": 0.664, "max_gap": 0.012, "seconds": 1.409, "result": "ok"}
+{"n": 210, "sent": 30.002, "status": 200, "tokens": 200, "ttft": 0.659, "max_gap": 0.011, "seconds": 1.402, "result": "ok"}
+{"n": 211, "sent": 30.148, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.051, "result": "failed"}
+{"n": 212, "sent": 30.288, "status": 200, "tokens": 200, "ttft": 0.674, "max_gap": 0.014, "seconds": 1.416, "result": "ok"}
+{"n": 213, "sent": 30.434, "status": 200, "tokens": 200, "ttft": 0.724, "max_gap": 0.013, "seconds": 1.468, "result": "ok"}
+{"n": 214, "sent": 30.572, "status": 200, "tokens": 200, "ttft": 0.704, "max_gap": 0.014, "seconds": 1.455, "result": "ok"}
+{"n": 215, "sent": 30.719, "status": 200, "tokens": 200, "ttft": 0.689, "max_gap": 0.012, "seconds": 1.455, "result": "ok"}
+{"n": 216, "sent": 30.861, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.04, "result": "failed"}
+{"n": 217, "sent": 31.005, "status": 200, "tokens": 200, "ttft": 0.705, "max_gap": 0.013, "seconds": 1.472, "result": "ok"}
+{"n": 218, "sent": 31.145, "status": 200, "tokens": 200, "ttft": 0.763, "max_gap": 0.017, "seconds": 1.517, "result": "ok"}
+{"n": 219, "sent": 31.289, "status": 200, "tokens": 200, "ttft": 0.743, "max_gap": 0.013, "seconds": 1.499, "result": "ok"}
+{"n": 220, "sent": 31.434, "status": 200, "tokens": 200, "ttft": 0.75, "max_gap": 0.011, "seconds": 1.491, "result": "ok"}
+{"n": 221, "sent": 31.573, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.043, "result": "failed"}
+{"n": 222, "sent": 31.716, "status": 200, "tokens": 200, "ttft": 0.766, "max_gap": 0.012, "seconds": 1.508, "result": "ok"}
+{"n": 223, "sent": 31.86, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.041, "result": "failed"}
+{"n": 224, "sent": 32.003, "status": 200, "tokens": 200, "ttft": 0.665, "max_gap": 0.013, "seconds": 1.417, "result": "ok"}
+{"n": 225, "sent": 32.148, "status": 200, "tokens": 200, "ttft": 0.646, "max_gap": 0.011, "seconds": 1.397, "result": "ok"}
+{"n": 226, "sent": 32.289, "status": 200, "tokens": 200, "ttft": 0.641, "max_gap": 0.011, "seconds": 1.392, "result": "ok"}
+{"n": 227, "sent": 32.43, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.051, "result": "failed"}
+{"n": 228, "sent": 32.573, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.044, "result": "failed"}
+{"n": 229, "sent": 32.717, "status": 200, "tokens": 200, "ttft": 0.512, "max_gap": 0.011, "seconds": 1.265, "result": "ok"}
+{"n": 230, "sent": 32.861, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.045, "result": "failed"}
+{"n": 231, "sent": 33.002, "status": 200, "tokens": 200, "ttft": 0.423, "max_gap": 0.012, "seconds": 1.184, "result": "ok"}
+{"n": 232, "sent": 33.148, "status": 200, "tokens": 200, "ttft": 0.403, "max_gap": 0.011, "seconds": 1.168, "result": "ok"}
+{"n": 233, "sent": 33.287, "status": 200, "tokens": 200, "ttft": 0.4, "max_gap": 0.013, "seconds": 1.156, "result": "ok"}
+{"n": 234, "sent": 33.431, "status": 200, "tokens": 200, "ttft": 0.556, "max_gap": 0.013, "seconds": 1.321, "result": "ok"}
+{"n": 235, "sent": 33.575, "status": 200, "tokens": 200, "ttft": 0.627, "max_gap": 0.013, "seconds": 1.371, "result": "ok"}
+{"n": 236, "sent": 33.719, "status": 200, "tokens": 200, "ttft": 0.612, "max_gap": 0.012, "seconds": 1.352, "result": "ok"}
+{"n": 237, "sent": 33.86, "status": 200, "tokens": 200, "ttft": 0.595, "max_gap": 0.011, "seconds": 1.348, "result": "ok"}
+{"n": 238, "sent": 34.005, "status": 200, "tokens": 200, "ttft": 0.766, "max_gap": 0.011, "seconds": 1.509, "result": "ok"}
+{"n": 239, "sent": 34.145, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.059, "result": "failed"}
+{"n": 240, "sent": 34.291, "status": 200, "tokens": 200, "ttft": 0.661, "max_gap": 0.012, "seconds": 1.42, "result": "ok"}
+{"n": 241, "sent": 34.432, "status": 200, "tokens": 200, "ttft": 0.645, "max_gap": 0.01, "seconds": 1.4, "result": "ok"}
+{"n": 242, "sent": 34.572, "status": 200, "tokens": 200, "ttft": 0.642, "max_gap": 0.01, "seconds": 1.398, "result": "ok"}
+{"n": 243, "sent": 34.714, "status": 500, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.InternalServerError: InternalServerError: Hosted_vllmException - Cannot connect to host REDACTED:8101 ssl:<ssl.SSLContext object at 0x11ba9a350> [Connect call failed ('REDACTED', 8101)]\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",", "seconds": 0.058, "result": "failed"}
+{"n": 244, "sent": 34.862, "status": 200, "tokens": 200, "ttft": 0.658, "max_gap": 0.012, "seconds": 1.402, "result": "ok"}
+{"n": 245, "sent": 35.001, "status": 200, "tokens": 200, "ttft": 0.714, "max_gap": 0.01, "seconds": 1.452, "result": "ok"}
+{"n": 246, "sent": 35.145, "status": 200, "tokens": 200, "ttft": 8.912, "max_gap": 0.019, "seconds": 9.813, "result": "ok"}
+{"n": 247, "sent": 35.286, "status": 200, "tokens": 200, "ttft": 0.552, "max_gap": 0.01, "seconds": 1.293, "result": "ok"}
+{"n": 248, "sent": 35.434, "status": 200, "tokens": 200, "ttft": 0.542, "max_gap": 0.01, "seconds": 1.277, "result": "ok"}
+{"n": 249, "sent": 35.575, "status": 200, "tokens": 200, "ttft": 0.695, "max_gap": 0.014, "seconds": 1.43, "result": "ok"}
+{"n": 250, "sent": 35.719, "status": 200, "tokens": 200, "ttft": 8.62, "max_gap": 0.033, "seconds": 9.594, "result": "ok"}
+{"n": 251, "sent": 35.859, "status": 200, "tokens": 200, "ttft": 0.601, "max_gap": 0.01, "seconds": 1.345, "result": "ok"}
+{"n": 252, "sent": 36.003, "status": 200, "tokens": 200, "ttft": 0.588, "max_gap": 0.012, "seconds": 1.317, "result": "ok"}
+{"n": 253, "sent": 36.148, "status": 200, "tokens": 200, "ttft": 5.957, "max_gap": 0.029, "seconds": 6.943, "result": "ok"}
+{"n": 254, "sent": 36.286, "status": 200, "tokens": 200, "ttft": 6.82, "max_gap": 0.021, "seconds": 7.756, "result": "ok"}
+{"n": 255, "sent": 36.434, "status": 200, "tokens": 200, "ttft": 0.285, "max_gap": 0.01, "seconds": 1.013, "result": "ok"}
+{"n": 256, "sent": 36.575, "status": 200, "tokens": 200, "ttft": 6.657, "max_gap": 0.021, "seconds": 7.614, "result": "ok"}
+{"n": 257, "sent": 36.715, "status": 200, "tokens": 200, "ttft": 0.299, "max_gap": 0.007, "seconds": 1.013, "result": "ok"}
+{"n": 258, "sent": 36.862, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 5.945, "result": "failed"}
+{"n": 259, "sent": 37.005, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 5.999, "result": "failed"}
+{"n": 260, "sent": 37.148, "status": 200, "tokens": 200, "ttft": 6.912, "max_gap": 0.016, "seconds": 7.866, "result": "ok"}
+{"n": 261, "sent": 37.288, "status": 200, "tokens": 200, "ttft": 6.778, "max_gap": 0.016, "seconds": 7.726, "result": "ok"}
+{"n": 262, "sent": 37.429, "status": 200, "tokens": 200, "ttft": 0.025, "max_gap": 0.008, "seconds": 0.737, "result": "ok"}
+{"n": 263, "sent": 37.577, "status": 200, "tokens": 200, "ttft": 0.024, "max_gap": 0.009, "seconds": 0.743, "result": "ok"}
+{"n": 264, "sent": 37.717, "status": 200, "tokens": 200, "ttft": 0.037, "max_gap": 0.009, "seconds": 0.771, "result": "ok"}
+{"n": 265, "sent": 37.858, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 5.952, "result": "failed"}
+{"n": 266, "sent": 38.005, "status": 200, "tokens": 200, "ttft": 0.024, "max_gap": 0.009, "seconds": 0.771, "result": "ok"}
+{"n": 267, "sent": 38.145, "status": 200, "tokens": 200, "ttft": 0.026, "max_gap": 0.009, "seconds": 0.774, "result": "ok"}
+{"n": 268, "sent": 38.291, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.008, "seconds": 0.783, "result": "ok"}
+{"n": 269, "sent": 38.429, "status": 200, "tokens": 200, "ttft": 0.063, "max_gap": 0.008, "seconds": 0.801, "result": "ok"}
+{"n": 270, "sent": 38.572, "status": 200, "tokens": 200, "ttft": 4.753, "max_gap": 0.021, "seconds": 5.719, "result": "ok"}
+{"n": 271, "sent": 38.714, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 3.996, "result": "failed"}
+{"n": 272, "sent": 38.861, "status": 200, "tokens": 200, "ttft": 0.026, "max_gap": 0.008, "seconds": 0.764, "result": "ok"}
+{"n": 273, "sent": 39.0, "status": 200, "tokens": 200, "ttft": 0.024, "max_gap": 0.01, "seconds": 0.764, "result": "ok"}
+{"n": 274, "sent": 39.143, "status": 200, "tokens": 200, "ttft": 0.024, "max_gap": 0.01, "seconds": 0.767, "result": "ok"}
+{"n": 275, "sent": 39.291, "status": 200, "tokens": 200, "ttft": 0.024, "max_gap": 0.012, "seconds": 0.773, "result": "ok"}
+{"n": 276, "sent": 39.43, "status": 200, "tokens": 200, "ttft": 0.201, "max_gap": 0.01, "seconds": 0.947, "result": "ok"}
+{"n": 277, "sent": 39.572, "status": 200, "tokens": 200, "ttft": 0.197, "max_gap": 0.009, "seconds": 0.939, "result": "ok"}
+{"n": 278, "sent": 39.719, "status": 200, "tokens": 200, "ttft": 0.197, "max_gap": 0.009, "seconds": 0.924, "result": "ok"}
+{"n": 279, "sent": 39.862, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 3.994, "result": "failed"}
+{"n": 280, "sent": 40.005, "status": 200, "tokens": 200, "ttft": 0.064, "max_gap": 0.007, "seconds": 0.776, "result": "ok"}
+{"n": 281, "sent": 40.148, "status": 200, "tokens": 200, "ttft": 2.079, "max_gap": 0.026, "seconds": 3.06, "result": "ok"}
+{"n": 282, "sent": 40.289, "status": 200, "tokens": 200, "ttft": 2.064, "max_gap": 0.032, "seconds": 3.054, "result": "ok"}
+{"n": 283, "sent": 40.434, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 2.133, "result": "failed"}
+{"n": 284, "sent": 40.577, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 2.067, "result": "failed"}
+{"n": 285, "sent": 40.719, "status": 200, "tokens": 200, "ttft": 0.023, "max_gap": 0.04, "seconds": 0.794, "result": "ok"}
+{"n": 286, "sent": 40.862, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 2.141, "result": "failed"}
+{"n": 287, "sent": 41.005, "status": 200, "tokens": 200, "ttft": 0.029, "max_gap": 0.041, "seconds": 0.739, "result": "ok"}
+{"n": 288, "sent": 41.148, "status": 200, "tokens": 200, "ttft": 1.092, "max_gap": 0.025, "seconds": 2.082, "result": "ok"}
+{"n": 289, "sent": 41.291, "status": 200, "tokens": 200, "ttft": 0.023, "max_gap": 0.042, "seconds": 0.727, "result": "ok"}
+{"n": 290, "sent": 41.434, "status": 200, "tokens": 200, "ttft": 1.669, "max_gap": 0.02, "seconds": 2.553, "result": "ok"}
+{"n": 291, "sent": 41.577, "status": 200, "tokens": 200, "ttft": 1.535, "max_gap": 0.022, "seconds": 2.471, "result": "ok"}
+{"n": 292, "sent": 41.719, "status": 200, "tokens": 200, "ttft": 0.386, "max_gap": 0.028, "seconds": 1.372, "result": "ok"}
+{"n": 293, "sent": 41.862, "status": 200, "tokens": 200, "ttft": 0.238, "max_gap": 0.028, "seconds": 1.198, "result": "ok"}
+{"n": 294, "sent": 42.003, "status": 200, "tokens": 200, "ttft": 0.102, "max_gap": 0.029, "seconds": 1.088, "result": "ok"}
+{"n": 295, "sent": 42.148, "status": 200, "tokens": 200, "ttft": 0.96, "max_gap": 0.021, "seconds": 1.9, "result": "ok"}
+{"n": 296, "sent": 42.288, "status": 200, "tokens": 200, "ttft": 0.043, "max_gap": 0.028, "seconds": 1.032, "result": "ok"}
+{"n": 297, "sent": 42.432, "status": 200, "tokens": 200, "ttft": 0.808, "max_gap": 0.024, "seconds": 1.786, "result": "ok"}
+{"n": 298, "sent": 42.572, "status": 200, "tokens": 200, "ttft": 0.782, "max_gap": 0.024, "seconds": 1.762, "result": "ok"}
+{"n": 299, "sent": 42.716, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.089, "result": "failed"}
+{"n": 300, "sent": 42.86, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.126, "result": "failed"}
+{"n": 301, "sent": 43.002, "status": 200, "tokens": 200, "ttft": 1.061, "max_gap": 0.015, "seconds": 2.011, "result": "ok"}
+{"n": 302, "sent": 43.148, "status": 200, "tokens": 200, "ttft": 1.069, "max_gap": 0.024, "seconds": 2.027, "result": "ok"}
+{"n": 303, "sent": 43.287, "status": 200, "tokens": 200, "ttft": 0.937, "max_gap": 0.033, "seconds": 1.916, "result": "ok"}
+{"n": 304, "sent": 43.429, "status": 200, "tokens": 200, "ttft": 0.876, "max_gap": 0.024, "seconds": 1.838, "result": "ok"}
+{"n": 305, "sent": 43.574, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.064, "result": "failed"}
+{"n": 306, "sent": 43.716, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.104, "result": "failed"}
+{"n": 307, "sent": 43.861, "status": 503, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "{\"error\":{\"message\":\"litellm.ServiceUnavailableError: ServiceUnavailableError: Hosted_vllmException - The engine is currently busy and cannot accept new requests. Please try again later or on a different instance.\\n\\nLiteLLM: model group 'm' failed with the error above. No fallback was attempted.\",\"", "seconds": 0.051, "result": "failed"}
+{"n": 308, "sent": 44.003, "status": 200, "tokens": 200, "ttft": 1.013, "max_gap": 0.02, "seconds": 1.923, "result": "ok"}
+{"n": 309, "sent": 44.146, "status": 200, "tokens": 200, "ttft": 0.884, "max_gap": 0.016, "seconds": 1.831, "result": "ok"}
+{"n": 310, "sent": 44.291, "status": 200, "tokens": 200, "ttft": 0.911, "max_gap": 0.018, "seconds": 1.849, "result": "ok"}
+{"n": 311, "sent": 44.431, "status": 200, "tokens": 200, "ttft": 0.602, "max_gap": 0.016, "seconds": 1.554, "result": "ok"}
+{"n": 312, "sent": 44.575, "status": 200, "tokens": 200, "ttft": 0.46, "max_gap": 0.017, "seconds": 1.41, "result": "ok"}
+{"n": 313, "sent": 44.719, "status": 200, "tokens": 200, "ttft": 0.491, "max_gap": 0.024, "seconds": 1.448, "result": "ok"}
+{"n": 314, "sent": 44.859, "status": 200, "tokens": 200, "ttft": 0.419, "max_gap": 0.019, "seconds": 1.38, "result": "ok"}
+{"n": 315, "sent": 45.001, "status": 200, "tokens": 200, "ttft": 0.332, "max_gap": 0.019, "seconds": 1.27, "result": "ok"}
+{"n": 316, "sent": 45.145, "status": 200, "tokens": 200, "ttft": 0.835, "max_gap": 0.014, "seconds": 1.746, "result": "ok"}
+{"n": 317, "sent": 45.289, "status": 200, "tokens": 200, "ttft": 0.88, "max_gap": 0.014, "seconds": 1.826, "result": "ok"}
+{"n": 318, "sent": 45.432, "status": 200, "tokens": 200, "ttft": 0.749, "max_gap": 0.017, "seconds": 1.71, "result": "ok"}
+{"n": 319, "sent": 45.576, "status": 200, "tokens": 200, "ttft": 0.411, "max_gap": 0.013, "seconds": 1.339, "result": "ok"}
+{"n": 320, "sent": 45.716, "status": 200, "tokens": 200, "ttft": 0.535, "max_gap": 0.014, "seconds": 1.499, "result": "ok"}
+{"n": 321, "sent": 45.861, "status": 200, "tokens": 200, "ttft": 0.421, "max_gap": 0.015, "seconds": 1.386, "result": "ok"}
+{"n": 322, "sent": 46.005, "status": 200, "tokens": 200, "ttft": 0.046, "max_gap": 0.015, "seconds": 1.029, "result": "ok"}
+{"n": 323, "sent": 46.148, "status": 200, "tokens": 200, "ttft": 0.065, "max_gap": 0.015, "seconds": 1.034, "result": "ok"}
+{"n": 324, "sent": 46.289, "status": 200, "tokens": 200, "ttft": 0.851, "max_gap": 0.016, "seconds": 1.776, "result": "ok"}
+{"n": 325, "sent": 46.432, "status": 200, "tokens": 200, "ttft": 0.489, "max_gap": 0.014, "seconds": 1.441, "result": "ok"}
+{"n": 326, "sent": 46.573, "status": 200, "tokens": 200, "ttft": 0.35, "max_gap": 0.02, "seconds": 1.306, "result": "ok"}
+{"n": 327, "sent": 46.716, "status": 200, "tokens": 200, "ttft": 0.432, "max_gap": 0.02, "seconds": 1.376, "result": "ok"}
+{"n": 328, "sent": 46.858, "status": 200, "tokens": 200, "ttft": 0.367, "max_gap": 0.019, "seconds": 1.314, "result": "ok"}
+{"n": 329, "sent": 47.0, "status": 200, "tokens": 200, "ttft": 0.258, "max_gap": 0.016, "seconds": 1.206, "result": "ok"}
+{"n": 330, "sent": 47.146, "status": 200, "tokens": 200, "ttft": 0.047, "max_gap": 0.016, "seconds": 0.99, "result": "ok"}
+{"n": 331, "sent": 47.288, "status": 200, "tokens": 200, "ttft": 0.801, "max_gap": 0.011, "seconds": 1.75, "result": "ok"}
+{"n": 332, "sent": 47.433, "status": 200, "tokens": 200, "ttft": 0.669, "max_gap": 0.013, "seconds": 1.631, "result": "ok"}
+{"n": 333, "sent": 47.573, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.021, "seconds": 0.988, "result": "ok"}
+{"n": 334, "sent": 47.715, "status": 200, "tokens": 200, "ttft": 0.466, "max_gap": 0.01, "seconds": 1.416, "result": "ok"}
+{"n": 335, "sent": 47.859, "status": 200, "tokens": 200, "ttft": 0.063, "max_gap": 0.013, "seconds": 1.029, "result": "ok"}
+{"n": 336, "sent": 48.002, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.015, "seconds": 0.996, "result": "ok"}
+{"n": 337, "sent": 48.147, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.017, "seconds": 1.009, "result": "ok"}
+{"n": 338, "sent": 48.288, "status": 200, "tokens": 200, "ttft": 0.282, "max_gap": 0.011, "seconds": 1.244, "result": "ok"}
+{"n": 339, "sent": 48.432, "status": 200, "tokens": 200, "ttft": 0.467, "max_gap": 0.015, "seconds": 1.412, "result": "ok"}
+{"n": 340, "sent": 48.572, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.01, "seconds": 1.004, "result": "ok"}
+{"n": 341, "sent": 48.719, "status": 200, "tokens": 200, "ttft": 0.345, "max_gap": 0.012, "seconds": 1.284, "result": "ok"}
+{"n": 342, "sent": 48.859, "status": 200, "tokens": 200, "ttft": 0.154, "max_gap": 0.015, "seconds": 1.102, "result": "ok"}
+{"n": 343, "sent": 49.003, "status": 200, "tokens": 200, "ttft": 0.163, "max_gap": 0.019, "seconds": 1.109, "result": "ok"}
+{"n": 344, "sent": 49.148, "status": 200, "tokens": 200, "ttft": 0.05, "max_gap": 0.011, "seconds": 1.024, "result": "ok"}
+{"n": 345, "sent": 49.287, "status": 200, "tokens": 200, "ttft": 0.037, "max_gap": 0.012, "seconds": 1.004, "result": "ok"}
+{"n": 346, "sent": 49.43, "status": 200, "tokens": 200, "ttft": 0.115, "max_gap": 0.019, "seconds": 1.069, "result": "ok"}
+{"n": 347, "sent": 49.574, "status": 200, "tokens": 200, "ttft": 0.282, "max_gap": 0.019, "seconds": 1.237, "result": "ok"}
+{"n": 348, "sent": 49.715, "status": 200, "tokens": 200, "ttft": 0.041, "max_gap": 0.011, "seconds": 1.001, "result": "ok"}
+{"n": 349, "sent": 49.857, "status": 200, "tokens": 200, "ttft": 0.116, "max_gap": 0.013, "seconds": 1.06, "result": "ok"}
+{"n": 350, "sent": 50.004, "status": 200, "tokens": 200, "ttft": 0.044, "max_gap": 0.011, "seconds": 0.994, "result": "ok"}
+{"n": 351, "sent": 50.144, "status": 200, "tokens": 200, "ttft": 0.038, "max_gap": 0.012, "seconds": 0.984, "result": "ok"}
+{"n": 352, "sent": 50.288, "status": 200, "tokens": 200, "ttft": 0.044, "max_gap": 0.013, "seconds": 0.988, "result": "ok"}
+{"n": 353, "sent": 50.431, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.018, "seconds": 0.98, "result": "ok"}
+{"n": 354, "sent": 50.574, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.011, "seconds": 0.972, "result": "ok"}
+{"n": 355, "sent": 50.719, "status": 200, "tokens": 200, "ttft": 0.041, "max_gap": 0.014, "seconds": 0.969, "result": "ok"}
+{"n": 356, "sent": 50.858, "status": 200, "tokens": 200, "ttft": 0.153, "max_gap": 0.013, "seconds": 1.074, "result": "ok"}
+{"n": 357, "sent": 51.001, "status": 200, "tokens": 200, "ttft": 0.039, "max_gap": 0.013, "seconds": 0.967, "result": "ok"}
+{"n": 358, "sent": 51.143, "status": 200, "tokens": 200, "ttft": 0.143, "max_gap": 0.014, "seconds": 1.068, "result": "ok"}
+{"n": 359, "sent": 51.29, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.012, "seconds": 0.964, "result": "ok"}
+{"n": 360, "sent": 51.433, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.014, "seconds": 0.966, "result": "ok"}
+{"n": 361, "sent": 51.572, "status": 200, "tokens": 200, "ttft": 0.125, "max_gap": 0.014, "seconds": 1.054, "result": "ok"}
+{"n": 362, "sent": 51.718, "status": 200, "tokens": 200, "ttft": 0.037, "max_gap": 0.012, "seconds": 0.974, "result": "ok"}
+{"n": 363, "sent": 51.859, "status": 200, "tokens": 200, "ttft": 0.083, "max_gap": 0.014, "seconds": 0.997, "result": "ok"}
+{"n": 364, "sent": 52.003, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.013, "seconds": 0.968, "result": "ok"}
+{"n": 365, "sent": 52.145, "status": 200, "tokens": 200, "ttft": 0.077, "max_gap": 0.012, "seconds": 0.986, "result": "ok"}
+{"n": 366, "sent": 52.289, "status": 200, "tokens": 200, "ttft": 0.03, "max_gap": 0.018, "seconds": 0.954, "result": "ok"}
+{"n": 367, "sent": 52.431, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.014, "seconds": 0.954, "result": "ok"}
+{"n": 368, "sent": 52.575, "status": 200, "tokens": 200, "ttft": 0.126, "max_gap": 0.018, "seconds": 1.032, "result": "ok"}
+{"n": 369, "sent": 52.715, "status": 200, "tokens": 200, "ttft": 0.267, "max_gap": 0.018, "seconds": 1.187, "result": "ok"}
+{"n": 370, "sent": 52.858, "status": 200, "tokens": 200, "ttft": 0.036, "max_gap": 0.011, "seconds": 0.959, "result": "ok"}
+{"n": 371, "sent": 53.001, "status": 200, "tokens": 200, "ttft": 0.254, "max_gap": 0.015, "seconds": 1.183, "result": "ok"}
+{"n": 372, "sent": 53.145, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.015, "seconds": 0.969, "result": "ok"}
+{"n": 373, "sent": 53.286, "status": 200, "tokens": 200, "ttft": 0.109, "max_gap": 0.016, "seconds": 1.044, "result": "ok"}
+{"n": 374, "sent": 53.431, "status": 200, "tokens": 200, "ttft": 0.189, "max_gap": 0.015, "seconds": 1.145, "result": "ok"}
+{"n": 375, "sent": 53.573, "status": 200, "tokens": 200, "ttft": 0.045, "max_gap": 0.015, "seconds": 1.02, "result": "ok"}
+{"n": 376, "sent": 53.719, "status": 200, "tokens": 200, "ttft": 0.041, "max_gap": 0.015, "seconds": 0.997, "result": "ok"}
+{"n": 377, "sent": 53.861, "status": 200, "tokens": 200, "ttft": 0.05, "max_gap": 0.016, "seconds": 0.99, "result": "ok"}
+{"n": 378, "sent": 54.002, "status": 200, "tokens": 200, "ttft": 0.04, "max_gap": 0.086, "seconds": 1.076, "result": "ok"}
+{"n": 379, "sent": 54.148, "status": 200, "tokens": 200, "ttft": 0.046, "max_gap": 0.077, "seconds": 0.984, "result": "ok"}
+{"n": 380, "sent": 54.288, "status": 200, "tokens": 200, "ttft": 0.051, "max_gap": 0.08, "seconds": 0.988, "result": "ok"}
+{"n": 381, "sent": 54.43, "status": 200, "tokens": 200, "ttft": 0.033, "max_gap": 0.085, "seconds": 0.974, "result": "ok"}
+{"n": 382, "sent": 54.574, "status": 200, "tokens": 200, "ttft": 0.058, "max_gap": 0.087, "seconds": 0.991, "result": "ok"}
+{"n": 383, "sent": 54.719, "status": 200, "tokens": 200, "ttft": 0.038, "max_gap": 0.082, "seconds": 0.97, "result": "ok"}
+{"n": 384, "sent": 54.859, "status": 200, "tokens": 200, "ttft": 0.212, "max_gap": 0.013, "seconds": 1.056, "result": "ok"}
+{"n": 385, "sent": 55.003, "status": 200, "tokens": 200, "ttft": 0.1, "max_gap": 0.012, "seconds": 1.032, "result": "ok"}
+{"n": 386, "sent": 55.144, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.014, "seconds": 0.964, "result": "ok"}
+{"n": 387, "sent": 55.288, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.011, "seconds": 0.953, "result": "ok"}
+{"n": 388, "sent": 55.434, "status": 200, "tokens": 200, "ttft": 0.03, "max_gap": 0.014, "seconds": 0.954, "result": "ok"}
+{"n": 389, "sent": 55.574, "status": 200, "tokens": 200, "ttft": 0.124, "max_gap": 0.017, "seconds": 1.045, "result": "ok"}
+{"n": 390, "sent": 55.715, "status": 200, "tokens": 200, "ttft": 0.21, "max_gap": 0.015, "seconds": 1.139, "result": "ok"}
+{"n": 391, "sent": 55.858, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.015, "seconds": 0.966, "result": "ok"}
+{"n": 392, "sent": 56.002, "status": 200, "tokens": 200, "ttft": 0.116, "max_gap": 0.019, "seconds": 1.039, "result": "ok"}
+{"n": 393, "sent": 56.148, "status": 200, "tokens": 200, "ttft": 0.25, "max_gap": 0.012, "seconds": 1.171, "result": "ok"}
+{"n": 394, "sent": 56.291, "status": 200, "tokens": 200, "ttft": 0.033, "max_gap": 0.015, "seconds": 0.966, "result": "ok"}
+{"n": 395, "sent": 56.433, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.016, "seconds": 0.971, "result": "ok"}
+{"n": 396, "sent": 56.576, "status": 200, "tokens": 200, "ttft": 0.05, "max_gap": 0.014, "seconds": 0.966, "result": "ok"}
+{"n": 397, "sent": 56.719, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.013, "seconds": 0.944, "result": "ok"}
+{"n": 398, "sent": 56.861, "status": 200, "tokens": 200, "ttft": 0.034, "max_gap": 0.016, "seconds": 0.954, "result": "ok"}
+{"n": 399, "sent": 57.005, "status": 200, "tokens": 200, "ttft": 0.261, "max_gap": 0.017, "seconds": 1.174, "result": "ok"}
+{"n": 400, "sent": 57.148, "status": 200, "tokens": 200, "ttft": 0.266, "max_gap": 0.013, "seconds": 1.18, "result": "ok"}
+{"n": 401, "sent": 57.287, "status": 200, "tokens": 200, "ttft": 0.264, "max_gap": 0.017, "seconds": 1.187, "result": "ok"}
+{"n": 402, "sent": 57.434, "status": 200, "tokens": 200, "ttft": 0.39, "max_gap": 0.014, "seconds": 1.322, "result": "ok"}
+{"n": 403, "sent": 57.577, "status": 200, "tokens": 200, "ttft": 0.035, "max_gap": 0.014, "seconds": 0.956, "result": "ok"}
+{"n": 404, "sent": 57.719, "status": 200, "tokens": 200, "ttft": 0.471, "max_gap": 0.018, "seconds": 1.406, "result": "ok"}
+{"n": 405, "sent": 57.86, "status": 200, "tokens": 200, "ttft": 0.031, "max_gap": 0.015, "seconds": 0.983, "result": "ok"}
+{"n": 406, "sent": 58.003, "status": 200, "tokens": 200, "ttft": 0.03, "max_gap": 0.014, "seconds": 0.983, "result": "ok"}
+{"n": 407, "sent": 58.148, "status": 200, "tokens": 200, "ttft": 0.19, "max_gap": 0.018, "seconds": 1.126, "result": "ok"}
+{"n": 408, "sent": 58.289, "status": 200, "tokens": 200, "ttft": 0.196, "max_gap": 0.014, "seconds": 1.137, "result": "ok"}
+{"n": 409, "sent": 58.434, "status": 200, "tokens": 200, "ttft": 0.047, "max_gap": 0.015, "seconds": 0.977, "result": "ok"}
+{"n": 410, "sent": 58.575, "status": 200, "tokens": 200, "ttft": 0.193, "max_gap": 0.017, "seconds": 1.098, "result": "ok"}
+{"n": 411, "sent": 58.715, "status": 200, "tokens": 200, "ttft": 0.05, "max_gap": 0.013, "seconds": 0.935, "result": "ok"}
+{"n": 412, "sent": 58.858, "status": 200, "tokens": 200, "ttft": 0.278, "max_gap": 0.017, "seconds": 1.103, "result": "ok"}
+{"n": 413, "sent": 59.002, "status": 200, "tokens": 200, "ttft": 0.282, "max_gap": 0.016, "seconds": 1.077, "result": "ok"}
+{"n": 414, "sent": 59.144, "status": 200, "tokens": 200, "ttft": 0.293, "max_gap": 0.009, "seconds": 1.045, "result": "ok"}
+{"n": 415, "sent": 59.286, "status": 200, "tokens": 200, "ttft": 0.393, "max_gap": 0.01, "seconds": 1.118, "result": "ok"}
+{"n": 416, "sent": 59.43, "status": 200, "tokens": 200, "ttft": 0.537, "max_gap": 0.01, "seconds": 1.262, "result": "ok"}
+{"n": 417, "sent": 59.572, "status": 200, "tokens": 200, "ttft": 0.512, "max_gap": 0.012, "seconds": 1.231, "result": "ok"}
+{"n": 418, "sent": 59.715, "status": 200, "tokens": 200, "ttft": 0.479, "max_gap": 0.012, "seconds": 1.188, "result": "ok"}
+{"n": 419, "sent": 59.859, "status": 200, "tokens": 200, "ttft": 0.551, "max_gap": 0.005, "seconds": 1.222, "result": "ok"}
