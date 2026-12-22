@@ -1,0 +1,8 @@
+# Same as gateway.yaml, but give up on a replica that sends nothing for 2 seconds and try again.
+model_list:
+  - model_name: m
+    litellm_params: {model: hosted_vllm/m, api_base: "http://127.0.0.1:8101/v1", api_key: none}
+  - model_name: m
+    litellm_params: {model: hosted_vllm/m, api_base: "http://127.0.0.1:8102/v1", api_key: none}
+general_settings: {master_key: sk-local-test}
+router_settings: {stream_timeout: 2, num_retries: 2}

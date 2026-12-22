@@ -1,0 +1,7 @@
+# Two vLLM replicas behind one model name. Default LiteLLM routing, retries and timeouts unless noted.
+model_list:
+  - model_name: m
+    litellm_params: {model: hosted_vllm/m, api_base: "http://127.0.0.1:8101/v1", api_key: none}
+  - model_name: m
+    litellm_params: {model: hosted_vllm/m, api_base: "http://127.0.0.1:8102/v1", api_key: none}
+general_settings: {master_key: sk-local-test}

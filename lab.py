@@ -1,0 +1,107 @@
+"""Run two vLLM replicas behind LiteLLM, break one under load, and record what clients saw.
+
+python lab.py --vllm VLLM_BIN --litellm LITELLM_BIN --model MODEL_DIR --fault kill|hang --out results/kill.jsonl
+"""
+import argparse
+import os
+import signal
+import subprocess
+import sys
+import time
+import urllib.request
+
+PORTS = (8101, 8102)
+GATEWAY = 4100
+
+
+def healthy(url):
+    try:
+        with urllib.request.urlopen(url, timeout=2) as r:
+            return r.status == 200
+    except OSError:
+        return False
+
+
+def wait_for(url, proc, limit=180):
+    end = time.time() + limit
+    while time.time() < end:
+        if healthy(url):
+            return
+        if proc.poll() is not None:
+            sys.exit(f"process exited before {url} was ready")
+        time.sleep(0.5)
+    sys.exit(f"{url} was not ready after {limit}s")
+
+
+def spawn(cmd, log, env=None):
+    return subprocess.Popen(cmd, stdout=open(log, "a"), stderr=subprocess.STDOUT, start_new_session=True,
+                            env={**os.environ, **(env or {})})
+
+
+def signal_group(proc, sig):
+    try:
+        os.killpg(proc.pid, sig)
+    except (ProcessLookupError, PermissionError):  # macOS gives PermissionError for a group that has already exited
+        pass
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--vllm", required=True)
+    p.add_argument("--litellm", required=True)
+    p.add_argument("--model", required=True)
+    p.add_argument("--fault", choices=("none", "kill", "hang"), required=True)
+    p.add_argument("--gateway-config", default="gateway.yaml")
+    p.add_argument("--rate", type=float, default=4)
+    p.add_argument("--fault-at", type=float, default=12)
+    p.add_argument("--fault-end", type=float, default=32)
+    p.add_argument("--seconds", type=float, default=45)
+    p.add_argument("--out", required=True)
+    a = p.parse_args()
+    os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    os.makedirs("logs", exist_ok=True)
+
+    def replica(port):
+        return spawn([a.vllm, "serve", a.model, "--served-model-name", "m", "--host", "127.0.0.1", "--port", str(port),
+                      "--max-model-len", "2048", "--gpu-memory-utilization", "0.3"], f"logs/vllm-{port}.log")
+
+    procs = {port: replica(port) for port in PORTS}
+    procs["gateway"] = spawn([a.litellm, "--config", a.gateway_config, "--host", "127.0.0.1", "--port", str(GATEWAY)],
+                             "logs/gateway.log", {"LITELLM_LOCAL_MODEL_COST_MAP": "True", "LITELLM_TELEMETRY": "False"})
+    try:
+        for port in PORTS:
+            wait_for(f"http://127.0.0.1:{port}/health", procs[port])
+        wait_for(f"http://127.0.0.1:{GATEWAY}/health/liveliness", procs["gateway"])
+        load = [sys.executable, "load.py", "--key", "sk-local-test", "--max-tokens", "100"]
+        for port in PORTS:  # warm up both replicas
+            subprocess.run([*load, "--url", f"http://127.0.0.1:{port}", "--rate", "2", "--seconds", "2",
+                            "--out", os.devnull], check=True)
+        run = subprocess.Popen([*load, "--url", f"http://127.0.0.1:{GATEWAY}", "--rate", str(a.rate),
+                                "--seconds", str(a.seconds), "--out", a.out])
+        t0 = time.time()
+        time.sleep(a.fault_at)
+        victim = PORTS[0]
+        if a.fault == "kill":
+            signal_group(procs[victim], signal.SIGKILL)
+        elif a.fault == "hang":
+            signal_group(procs[victim], signal.SIGSTOP)
+        time.sleep(max(0, t0 + a.fault_end - time.time()))
+        if a.fault == "kill":
+            procs[victim] = replica(victim)
+            wait_for(f"http://127.0.0.1:{victim}/health", procs[victim])
+            print(f"replica answered /health {time.time() - t0 - a.fault_end:.1f}s after it was started again")
+        elif a.fault == "hang":
+            signal_group(procs[victim], signal.SIGCONT)
+        run.wait()
+    finally:
+        for proc in procs.values():
+            signal_group(proc, signal.SIGCONT)
+            signal_group(proc, signal.SIGTERM)
+        time.sleep(3)
+        for proc in procs.values():
+            signal_group(proc, signal.SIGKILL)
+    subprocess.run([sys.executable, "report.py", a.out, "--fault-at", str(a.fault_at), "--fault-end", str(a.fault_end)])
+
+
+if __name__ == "__main__":
+    main()
