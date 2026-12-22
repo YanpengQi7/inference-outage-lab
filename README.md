@@ -58,6 +58,8 @@ Here each replica runs at most 4 requests at once, and each answer is 200 tokens
 
 ## Run it
 
+You need an Apple silicon Mac with [vllm-metal](https://github.com/vllm-project/vllm-metal), LiteLLM with its proxy (`pip install 'litellm[proxy]'`), and a small model in MLX format. I used `mlx-community/Qwen3-0.6B-4bit`. The scripts use only the Python standard library.
+
 ```sh
 python lab.py --vllm /path/to/vllm --litellm /path/to/litellm --model /path/to/model \
   --fault hang --seconds 38 --fault-at 10 --fault-end 25 --out results/hang.jsonl
@@ -70,3 +72,7 @@ python lab.py --vllm /path/to/vllm --litellm /path/to/litellm --model /path/to/m
 - Try limits that refuse extra work early, instead of a timeout
 - Compare other gateways and Kubernetes health checks
 - Repeat on NVIDIA GPUs with a larger model
+
+## License
+
+MIT
