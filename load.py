@@ -11,7 +11,7 @@ import time
 import urllib.parse
 
 
-def one(url, key, model, max_tokens, timeout, started, n):
+def one(url, key, model, max_tokens, timeout, started, n, prompt_words=0):
     u = urllib.parse.urlparse(url)
     row = {"n": n, "sent": round(time.time() - started, 3), "status": 0, "tokens": 0, "ttft": None, "max_gap": 0.0}
     t0 = last = time.time()
@@ -21,7 +21,7 @@ def one(url, key, model, max_tokens, timeout, started, n):
     try:
         body = {
             "model": model, "stream": True, "max_tokens": max_tokens, "ignore_eos": True,
-            "messages": [{"role": "user", "content": f"Request {n}. Count up from 1, one number per line."}],
+            "messages": [{"role": "user", "content": f"Request {n}. " + "word " * prompt_words + "Count up from 1, one number per line."}],
         }
         conn.request("POST", "/v1/chat/completions", json.dumps(body),
                      {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
@@ -75,6 +75,7 @@ def main():
     p.add_argument("--rate", type=float, default=4)
     p.add_argument("--seconds", type=float, default=60)
     p.add_argument("--max-tokens", type=int, default=100)
+    p.add_argument("--prompt-words", type=int, default=0, help="make every prompt longer by this many words")
     p.add_argument("--timeout", type=float, default=30)
     p.add_argument("--out", required=True)
     a = p.parse_args()
@@ -82,7 +83,7 @@ def main():
     started = time.time()
 
     def run(n):
-        row = one(a.url, a.key, a.model, a.max_tokens, a.timeout, started, n)
+        row = one(a.url, a.key, a.model, a.max_tokens, a.timeout, started, n, a.prompt_words)
         with lock:
             rows.append(row)
 

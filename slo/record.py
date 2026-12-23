@@ -1,4 +1,6 @@
-"""Run one vLLM server under load, optionally freeze its engine, and save /metrics every 5 seconds.
+"""Run one vLLM server under load, optionally break something, and save /metrics every 5 seconds.
+
+Faults: engine or process (frozen), crash (engine killed), cut (requests stop arriving), extra (a second, heavier load).
 
 python record.py --vllm VLLM_BIN --model MODEL_DIR --fault engine --out recorded/stuck.jsonl
 Uses only the standard library.
@@ -17,7 +19,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 KEEP = ("vllm:num_requests_running", "vllm:num_requests_waiting", "vllm:generation_tokens_total",
         "vllm:prompt_tokens_total", "vllm:request_success_total", "vllm:time_to_first_token_seconds",
-        "vllm:e2e_request_latency_seconds_count", "vllm:engine_sleep_state", "http_requests_total",
+        "vllm:e2e_request_latency_seconds_count", "vllm:kv_cache_usage_perc", "vllm:num_preemptions_total", "vllm:engine_sleep_state", "http_requests_total",
         "http_request_duration_seconds_count")
 
 
@@ -50,7 +52,7 @@ def main():
     p.add_argument("--vllm", required=True)
     p.add_argument("--model", required=True)
     p.add_argument("--port", type=int, default=8201)
-    p.add_argument("--fault", choices=("none", "engine", "process"), required=True)
+    p.add_argument("--fault", choices=("none", "engine", "process", "crash", "cut", "extra"), required=True)
     p.add_argument("--rate", type=float, default=2)
     p.add_argument("--max-tokens", type=int, default=50)
     p.add_argument("--slots", type=int, default=8)
@@ -58,14 +60,18 @@ def main():
     p.add_argument("--fault-end", type=float, default=180)
     p.add_argument("--seconds", type=float, default=240)
     p.add_argument("--memory", default="0.2", help="vLLM --gpu-memory-utilization")
+    p.add_argument("--max-model-len", default="2048")
+    p.add_argument("--kv-bytes", help="vLLM --kv-cache-memory-bytes")
+    p.add_argument("--extra", default="", help="load.py options of the second load, for --fault extra")
     p.add_argument("--every", type=float, default=5)
     p.add_argument("--out", required=True)
     a = p.parse_args()
     base = f"http://127.0.0.1:{a.port}"
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
     server = subprocess.Popen([a.vllm, "serve", a.model, "--served-model-name", "m", "--host", "127.0.0.1", "--port",
-                               str(a.port), "--max-model-len", "2048", "--gpu-memory-utilization", a.memory,
-                               "--max-num-seqs", str(a.slots)],
+                               str(a.port), "--max-model-len", a.max_model_len, "--gpu-memory-utilization", a.memory,
+                               "--max-num-seqs", str(a.slots),
+                               *(["--kv-cache-memory-bytes", a.kv_bytes] if a.kv_bytes else [])],
                               stdout=open(a.out + ".log", "w"), stderr=subprocess.STDOUT, start_new_session=True)
     frozen = []
     try:
@@ -77,7 +83,9 @@ def main():
         load = [sys.executable, HERE + "/../load.py", "--url", base, "--max-tokens", str(a.max_tokens)]
         subprocess.run([*load, "--rate", "2", "--seconds", "2", "--out", os.devnull], check=True)
         started = time.time()
-        client = subprocess.Popen([*load, "--rate", str(a.rate), "--seconds", str(a.seconds), "--out", a.out + ".clients"])
+        client = subprocess.Popen([*load, "--rate", str(a.rate), "--seconds",
+                                   str(a.fault_at if a.fault == "cut" else a.seconds), "--out", a.out + ".clients"])
+        extra = None
         probe = {"success": 1}
 
         def keep_probing():  # what a blackbox exporter would do, every 15 seconds
@@ -88,17 +96,20 @@ def main():
         threading.Thread(target=keep_probing, daemon=True).start()
         with open(a.out, "w") as f:
             f.write(json.dumps({k: getattr(a, k) for k in ("fault", "rate", "max_tokens", "slots", "fault_at", "fault_end",
-                                                             "seconds", "every")}) + "\n")
+                                                             "seconds", "every", "max_model_len", "kv_bytes", "extra")}) + "\n")
             for n in range(int(a.seconds / a.every) + 1):
                 time.sleep(max(0, started + n * a.every - time.time()))
                 t = time.time() - started
-                if a.fault != "none" and not frozen and a.fault_at <= t < a.fault_end:
+                if a.fault == "extra" and not extra and t >= a.fault_at:
+                    extra = subprocess.Popen([*load, "--seconds", str(a.fault_end - a.fault_at), "--out", a.out + ".extra",
+                                              *a.extra.split()])
+                if a.fault in ("engine", "process", "crash") and not frozen and a.fault_at <= t < a.fault_end:
                     frozen = [pid for pid, row in processes(server.pid) if a.fault == "process" or "EngineCore" in row]
                     if not frozen:
                         sys.exit("found no process to freeze")
                     for pid in frozen:
-                        os.kill(pid, signal.SIGSTOP)
-                if frozen and t >= a.fault_end:
+                        os.kill(pid, signal.SIGKILL if a.fault == "crash" else signal.SIGSTOP)
+                if frozen and a.fault != "crash" and t >= a.fault_end:
                     for pid in frozen:
                         os.kill(pid, signal.SIGCONT)
                     frozen = []
@@ -108,6 +119,8 @@ def main():
                                     "metrics": parse(text)}) + "\n")
                 f.flush()
         client.wait()
+        if extra:
+            extra.wait()
     finally:
         for sig in (signal.SIGCONT, signal.SIGTERM, signal.SIGKILL):
             try:
