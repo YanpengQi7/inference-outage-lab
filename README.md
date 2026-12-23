@@ -105,6 +105,12 @@ Each case was run twice. "Never" means not before the run ended, 60 to 130 secon
 
 Be careful with `/health_generate` as a liveness probe. The vLLM guide advises against it, because it also fails while the engine sleeps. It can also restart a replica that is slow for another reason. I only tested one kind of overload.
 
+## Alerts that notice a stuck engine
+
+While its engine was frozen, a vLLM server reported `/health` 200, no waiting requests and only 2xx responses. It looked idle. Common alerts on 5xx errors, slow first tokens and long queues stayed silent. The one on slow first tokens fired only after the fault was over.
+
+`slo/` has an SLO, alert rules that find this fault in about a minute, and recordings from a real server to test them with. [slo/DESIGN.md](slo/DESIGN.md) explains the choices: which probes to use, when to restart, and what to do when the page arrives.
+
 ## Limits
 
 - One Apple M5 Pro laptop, both replicas sharing one GPU. No NVIDIA GPU yet.
@@ -137,6 +143,16 @@ python run.py --probes docs --fault engine --seconds 100 --out ../results/my-run
 `--probes` is `docs`, `docs-generate`, `fast` or `fast-restart`, in the order of the engine rows above. `--fault` is `none`, `engine` or `process`. The overload runs use `--fault none --rate 30 --seconds 60`.
 
 Two things that can stop vLLM from starting on Kubernetes: a Service named `vllm` (Kubernetes then sets `VLLM_PORT`, which vLLM reads itself), and the default 64 MB of shared memory.
+
+To test the alert rules you only need `promtool`, which comes with Prometheus:
+
+```sh
+cd slo
+promtool test rules slo_test.yml
+python check.py
+```
+
+`slo/record.py` makes new recordings.
 
 ## Next
 

@@ -1,0 +1,2 @@
+modules:
+  generate: {prober: http, timeout: 8s}  # longer than timeout_s in the URL

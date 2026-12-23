@@ -1,0 +1,14 @@
+# Alerts that look reasonable but miss a stuck engine. Only here to compare, do not copy them.
+groups:
+  - name: common
+    interval: 15s
+    rules:
+      - alert: CommonErrorRate
+        expr: sum by (instance) (rate(http_requests_total{status="5xx"}[1m])) / sum by (instance) (rate(http_requests_total[1m])) > 0.01
+        for: 30s
+      - alert: CommonSlowFirstToken
+        expr: histogram_quantile(0.99, sum by (instance, le) (rate(vllm:time_to_first_token_seconds_bucket[1m]))) > 2.5
+        for: 30s
+      - alert: CommonLongQueue
+        expr: vllm:num_requests_waiting > 10
+        for: 30s

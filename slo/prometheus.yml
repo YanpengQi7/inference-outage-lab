@@ -1,0 +1,16 @@
+# Example. Replace the targets with service discovery in a real cluster.
+global: {scrape_interval: 5s, evaluation_interval: 15s}
+rule_files: [vllm.rules.yml]
+scrape_configs:
+  - job_name: vllm
+    static_configs: [{targets: ["vllm-0:8000", "vllm-1:8000"]}]
+  - job_name: vllm-generate
+    metrics_path: /probe
+    scrape_interval: 15s
+    scrape_timeout: 10s
+    params: {module: [generate]}
+    static_configs: [{targets: ["vllm-0:8000", "vllm-1:8000"]}]
+    relabel_configs:
+      - {source_labels: [__address__], target_label: instance}
+      - {source_labels: [__address__], target_label: __param_target, replacement: "http://$1/health_generate?timeout_s=5"}
+      - {target_label: __address__, replacement: "blackbox:9115"}

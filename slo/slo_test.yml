@@ -1,0 +1,34 @@
+# promtool test rules slo_test.yml
+# Made-up series for the slow alerts, which need hours of data. One request per second per replica.
+rule_files: [vllm.rules.yml]
+evaluation_interval: 1m
+tests:
+  - name: one of two replicas makes no tokens from 6h
+    interval: 1m
+    input_series:
+      - {series: 'http_requests_total{job="vllm",instance="a",handler="/v1/chat/completions",status="2xx"}', values: "0+60x480"}
+      - {series: 'http_requests_total{job="vllm",instance="b",handler="/v1/chat/completions",status="2xx"}', values: "0+60x480"}
+      - {series: 'vllm:time_to_first_token_seconds_bucket{job="vllm",instance="a",le="2.5"}', values: "0+60x480"}
+      - {series: 'vllm:time_to_first_token_seconds_bucket{job="vllm",instance="b",le="2.5"}', values: "0+60x360 21600x120"}
+    alert_rule_test:
+      - {eval_time: 6h, alertname: VllmSloFastBurn, exp_alerts: []}
+      - {eval_time: 6h15m, alertname: VllmSloFastBurn, exp_alerts: []}
+      - eval_time: 6h20m
+        alertname: VllmSloFastBurn
+        exp_alerts: [{exp_labels: {job: vllm, severity: page}, exp_annotations: {summary: "vllm spends its 28 day error budget in about 2 days at this rate"}}]
+      - {eval_time: 6h40m, alertname: VllmSloSlowBurn, exp_alerts: []}
+      - eval_time: 6h50m
+        alertname: VllmSloSlowBurn
+        exp_alerts: [{exp_labels: {job: vllm, severity: ticket}, exp_annotations: {summary: "vllm spends its 28 day error budget in about 5 days at this rate"}}]
+  - name: bad requests from clients do not count, and neither does a one minute problem
+    interval: 1m
+    input_series:
+      - {series: 'http_requests_total{job="vllm",instance="a",handler="/v1/chat/completions",status="2xx"}', values: "0+60x480"}
+      - {series: 'http_requests_total{job="vllm",instance="a",handler="/v1/chat/completions",status="4xx"}', values: "0+60x480"}
+      - {series: 'vllm:time_to_first_token_seconds_bucket{job="vllm",instance="a",le="2.5"}', values: "0+60x360 21600 21660+60x118"}
+    promql_expr_test:
+      - {expr: 'job:vllm_slo_errors:ratio_rate1h', eval_time: 5h, exp_samples: [{labels: 'job:vllm_slo_errors:ratio_rate1h{job="vllm"}', value: 0}]}
+    alert_rule_test:
+      - {eval_time: 6h2m, alertname: VllmSloFastBurn, exp_alerts: []}
+      - {eval_time: 6h30m, alertname: VllmSloFastBurn, exp_alerts: []}
+      - {eval_time: 6h30m, alertname: VllmSloSlowBurn, exp_alerts: []}

@@ -1,0 +1,64 @@
+groups:
+  - name: vllm-broken-replica
+    interval: 15s
+    rules:
+      # Needs a blackbox exporter that calls /health_generate, see prometheus.yml. Works with no traffic too.
+      - alert: VllmCannotGenerate
+        expr: probe_success{job="vllm-generate"} == 0
+        for: 30s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.instance }} cannot generate tokens"
+          description: "/health may still say 200. Check that the pod left the Service, then restart it."
+      # The same fault seen from normal metrics. Requests finish (the clients gave up) but no token is made.
+      - alert: VllmRequestsWithoutTokens
+        expr: |
+          sum by (job, instance) (rate(http_requests_total{handler=~"/v1/(chat/)?completions", status="2xx"}[1m])) > 0
+          and
+          sum by (job, instance) (rate(vllm:generation_tokens_total[1m])) == 0
+        for: 30s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.instance }} ends requests with status 200 but makes no tokens"
+      - alert: VllmDown
+        expr: up{job="vllm"} == 0
+        for: 30s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.instance }} does not answer /metrics"
+
+  # SLO: 99% of requests get their first token within 2.5 seconds, over 28 days.
+  # The total comes from http_requests_total. The histogram's own count leaves out requests that never got a token.
+  - name: vllm-slo
+    interval: 15s
+    rules:
+      - record: job:vllm_slo_errors:ratio_rate5m
+        expr: |
+          clamp_min(1 -
+            sum by (job) (rate(vllm:time_to_first_token_seconds_bucket{le="2.5"}[5m]))
+            / sum by (job) (rate(http_requests_total{handler=~"/v1/(chat/)?completions", status!="4xx"}[5m])), 0)
+      - record: job:vllm_slo_errors:ratio_rate30m
+        expr: |
+          clamp_min(1 -
+            sum by (job) (rate(vllm:time_to_first_token_seconds_bucket{le="2.5"}[30m]))
+            / sum by (job) (rate(http_requests_total{handler=~"/v1/(chat/)?completions", status!="4xx"}[30m])), 0)
+      - record: job:vllm_slo_errors:ratio_rate1h
+        expr: |
+          clamp_min(1 -
+            sum by (job) (rate(vllm:time_to_first_token_seconds_bucket{le="2.5"}[1h]))
+            / sum by (job) (rate(http_requests_total{handler=~"/v1/(chat/)?completions", status!="4xx"}[1h])), 0)
+      - record: job:vllm_slo_errors:ratio_rate6h
+        expr: |
+          clamp_min(1 -
+            sum by (job) (rate(vllm:time_to_first_token_seconds_bucket{le="2.5"}[6h]))
+            / sum by (job) (rate(http_requests_total{handler=~"/v1/(chat/)?completions", status!="4xx"}[6h])), 0)
+      - alert: VllmSloFastBurn
+        expr: job:vllm_slo_errors:ratio_rate1h > 14.4 * 0.01 and job:vllm_slo_errors:ratio_rate5m > 14.4 * 0.01
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.job }} spends its 28 day error budget in about 2 days at this rate"
+      - alert: VllmSloSlowBurn
+        expr: job:vllm_slo_errors:ratio_rate6h > 6 * 0.01 and job:vllm_slo_errors:ratio_rate30m > 6 * 0.01
+        labels: {severity: ticket}
+        annotations:
+          summary: "{{ $labels.job }} spends its 28 day error budget in about 5 days at this rate"
