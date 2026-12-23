@@ -1,0 +1,72 @@
+{"state": "healthy, idle", "repeat": 0, "check": "/health", "status": 200, "seconds": 0.002}
+{"state": "healthy, idle", "repeat": 0, "check": "/v1/models", "status": 200, "seconds": 0.001}
+{"state": "healthy, idle", "repeat": 0, "check": "/health_generate", "status": 200, "seconds": 0.006}
+{"state": "healthy, idle", "repeat": 0, "check": "one token", "status": 200, "seconds": 0.007}
+{"state": "engine frozen while idle", "repeat": 0, "check": "/health", "status": 200, "seconds": 0.001}
+{"state": "engine frozen while idle", "repeat": 0, "check": "/v1/models", "status": 200, "seconds": 0.0}
+{"state": "engine frozen while idle", "repeat": 0, "check": "/health_generate", "status": 503, "seconds": 3.002}
+{"state": "engine frozen while idle", "repeat": 0, "check": "one token", "status": 0, "seconds": 5.001}
+{"state": "healthy, busy", "repeat": 0, "check": "/health", "status": 200, "seconds": 0.001}
+{"state": "healthy, busy", "repeat": 0, "check": "/v1/models", "status": 200, "seconds": 0.001}
+{"state": "healthy, busy", "repeat": 0, "check": "/health_generate", "status": 200, "seconds": 0.003}
+{"state": "healthy, busy", "repeat": 0, "check": "one token", "status": 200, "seconds": 0.012}
+{"state": "engine frozen while busy", "repeat": 0, "check": "/health", "status": 200, "seconds": 0.001}
+{"state": "engine frozen while busy", "repeat": 0, "check": "/v1/models", "status": 200, "seconds": 0.0}
+{"state": "engine frozen while busy", "repeat": 0, "check": "/health_generate", "status": 503, "seconds": 3.001}
+{"state": "engine frozen while busy", "repeat": 0, "check": "one token", "status": 0, "seconds": 5.001}
+{"state": "whole server frozen", "repeat": 0, "check": "/health", "status": 0, "seconds": 5.001}
+{"state": "whole server frozen", "repeat": 0, "check": "/v1/models", "status": 0, "seconds": 5.001}
+{"state": "whole server frozen", "repeat": 0, "check": "/health_generate", "status": 0, "seconds": 5.001}
+{"state": "whole server frozen", "repeat": 0, "check": "one token", "status": 0, "seconds": 5.001}
+{"state": "overloaded", "repeat": 0, "check": "/health", "status": 200, "seconds": 0.002}
+{"state": "overloaded", "repeat": 0, "check": "/v1/models", "status": 200, "seconds": 0.002}
+{"state": "overloaded", "repeat": 0, "check": "/health_generate", "status": 200, "seconds": 0.008}
+{"state": "overloaded", "repeat": 0, "check": "one token", "status": 0, "seconds": 5.012}
+{"state": "healthy, idle", "repeat": 1, "check": "/health", "status": 200, "seconds": 0.002}
+{"state": "healthy, idle", "repeat": 1, "check": "/v1/models", "status": 200, "seconds": 0.002}
+{"state": "healthy, idle", "repeat": 1, "check": "/health_generate", "status": 200, "seconds": 0.006}
+{"state": "healthy, idle", "repeat": 1, "check": "one token", "status": 200, "seconds": 0.011}
+{"state": "engine frozen while idle", "repeat": 1, "check": "/health", "status": 200, "seconds": 0.002}
+{"state": "engine frozen while idle", "repeat": 1, "check": "/v1/models", "status": 200, "seconds": 0.001}
+{"state": "engine frozen while idle", "repeat": 1, "check": "/health_generate", "status": 503, "seconds": 3.003}
+{"state": "engine frozen while idle", "repeat": 1, "check": "one token", "status": 0, "seconds": 5.001}
+{"state": "healthy, busy", "repeat": 1, "check": "/health", "status": 200, "seconds": 0.002}
+{"state": "healthy, busy", "repeat": 1, "check": "/v1/models", "status": 200, "seconds": 0.002}
+{"state": "healthy, busy", "repeat": 1, "check": "/health_generate", "status": 200, "seconds": 0.006}
+{"state": "healthy, busy", "repeat": 1, "check": "one token", "status": 200, "seconds": 0.023}
+{"state": "engine frozen while busy", "repeat": 1, "check": "/health", "status": 200, "seconds": 0.001}
+{"state": "engine frozen while busy", "repeat": 1, "check": "/v1/models", "status": 200, "seconds": 0.001}
+{"state": "engine frozen while busy", "repeat": 1, "check": "/health_generate", "status": 503, "seconds": 3.002}
+{"state": "engine frozen while busy", "repeat": 1, "check": "one token", "status": 0, "seconds": 5.002}
+{"state": "whole server frozen", "repeat": 1, "check": "/health", "status": 0, "seconds": 5.002}
+{"state": "whole server frozen", "repeat": 1, "check": "/v1/models", "status": 0, "seconds": 5.002}
+{"state": "whole server frozen", "repeat": 1, "check": "/health_generate", "status": 0, "seconds": 5.002}
+{"state": "whole server frozen", "repeat": 1, "check": "one token", "status": 0, "seconds": 5.001}
+{"state": "overloaded", "repeat": 1, "check": "/health", "status": 200, "seconds": 0.002}
+{"state": "overloaded", "repeat": 1, "check": "/v1/models", "status": 200, "seconds": 0.001}
+{"state": "overloaded", "repeat": 1, "check": "/health_generate", "status": 200, "seconds": 0.006}
+{"state": "overloaded", "repeat": 1, "check": "one token", "status": 0, "seconds": 5.002}
+{"state": "healthy, idle", "repeat": 2, "check": "/health", "status": 200, "seconds": 0.001}
+{"state": "healthy, idle", "repeat": 2, "check": "/v1/models", "status": 200, "seconds": 0.001}
+{"state": "healthy, idle", "repeat": 2, "check": "/health_generate", "status": 200, "seconds": 0.005}
+{"state": "healthy, idle", "repeat": 2, "check": "one token", "status": 200, "seconds": 0.007}
+{"state": "engine frozen while idle", "repeat": 2, "check": "/health", "status": 200, "seconds": 0.001}
+{"state": "engine frozen while idle", "repeat": 2, "check": "/v1/models", "status": 200, "seconds": 0.001}
+{"state": "engine frozen while idle", "repeat": 2, "check": "/health_generate", "status": 503, "seconds": 3.002}
+{"state": "engine frozen while idle", "repeat": 2, "check": "one token", "status": 0, "seconds": 5.002}
+{"state": "healthy, busy", "repeat": 2, "check": "/health", "status": 200, "seconds": 0.002}
+{"state": "healthy, busy", "repeat": 2, "check": "/v1/models", "status": 200, "seconds": 0.002}
+{"state": "healthy, busy", "repeat": 2, "check": "/health_generate", "status": 200, "seconds": 0.007}
+{"state": "healthy, busy", "repeat": 2, "check": "one token", "status": 200, "seconds": 0.018}
+{"state": "engine frozen while busy", "repeat": 2, "check": "/health", "status": 200, "seconds": 0.002}
+{"state": "engine frozen while busy", "repeat": 2, "check": "/v1/models", "status": 200, "seconds": 0.001}
+{"state": "engine frozen while busy", "repeat": 2, "check": "/health_generate", "status": 503, "seconds": 3.002}
+{"state": "engine frozen while busy", "repeat": 2, "check": "one token", "status": 0, "seconds": 5.002}
+{"state": "whole server frozen", "repeat": 2, "check": "/health", "status": 0, "seconds": 5.002}
+{"state": "whole server frozen", "repeat": 2, "check": "/v1/models", "status": 0, "seconds": 5.002}
+{"state": "whole server frozen", "repeat": 2, "check": "/health_generate", "status": 0, "seconds": 5.002}
+{"state": "whole server frozen", "repeat": 2, "check": "one token", "status": 0, "seconds": 5.002}
+{"state": "overloaded", "repeat": 2, "check": "/health", "status": 200, "seconds": 0.001}
+{"state": "overloaded", "repeat": 2, "check": "/v1/models", "status": 200, "seconds": 0.001}
+{"state": "overloaded", "repeat": 2, "check": "/health_generate", "status": 200, "seconds": 0.005}
+{"state": "overloaded", "repeat": 2, "check": "one token", "status": 0, "seconds": 5.001}

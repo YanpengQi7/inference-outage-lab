@@ -105,6 +105,21 @@ Each case was run twice. "Never" means not before the run ended, 60 to 130 secon
 
 Be careful with `/health_generate` as a liveness probe. The vLLM guide advises against it, because it also fails while the engine sleeps. It can also restart a replica that is slow for another reason. I only tested one kind of overload.
 
+### Which check notices what
+
+One vLLM 0.35.0 server on a Mac, three tries per state, all with the same result. Each check had 5 seconds.
+
+| State | `/health` | `/v1/models` | `/health_generate` | Ask for one token |
+|---|---|---|---|---|
+| Healthy, idle or busy | 200 | 200 | 200 | 200 |
+| Too much traffic | 200 | 200 | 200 | no answer |
+| Engine frozen, idle or busy | 200 | 200 | **503** | **no answer** |
+| Whole server frozen | no answer | no answer | no answer | no answer |
+
+Asking for a token also fails when the server is only overloaded, so it could remove a pod that is just busy. `/health_generate` has its own blind spot: a busy engine only answers that it is busy, so a scheduler that runs without serving anyone should still pass. I read that in the code and did not test it.
+
+The script is `slo/probes.py` and the answers are in `slo/recorded/probes.jsonl`.
+
 ## Alerts that notice a stuck engine
 
 While its engine was frozen, a vLLM server reported `/health` 200, no waiting requests and only 2xx responses. It looked idle. Common alerts on 5xx errors, slow first tokens and long queues stayed silent. The one on slow first tokens fired only after the fault was over.
