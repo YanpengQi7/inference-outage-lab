@@ -77,14 +77,43 @@ At 7 requests per second the errors stayed under half, and nothing went wrong. A
 
 Turning cooldown off has a cost: the gateway keeps trying the dead replica, and requests fail there too. If you use both features, test them together above your real capacity.
 
+## Does Kubernetes notice?
+
+Here two CPU vLLM replicas run on Kubernetes behind a plain Service, with no gateway. Load is light: 2 requests per second, 20 tokens each. Ten seconds in, one replica is frozen and stays frozen. The client gives up after 30 seconds.
+
+There are two faults. "Engine" freezes only the process that runs the model, so the API server still answers. "Whole pod" freezes every vLLM process in the pod.
+
+| Fault | Probes | Out of the Service after | Container restarted after | Failed, of about 120 sent in the first 60s |
+| --- | --- | --- | --- | --- |
+| Whole pod | `/health` for both | 15s, 15s | 59s, 59s | 11, 14 |
+| Engine | `/health` for both | never, never | never, never | 58, 58 |
+| Engine | `/health_generate` for readiness, slow | 64s, 64s | never, never | 56, 52 |
+| Engine | `/health_generate` for readiness, fast | 7s, 7s | never, never | 8, 3 |
+| Engine | `/health_generate` for both, fast | 7s, 7s | 37s, 37s | 5, 7 |
+
+Each case was run twice. "Never" means not before the run ended, 60 to 130 seconds after the fault. The first two probe setups follow the examples in the vLLM Kubernetes guide. "Slow" is a 20s limit, checked every 10s, 3 failures. "Fast" is a 2s limit, checked every 3s, 2 failures. The exact settings are in `k8s/run.py`.
+
+**`/health` does not see a stuck engine.** The API server was alive and said it was healthy, so Kubernetes kept sending the broken replica about half of the requests, and they all failed.
+
+**The failed requests had status 200.** With a stuck engine, vLLM sent the headers and then no tokens. An alert that only counts 5xx errors would miss this. Watch the time to the first token, or the client timeouts.
+
+**`/health_generate` works, but its settings decide how fast.** It asks the engine to do real work. With the slow settings it took about a minute to act.
+
+**Readiness alone does not repair anything.** The stuck pod got no more traffic, but it was never restarted, so half of the capacity stayed gone. With `/health_generate` as the liveness probe too, the replica was back in the Service after 52 and 56 seconds.
+
+**The fast probes did not remove busy replicas.** I also sent 30 requests per second with no fault, far more than the replicas can handle. About 72% of requests timed out, with the fast probes and with `/health` alike. No pod was removed or restarted.
+
+Be careful with `/health_generate` as a liveness probe. The vLLM guide advises against it, because it also fails while the engine sleeps. It can also restart a replica that is slow for another reason. I only tested one kind of overload.
+
 ## Limits
 
-- One Apple M5 Pro laptop, both replicas sharing one GPU. No Kubernetes and no NVIDIA GPU yet.
+- One Apple M5 Pro laptop, both replicas sharing one GPU. No NVIDIA GPU yet.
 - Because the GPU is shared, the replica that is left gets about 40% faster when the other one breaks. With separate GPUs it would not, so the near-full-load results are probably too kind.
 - A small model (Qwen3-0.6B, 4-bit).
 - Two runs per case. The direction was the same both times, but the exact numbers moved a lot.
 - One extra run was started again because a replica did not become ready within 180 seconds. I did not find the cause.
 - Only LiteLLM 1.114.2 with its default routing, and vLLM 0.35.0 with vllm-metal 0.35.0.
+- The Kubernetes runs use one k3s node in a virtual machine, vLLM on the CPU, and a very small model (SmolLM2-135M). The fault is a process frozen with `SIGSTOP`. A real GPU hang may look different.
 - The numbers show how the system behaves. They are not a speed benchmark.
 
 ## Run it
@@ -98,9 +127,20 @@ python lab.py --vllm /path/to/vllm --litellm /path/to/litellm --model /path/to/m
 
 `--fault` is `none`, `kill` or `hang`. Add `--gateway-config gateway-timeout.yaml` for the timeout case. For the near-full-load runs, use `--slots 4 --max-tokens 200 --rate 7 --fault-at 10 --fault-end 30 --seconds 60`. Add `--limit 8` to refuse extra work, and `--gateway-config gateway-no-cooldown.yaml` to turn cooldown off. The 14 per second runs use `--rate 14 --seconds 45`. The raw data for all tables is in `results/`.
 
+For the Kubernetes runs you need an arm64 cluster with about 7 GB of free memory, and the model files in `/models/model` on the node. I used k3s 1.37.4 in [Lima](https://github.com/lima-vm/lima). On other machines, change the image in `k8s/replicas.yaml`.
+
+```sh
+cd k8s
+python run.py --probes docs --fault engine --seconds 100 --out ../results/my-run.jsonl
+```
+
+`--probes` is `docs`, `docs-generate`, `fast` or `fast-restart`, in the order of the engine rows above. `--fault` is `none`, `engine` or `process`. The overload runs use `--fault none --rate 30 --seconds 60`.
+
+Two things that can stop vLLM from starting on Kubernetes: a Service named `vllm` (Kubernetes then sets `VLLM_PORT`, which vLLM reads itself), and the default 64 MB of shared memory.
+
 ## Next
 
-- Compare other gateways and Kubernetes health checks
+- Compare other gateways
 - Repeat on NVIDIA GPUs with a larger model
 
 ## License

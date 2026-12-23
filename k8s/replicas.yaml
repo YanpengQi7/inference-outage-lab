@@ -1,0 +1,46 @@
+# Two vLLM replicas behind a plain Kubernetes Service. run.py fills in the probes.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: vllm}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: vllm}}
+  template:
+    metadata: {labels: {app: vllm}}
+    spec:
+      shareProcessNamespace: true  # lets run.py freeze one process inside the container
+      containers:
+        - name: vllm
+          image: docker.io/vllm/vllm-openai-cpu:v0.35.0-arm64
+          imagePullPolicy: IfNotPresent
+          command: [vllm, serve, /models/model, --served-model-name, m, --max-model-len, "2048", --max-num-seqs, "8",
+                    --enforce-eager]  # compiling fails on Apple CPUs in a Linux VM
+          env:
+            - {name: VLLM_CPU_KVCACHE_SPACE, value: "1"}
+            - {name: VLLM_CPU_OMP_THREADS_BIND, value: nobind}
+            - {name: OMP_NUM_THREADS, value: "2"}
+            - {name: HF_HUB_OFFLINE, value: "1"}
+            - {name: VLLM_NO_USAGE_STATS, value: "1"}
+          ports: [{containerPort: 8000}]
+          startupProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 2, failureThreshold: 150}
+          readinessProbe: READINESS
+          livenessProbe: LIVENESS
+          volumeMounts: [{name: models, mountPath: /models, readOnly: true}, {name: shm, mountPath: /dev/shm}]
+      volumes:
+        - {name: models, hostPath: {path: /models}}
+        - {name: shm, emptyDir: {medium: Memory, sizeLimit: 1Gi}}  # the default 64 MB is too small for vLLM
+---
+apiVersion: v1
+kind: Service
+# Not named "vllm": Kubernetes would then set VLLM_PORT in every pod, and vLLM reads that variable itself.
+metadata: {name: model}
+spec: {selector: {app: vllm}, ports: [{port: 8000}]}
+---
+# The client runs in the cluster, so it goes through the Service like any other pod.
+apiVersion: v1
+kind: Pod
+metadata: {name: client}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - {name: client, image: "docker.io/vllm/vllm-openai-cpu:v0.35.0-arm64", imagePullPolicy: IfNotPresent, command: [sleep, infinity]}
