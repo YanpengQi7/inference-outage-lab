@@ -47,7 +47,7 @@ If one of two replicas is stuck and stays in the Service, about half of the requ
 | `VllmDown` | `/metrics` does not answer | Nothing |
 | `VllmSloFastBurn`, `VllmSloSlowBurn` | The error budget is used too fast | Traffic |
 
-I recorded `/metrics` from a real server in five situations and replayed the recordings through these rules and three common ones. Times are from the start of the fault, which lasted 120 seconds.
+I recorded `/metrics` from a real server in ten situations and replayed the recordings through these rules and three common ones. Times are from the start of the fault. It lasted 120 seconds in the first four, 95 in the four that follow the overload, and 40 in the last.
 
 | Situation | `VllmCannotGenerate` | `VllmRequestsWithoutTokens` | `VllmDown` | Common alerts: 5xx, slow first token, long queue |
 | --- | --- | --- | --- | --- |
@@ -56,12 +56,23 @@ I recorded `/metrics` from a real server in five situations and replayed the rec
 | Engine stuck, no traffic | 45s | no | no | no |
 | Whole pod frozen | 45s | no | 30s | no |
 | Too much load, no fault | no | no | no | slow first token and long queue, 45s |
+| Engine killed | 45s | no | 45s | no |
+| Traffic stops, no fault | no | no | no | no |
+| KV cache full, no fault | no | no | no | slow first token and long queue, 45s |
+| Very long prompts, no fault | no | no | no | slow first token and long queue, 45s |
+| Engine stuck, first 40 seconds only | no, too early | no | no | no |
 
 **The common first-token alert fired only after the fault was over.** While the engine was stuck there was nothing to measure. When it came back, the old requests got their first tokens and were counted as slow.
 
+**A killed engine is easy to see, a stuck one is not.** When I killed the engine process, the API server went down with it. `/health` and `/metrics` stopped answering within 5 seconds.
+
+**In the first 30 seconds, a stuck engine looks like a server that nobody uses.** In both recordings `/health` said 200 and none of the metrics I saved moved. Only `/health_generate` was different: its first failure was recorded 10 seconds after the freeze. The 40 second recording ends too early for any alert. `VllmCannotGenerate` was waiting to fire, and it needs 45 seconds.
+
+**A full KV cache or very long prompts did not cause a false page.** In one recording the KV cache was 81% to 100% full, with 346 preemptions and up to 156 requests waiting. In the other, prompts of 12,000 words arrived twice per second, and up to 118 requests waited. `/health_generate` answered 200 every time, so `VllmCannotGenerate` did not even start to wait. This is one recording of each. It also has a simple reason: a busy engine only answers that it is busy. The same reason is the blind spot described in the main README.
+
 I also ran the real thing once: Prometheus 3.17.0 and blackbox exporter 0.30.0 with these config files, watching a server whose engine I froze. `VllmCannotGenerate` fired after 61 seconds and `VllmRequestsWithoutTokens` after 91. The time depends on where the fault falls between two checks.
 
-The SLO alerts are slower on purpose. In a test with made-up data, with one of two replicas stuck, the fast one fired between 15 and 20 minutes and the slow one between 40 and 50. They are there for problems that nobody thought of. They are not the way to find a stuck engine. In the live run they fired after 48 seconds, but only because Prometheus had just started and had no older data. Expect that on a new setup.
+The SLO alerts are slower on purpose. In a test with made-up data, with one of two replicas stuck, the fast one fired between 15 and 20 minutes and the slow one between 40 and 50. They are there for problems that nobody thought of. They are not the way to find a stuck engine. `check.py` prints them but does not judge them, because a recording has only a few minutes of data. In the live run they fired after 48 seconds, but only because Prometheus had just started and had no older data. Expect that on a new setup.
 
 ## Handling it
 
@@ -106,7 +117,7 @@ The danger is a cause that hits every replica at once, such as a bad driver. Rea
 
 - The fault is a process frozen with `SIGSTOP`, on one Mac. A real GPU hang may look different.
 - Small models, vLLM 0.35.0 only. Metric names and behavior can change between versions.
-- Each situation was recorded once. The two stuck recordings gave the same alert times.
+- Each situation was recorded once. The two stuck recordings with traffic gave the same alert times.
 - `VllmRequestsWithoutTokens` can fire on a quiet server if the only client in that minute gives up before its first token.
 - In the recordings, a script made the `/health_generate` calls. The live run used the blackbox exporter, with one server and no Kubernetes.
 - If a whole pod is frozen, its requests are not counted in its metrics. Measure the SLO at the gateway or the client if you can.
