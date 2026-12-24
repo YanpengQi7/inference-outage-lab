@@ -18,6 +18,8 @@ What came out of it, as of 2026-12-24:
 - LiteLLM [PR #61165](https://github.com/BerriAI/litellm/pull/61165), open: keep the last working replica in use. I reported the problem in [#60738](https://github.com/BerriAI/litellm/issues/60738).
 - llm-d [PR #3389](https://github.com/llm-d/llm-d/pull/3389), open: add `/health_generate` to its readiness guide.
 
+All tables below can be rebuilt from the raw data in this repo, without a GPU. See [Check the numbers](#check-the-numbers).
+
 ## With spare capacity
 
 Light load: 4 requests per second, about 100 tokens each.
@@ -161,6 +163,22 @@ A [study of 156 serious incidents](https://arxiv.org/abs/2511.07424) in Microsof
 - **The engine-only freeze never went through the gateway.** Behind LiteLLM I froze the whole server. I froze only the engine on Kubernetes without a gateway, and on a single server.
 - One extra run was started again because a replica did not become ready within 180 seconds. I did not find the cause.
 - The numbers show how the system behaves. They are not a speed benchmark.
+
+## Check the numbers
+
+```sh
+python rebuild.py --promtool /path/to/promtool
+```
+
+This rebuilds every table with measurements, here and in `slo/DESIGN.md`, from the raw data and compares it with the text. It also checks the main numbers in the sentences, redraws the chart, and replays the alert rules. It needs Python and `promtool`, which comes with Prometheus. It does not need vLLM, a gateway or a GPU. GitHub Actions runs it on every push.
+
+Some numbers cannot be rebuilt, because I did not save the data:
+
+- The capacity of about 8 and 5.6 requests per second, and what I worked out from it: the 1.4 per second with nowhere to go, the estimate of about 46 failures, and the "about 40% faster" above. `capacity.py` can now save its result with `--out`.
+- The startup time of about 13 seconds after a kill, and the 36 seconds of the one long freeze.
+- The one live run with Prometheus in `slo/DESIGN.md` (61, 91 and 48 seconds).
+
+The old files in `results/` also do not say when the fault began and ended, how many slots a replica had, or which gateway settings were used. For the gateway runs I take these from the commands below and from the file names. New result files have them in the first line, together with versions and the machine.
 
 ## Run it
 
