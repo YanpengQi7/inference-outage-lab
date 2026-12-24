@@ -138,17 +138,28 @@ The script is `slo/probes.py` and the answers are in `slo/recorded/probes.jsonl`
 
 While its engine was frozen, a vLLM server reported `/health` 200, no waiting requests and only 2xx responses. It looked idle. Common alerts on 5xx errors, slow first tokens and long queues stayed silent. The one on slow first tokens fired only after the fault was over.
 
-`slo/` has an SLO, alert rules that find this fault in about a minute, and recordings from a real server to test them with. [slo/DESIGN.md](slo/DESIGN.md) explains the choices: which probes to use, when to restart, and what to do when the page arrives.
+`slo/` has an SLO, alert rules that find this fault in about a minute, and ten recordings from a real server to test them with. The three alerts for a broken replica stayed quiet when the KV cache was full, when prompts were very long, and when traffic stopped. [slo/DESIGN.md](slo/DESIGN.md) explains the choices: which probes to use, when to restart, and what to do when the page arrives.
+
+## What was known before
+
+vLLM users have reported this before. [vLLM issue #36960](https://github.com/vllm-project/vllm/issues/36960) (March 2026) describes a GPU fault in production: inference failed, `/health` still returned 200, and Kubernetes kept sending traffic to the broken pod. The issue was closed for inactivity. vLLM later added `/health_generate` in [PR #60505](https://github.com/vllm-project/vllm/pull/60505), and its [Kubernetes guide](https://github.com/vllm-project/vllm/blob/v0.35.0/docs/deployment/k8s.md#generation-readiness-probe) says that `/health` only checks that the server processes are alive.
+
+This lab adds measurements: how many client requests fail, how fast each probe setting acts, and alert rules with recordings to test them on.
+
+A [study of 156 serious incidents](https://arxiv.org/abs/2511.07424) in Microsoft's LLM serving, from April to June 2025, puts about 60% of them (94) down to the inference engine. About 40% of those were timeouts. The paper links these timeouts to long-running requests. It does not say how often an engine freezes, so it does not show how common the fault in this lab is.
 
 ## Limits
 
-- One Apple M5 Pro laptop, both replicas sharing one GPU. No NVIDIA GPU yet.
-- Because the GPU is shared, the replica that is left gets about 40% faster when the other one breaks. With separate GPUs it would not, so the near-full-load results are probably too kind.
-- A small model (Qwen3-0.6B, 4-bit).
-- Two runs per case. The direction was the same both times, but the exact numbers moved a lot.
+- **Few runs.** Two per case. The direction was the same both times, but the exact numbers moved a lot. This is too little for error bars.
+- **Evenly spaced requests.** The load script sends one request every 1/rate seconds. Real traffic comes in bursts, which fill a queue sooner.
+- **One GPU for both replicas.** The gateway runs used one Apple M5 Pro laptop and no NVIDIA GPU. Because the GPU is shared, the replica that is left gets about 40% faster when the other one breaks. With separate GPUs it would not, so the near-full-load results are probably too kind.
+- **Very small models.** Qwen3-0.6B (4-bit) behind the gateway. SmolLM2-135M on the CPU, on one k3s node in a virtual machine, for the Kubernetes runs.
+- **Not a real GPU hang.** A frozen replica is a process stopped with `SIGSTOP`. A real GPU hang may look different.
+- **One gateway, one kind of routing.** Only LiteLLM 1.114.2 with its default routing, and vLLM 0.35.0 with vllm-metal 0.35.0.
+- **Small batches.** The near-full-load runs allow 4 requests at once per replica, far below vLLM's default.
+- **The killed-replica runs at 7 requests per second end too early.** At 60 seconds, requests still waited longer than normal for their first token. I did not measure how long the full recovery takes.
+- **The engine-only freeze never went through the gateway.** Behind LiteLLM I froze the whole server. I froze only the engine on Kubernetes without a gateway, and on a single server.
 - One extra run was started again because a replica did not become ready within 180 seconds. I did not find the cause.
-- Only LiteLLM 1.114.2 with its default routing, and vLLM 0.35.0 with vllm-metal 0.35.0.
-- The Kubernetes runs use one k3s node in a virtual machine, vLLM on the CPU, and a very small model (SmolLM2-135M). The fault is a process frozen with `SIGSTOP`. A real GPU hang may look different.
 - The numbers show how the system behaves. They are not a speed benchmark.
 
 ## Run it
@@ -169,24 +180,32 @@ cd k8s
 python run.py --probes docs --fault engine --seconds 100 --out ../results/my-run.jsonl
 ```
 
-`--probes` is `docs`, `docs-generate`, `fast` or `fast-restart`, in the order of the engine rows above. `--fault` is `none`, `engine` or `process`. The overload runs use `--fault none --rate 30 --seconds 60`.
+`--probes` is `docs`, `docs-generate`, `fast` or `fast-restart`, in the order of the engine rows above. `--fault` is `none`, `engine` or `process`. `--model-name` is only written into the result. The overload runs use `--fault none --rate 30 --seconds 60`.
 
 Two things that can stop vLLM from starting on Kubernetes: a Service named `vllm` (Kubernetes then sets `VLLM_PORT`, which vLLM reads itself), and the default 64 MB of shared memory.
 
-To test the alert rules you only need `promtool`, which comes with Prometheus:
+To test only the alert rules:
 
 ```sh
 cd slo
 promtool test rules slo_test.yml
-python check.py
+python check.py --promtool promtool
 ```
 
-`slo/record.py` makes new recordings.
+`slo/record.py` makes new recordings. `chart.py` draws the chart at the top.
 
-## Next
+## Next experiment
 
-- Compare other gateways
-- Repeat on NVIDIA GPUs with a larger model
+I have not run this yet. It is meant to remove the largest limits above:
+
+- Two separate NVIDIA GPUs, one per replica, and a model of about 8B parameters
+- vLLM's default batching, with no `--max-num-seqs`
+- Requests at random times instead of evenly spaced
+- An engine-only freeze behind the gateway, not only on Kubernetes
+- `/health` against `/health_generate` as the check that decides who gets traffic
+- At least 10 runs per case, long enough to see the full recovery
+
+After that: compare other gateways.
 
 ## License
 
