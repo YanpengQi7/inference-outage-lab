@@ -13,6 +13,8 @@ import threading
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import provenance  # noqa: E402
 
 
 def probe(path, period, timeout=1, failures=3):
@@ -44,6 +46,7 @@ def main():
     p.add_argument("--fault-at", type=float, default=10)
     p.add_argument("--seconds", type=float, default=140)
     p.add_argument("--namespace")
+    p.add_argument("--model-name", help="which model is in /models/model, only written into the result")
     p.add_argument("--out", required=True)
     a = p.parse_args()
     ns = a.namespace or f"lab-{a.probes}-{a.fault}-{os.getpid()}"
@@ -75,6 +78,7 @@ def main():
         load = ["python3", "/tmp/load.py", "--url", "http://model:8000", "--max-tokens", str(a.max_tokens)]
         k("exec", "client", "--", *load, "--rate", "2", "--seconds", "5", "--out", "/dev/null")  # warm up
         victim = sorted(state())[0]
+        about = describe(k, victim)
 
         result = {}
         client = threading.Thread(target=lambda: result.update(out=k(
@@ -104,7 +108,8 @@ def main():
             last = now
             time.sleep(0.3)
         rows = result["out"].splitlines()
-        header = {**json.loads(rows[0]), "probes": a.probes, "fault": a.fault, "events": events,
+        header = {**json.loads(rows[0]), "probes": a.probes, "fault": a.fault, "fault_at": a.fault_at,
+                  "readiness": readiness, "liveness": liveness, "model_name": a.model_name, **about, "events": events,
                   # seconds on the client's clock, which starts within about a second of ours
                   "frozen_at": None if frozen_at is None else round(frozen_at - started, 1)}
         with open(a.out, "w") as f:
@@ -113,6 +118,19 @@ def main():
     finally:
         k("delete", "pods", "--all", "--grace-period=1", check=False)  # a frozen pod ignores a polite stop
         k("delete", "namespace", ns, "--wait=false", check=False)
+
+
+def describe(k, pod):
+    """What the pods run, asked from the cluster."""
+    p = json.loads(k("get", "pod", pod, "-o", "json"))
+    c = p["spec"]["containers"][0]
+    status = (p["status"].get("containerStatuses") or [{}])[0]
+    version = k("exec", pod, "--", "python3", "-c", "from importlib.metadata import version; print(version('vllm'))", check=False)
+    server = json.loads(k("version", "-o", "json", check=False) or "{}").get("serverVersion", {})
+    return {"vllm_command": c.get("command"), "vllm_env": {e["name"]: e.get("value") for e in c.get("env", [])},
+            "image": c["image"], "image_id": status.get("imageID"),
+            "versions": {"vllm": version.strip() or None, "kubernetes": server.get("gitVersion")},
+            "lab_commit": provenance.lab_commit()}
 
 
 def report(h, rows):

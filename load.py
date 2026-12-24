@@ -6,6 +6,7 @@ Uses only the standard library.
 import argparse
 import http.client
 import json
+import os
 import threading
 import time
 import urllib.parse
@@ -96,7 +97,9 @@ def main():
     for t in threads:
         t.join()
     with open(a.out, "w") as f:
-        f.write(json.dumps({"started": started, **vars(a)}) + "\n")
+        # not the key, and not the folder: both can be private
+        settings = {k: v for k, v in vars(a).items() if k != "key"}
+        f.write(json.dumps({"started": started, **settings, "out": os.path.basename(a.out)}) + "\n")
         for row in sorted(rows, key=lambda r: r["n"]):
             f.write(json.dumps(row) + "\n")
 

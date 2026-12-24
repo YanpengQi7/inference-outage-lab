@@ -1,6 +1,6 @@
 """Find how many requests per second one replica can finish, alone and while the other replica is also busy.
 
-python capacity.py --vllm VLLM_BIN --model MODEL_DIR --slots 4 --max-tokens 200
+python capacity.py --vllm VLLM_BIN --model MODEL_DIR --slots 4 --max-tokens 200 --out results/capacity.json
 """
 import argparse
 import json
@@ -9,7 +9,8 @@ import signal
 import threading
 import time
 
-from lab import PORTS, signal_group, spawn, wait_for
+import provenance
+from lab import MAX_MODEL_LEN, MEMORY, PORTS, signal_group, spawn, wait_for
 from load import one
 
 
@@ -36,10 +37,11 @@ p.add_argument("--vllm", required=True)
 p.add_argument("--model", required=True)
 p.add_argument("--slots", type=int, required=True)
 p.add_argument("--max-tokens", type=int, default=200)
+p.add_argument("--out", help="also save the result, with versions and settings, in this file")
 a = p.parse_args()
 os.makedirs("logs", exist_ok=True)
 procs = [spawn([a.vllm, "serve", a.model, "--served-model-name", "m", "--host", "127.0.0.1", "--port", str(port),
-                "--max-model-len", "2048", "--gpu-memory-utilization", "0.3", "--max-num-seqs", str(a.slots)],
+                "--max-model-len", MAX_MODEL_LEN, "--gpu-memory-utilization", MEMORY, "--max-num-seqs", str(a.slots)],
                f"logs/vllm-{port}.log") for port in PORTS]
 try:
     for port, proc in zip(PORTS, procs):
@@ -51,7 +53,15 @@ try:
     ts = [threading.Thread(target=closed_loop, args=(port, a.slots * 2, 10, a.max_tokens, both)) for port in PORTS]
     [t.start() for t in ts]
     [t.join() for t in ts]
-    print(json.dumps({"slots": a.slots, "alone": alone, "both busy": both}))
+    result = {"slots": a.slots, "alone": alone, "both busy": both}
+    print(json.dumps(result))
+    if a.out:
+        with open(a.out, "w") as f:
+            json.dump({**result, "max_tokens": a.max_tokens, "max_model_len": MAX_MODEL_LEN, "gpu_memory_utilization": MEMORY,
+                       "model_name": os.path.basename(os.path.normpath(a.model)),
+                       "versions": provenance.versions(a.vllm, "vllm", "vllm-metal"),
+                       "machine": provenance.machine(), "lab_commit": provenance.lab_commit()}, f)
+            f.write("\n")
 finally:
     for proc in procs:
         signal_group(proc, signal.SIGTERM)

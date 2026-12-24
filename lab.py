@@ -10,8 +10,12 @@ import sys
 import time
 import urllib.request
 
+import provenance
+
 PORTS = (8101, 8102)
 GATEWAY = 4100
+MAX_MODEL_LEN = "2048"
+MEMORY = "0.3"  # vLLM --gpu-memory-utilization
 
 
 def healthy(url):
@@ -67,7 +71,7 @@ def main():
 
     def replica(port):
         return spawn([a.vllm, "serve", a.model, "--served-model-name", "m", "--host", "127.0.0.1", "--port", str(port),
-                      "--max-model-len", "2048", "--gpu-memory-utilization", "0.3",
+                      "--max-model-len", MAX_MODEL_LEN, "--gpu-memory-utilization", MEMORY,
                       *(["--max-num-seqs", str(a.slots)] if a.slots else []),
                       *(["--max-num-queued-reqs", str(a.limit)] if a.limit else [])], f"logs/vllm-{port}.log")
 
@@ -87,18 +91,33 @@ def main():
         t0 = time.time()
         time.sleep(a.fault_at)
         victim = PORTS[0]
+        began = ended = ready = None
+        if a.fault != "none":
+            began = time.time()
         if a.fault == "kill":
             signal_group(procs[victim], signal.SIGKILL)
         elif a.fault == "hang":
             signal_group(procs[victim], signal.SIGSTOP)
         time.sleep(max(0, t0 + a.fault_end - time.time()))
+        if a.fault != "none":
+            ended = time.time()
         if a.fault == "kill":
             procs[victim] = replica(victim)
             wait_for(f"http://127.0.0.1:{victim}/health", procs[victim])
-            print(f"replica answered /health {time.time() - t0 - a.fault_end:.1f}s after it was started again")
+            ready = time.time()
+            print(f"replica answered /health {ready - ended:.1f}s after it was started again")
         elif a.fault == "hang":
             signal_group(procs[victim], signal.SIGCONT)
         run.wait()
+        t = provenance.started(a.out)
+        provenance.add(
+            a.out, fault=a.fault, fault_at=a.fault_at, fault_end=a.fault_end,
+            # what really happened, in seconds on the clock that "sent" uses
+            **{k: v and round(v - t, 2) for k, v in (("fault_began", began), ("fault_ended", ended), ("replica_ready", ready))},
+            replicas=len(PORTS), slots=a.slots, limit=a.limit, max_model_len=MAX_MODEL_LEN, gpu_memory_utilization=MEMORY,
+            gateway=provenance.gateway(a.gateway_config), model_name=os.path.basename(os.path.normpath(a.model)),
+            versions={**provenance.versions(a.vllm, "vllm", "vllm-metal"), **provenance.versions(a.litellm, "litellm")},
+            machine=provenance.machine(), lab_commit=provenance.lab_commit())
     finally:
         for proc in procs.values():
             signal_group(proc, signal.SIGCONT)

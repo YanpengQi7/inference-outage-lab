@@ -13,7 +13,7 @@ import time
 import urllib.error
 import urllib.request
 
-from record import HERE, processes
+from record import HERE, processes, provenance
 
 LIMIT = 5
 ONE_TOKEN = json.dumps({"model": "m", "prompt": "Hi", "max_tokens": 1}).encode()
@@ -111,7 +111,11 @@ def main():
             except (ProcessLookupError, PermissionError):
                 pass
             time.sleep(0 if sig == signal.SIGCONT else 2)
-    with open(a.out, "w") as f:
+    with open(a.out, "w") as f:  # the first line describes the run. Rows are the lines that have a "state"
+        f.write(json.dumps({"repeats": a.repeats, "limit_seconds": LIMIT, "slots": 4,
+                            "model_name": os.path.basename(os.path.normpath(a.model)),
+                            "versions": provenance.versions(a.vllm, "vllm", "vllm-metal"),
+                            "machine": provenance.machine(), "lab_commit": provenance.lab_commit()}) + "\n")
         f.writelines(json.dumps(r) + "\n" for r in rows)
 
 

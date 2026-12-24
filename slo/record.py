@@ -17,6 +17,9 @@ import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import provenance  # noqa: E402
+
 KEEP = ("vllm:num_requests_running", "vllm:num_requests_waiting", "vllm:generation_tokens_total",
         "vllm:prompt_tokens_total", "vllm:request_success_total", "vllm:time_to_first_token_seconds",
         "vllm:e2e_request_latency_seconds_count", "vllm:kv_cache_usage_perc", "vllm:num_preemptions_total", "vllm:engine_sleep_state", "http_requests_total",
@@ -68,6 +71,8 @@ def main():
     a = p.parse_args()
     base = f"http://127.0.0.1:{a.port}"
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
+    about = {"versions": provenance.versions(a.vllm, "vllm", "vllm-metal"), "machine": provenance.machine(),
+             "lab_commit": provenance.lab_commit()}
     server = subprocess.Popen([a.vllm, "serve", a.model, "--served-model-name", "m", "--host", "127.0.0.1", "--port",
                                str(a.port), "--max-model-len", a.max_model_len, "--gpu-memory-utilization", a.memory,
                                "--max-num-seqs", str(a.slots),
@@ -95,8 +100,9 @@ def main():
 
         threading.Thread(target=keep_probing, daemon=True).start()
         with open(a.out, "w") as f:
-            f.write(json.dumps({k: getattr(a, k) for k in ("fault", "rate", "max_tokens", "slots", "fault_at", "fault_end",
-                                                             "seconds", "every", "max_model_len", "kv_bytes", "extra")}) + "\n")
+            f.write(json.dumps({**{k: getattr(a, k) for k in ("fault", "rate", "max_tokens", "slots", "fault_at", "fault_end",
+                                                               "seconds", "every", "max_model_len", "kv_bytes", "extra", "memory")},
+                                "model_name": os.path.basename(os.path.normpath(a.model)), **about}) + "\n")
             for n in range(int(a.seconds / a.every) + 1):
                 time.sleep(max(0, started + n * a.every - time.time()))
                 t = time.time() - started
