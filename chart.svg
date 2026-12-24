@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 298" role="img" aria-labelledby="t d">
+<title id="t">Requests that failed while one of two replicas was broken</title>
+<desc id="d">Engine frozen on Kubernetes, first 60 seconds, Readiness: /health: 48%. Engine frozen on Kubernetes, first 60 seconds, Readiness: /health_generate: 5%. Replica killed behind LiteLLM, 14 requests per second, Cooldown on (default): 90%. Replica killed behind LiteLLM, 14 requests per second, Cooldown off: 61%.</desc>
+<style>
+text { font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 14px; fill: #191919 }
+.back { fill: #ffffff } .title { font-size: 17px; font-weight: 600 } .group { font-weight: 600 }
+.note, .tick { fill: #666666 } .tick { font-size: 12px } .value { font-weight: 600 }
+.grid { stroke: #e3e3e3; stroke-width: 1 } .main { fill: #257de0 } .other { fill: #8c8c8c }
+@media (prefers-color-scheme: dark) {
+  text { fill: #efefef } .back { fill: #191919 } .note, .tick { fill: #9c9c9c }
+  .grid { stroke: #383838 } .main { fill: #338ced } .other { fill: #8c8c8c }
+}
+</style>
+<rect class="back" width="760" height="298" rx="6"/>
+<text class="title" x="20" y="30">Requests that failed while one of two replicas was broken</text>
+<text class="note" x="20" y="51">Two runs together. Blue: the documented or default setting. Gray: the changed setting.</text>
+<text class="tick" x="250" y="282" text-anchor="middle">0%</text><text class="tick" x="475.0" y="282" text-anchor="middle">50%</text><text class="tick" x="700" y="282" text-anchor="middle">100%</text>
+<text class="group" x="20" y="88">Engine frozen on Kubernetes, first 60 seconds</text>
+<path class="grid" d="M250 98v62"/>
+<path class="grid" d="M475.0 98v62"/>
+<path class="grid" d="M700 98v62"/>
+<text class="label" x="240" y="118" text-anchor="end">Readiness: /health</text>
+<path class="main" d="M250 102H463.5a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H250z"/>
+<text class="value" x="475.5" y="118">48%</text>
+<text class="label" x="240" y="148" text-anchor="end">Readiness: /health_generate</text>
+<path class="other" d="M250 132H266.8a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H250z"/>
+<text class="value" x="278.8" y="148">5%</text>
+<text class="group" x="20" y="190">Replica killed behind LiteLLM, 14 requests per second</text>
+<path class="grid" d="M250 200v62"/>
+<path class="grid" d="M475.0 200v62"/>
+<path class="grid" d="M700 200v62"/>
+<text class="label" x="240" y="220" text-anchor="end">Cooldown on (default)</text>
+<path class="main" d="M250 204H653.1a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H250z"/>
+<text class="value" x="665.1" y="220">90%</text>
+<text class="label" x="240" y="250" text-anchor="end">Cooldown off</text>
+<path class="other" d="M250 234H521.0a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H250z"/>
+<text class="value" x="533.0" y="250">61%</text>
+</svg>

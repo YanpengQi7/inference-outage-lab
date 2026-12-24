@@ -2,7 +2,21 @@
 
 What do users see when one of your model servers breaks?
 
-This lab runs two real [vLLM](https://github.com/vllm-project/vllm) replicas behind a [LiteLLM](https://github.com/BerriAI/litellm) gateway, breaks one replica under load, and records what each client got.
+This lab runs two real [vLLM](https://github.com/vllm-project/vllm) replicas behind a [LiteLLM](https://github.com/BerriAI/litellm) gateway or a Kubernetes Service. It kills or freezes one of them under load and records what each client got. It is for people who run vLLM and have to choose health checks, gateway settings and alerts.
+
+**It is a lab, not production:** small models on one Mac, and two runs per case. See [Limits](#limits).
+
+**1. `/health` said 200 while about half of all requests failed, also with status 200.** I froze the engine of one replica on Kubernetes. Its API server still answered, so it kept getting traffic. In the first minute 58 of 120 requests failed, in both runs. With a fast `/health_generate` readiness check, 8 and 3 failed. [Details](#does-kubernetes-notice)
+
+**2. The gateway removed the last healthy replica.** I killed one replica at 14 requests per second, more than the other one could carry. The other one refused the extra work, and LiteLLM took it out of use for that. In 18 seconds, 24 of 252 requests were answered, in both runs. With cooldown off it was 98. [Details](#two-safety-features-that-work-against-each-other)
+
+![Share of requests that failed. Engine frozen on Kubernetes: 48% with /health for readiness, 5% with /health_generate. Replica killed behind LiteLLM: 90% with cooldown on, 61% with cooldown off.](chart.svg)
+
+What came out of it, as of 2026-12-24:
+
+- AIBrix [PR #3990](https://github.com/vllm-project/aibrix/pull/3990), merged: its deployment guide now shows `/health_generate` as a readiness check.
+- LiteLLM [PR #61165](https://github.com/BerriAI/litellm/pull/61165), open: keep the last working replica in use. I reported the problem in [#60738](https://github.com/BerriAI/litellm/issues/60738).
+- llm-d [PR #3389](https://github.com/llm-d/llm-d/pull/3389), open: add `/health_generate` to its readiness guide.
 
 ## With spare capacity
 
