@@ -94,6 +94,15 @@ def light():
     return out
 
 
+def standin_engine():
+    out = [["Gateway", "Requests during the freeze", "Failed", "Waited over 1s", "Longest wait for the first token"]]
+    for label, name in (("Default", "standin-engine"), ("2s timeout, 2 retries", "standin-engine-timeout")):
+        during = [sent(rows, *LIGHT) for rows in runs(name)]
+        out.append([label, pair(map(len, during)), pair(len(bad(d)) for d in during), pair(len(slower(d, 1)) for d in during),
+                    pair((max(r["ttft"] or 0 for r in d) for d in during), "{:.1f}s")])
+    return out
+
+
 def heavy():
     out = [["Load", "Fault", "Gateway", "Failed or cut off", "Answered, but waited over 5s"]]
     for load_, fault, gateway, name in (
@@ -246,7 +255,11 @@ def sentences():
 
     early = next(r["t"] for r in check.load("stuck-early")[1] if not r["probe"]) - 60
     crash = next(r["t"] for r in check.load("engine-crash")[1] if not r["up"] and not r["health"]) - 60
+    demo = [len(slower(sent(load("standin-hang-1")[1], *LIGHT), 1)),
+            *(len(ok(late_fault(f"standin-kill-limit{n}-1"))) for n in ("", "-nocooldown"))]
     return [
+        (README, f"On my Mac {demo[0]} of 60 requests waited when a server froze, and {demo[1]} of 252 were answered with "
+                 f"cooldown on, against {demo[2]} with it off", True),
         (README, f"{len(stuck_failed[0])} of {len(first['docs-engine-r2'][0])} requests failed, in both runs",
          len(stuck_failed[0]) == len(stuck_failed[1])),
         (README, f"readiness check, {both(len(bad(r)) for r in first['fast-engine-r2'])} failed", True),
@@ -321,7 +334,7 @@ def main():
             print(f"       {line}")
 
     replayed = {name: check.check(a.promtool, name) for name in check.EXPECT}
-    tables = (("Summary", README, summary()), ("With spare capacity", README, light()), ("Near full load", README, heavy()),
+    tables = (("Summary", README, summary()), ("With spare capacity", README, light()), ("Only the engine frozen, stand-ins", README, standin_engine()), ("Near full load", README, heavy()),
               ("Refusing extra work early", README, refusing()), ("Two safety features", README, cooldown()),
               ("Does Kubernetes notice?", README, kubernetes()), ("Which check notices what", README, probes()),
               ("Signals while stuck", DESIGN, signals()), ("Alert times", DESIGN, alerts(replayed)))
