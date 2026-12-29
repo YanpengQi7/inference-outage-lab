@@ -13,14 +13,14 @@ This lab puts two [vLLM](https://github.com/vllm-project/vllm) replicas behind a
 
 Two runs per case, and both numbers are shown. **It is a lab, not production:** these are real vLLM servers, but with small models on one Mac. See [Limits](#limits).
 
-**Try it.** This needs [uv](https://docs.astral.sh/uv/) and about 4 minutes, but no GPU, vLLM or model:
+**Try it.** This needs [uv](https://docs.astral.sh/uv/) and about 5 minutes, but no GPU, vLLM or model:
 
 ```sh
 git clone https://github.com/YanpengQi7/inference-outage-lab && cd inference-outage-lab
 uv run demo.py
 ```
 
-It repeats the three LiteLLM rows with the real gateway and real signals. Only the two model servers are replaced, by [a small script](standin.py). On my Mac 27 of 60 requests waited when a server froze, and 36 of 252 were answered with cooldown on, against 101 with it off. GitHub Actions runs it on every push. To use real vLLM servers, see [Run it](#run-it).
+It repeats the three LiteLLM rows with the real gateway and real signals, and also [freezes only the engine](#only-the-engine-frozen-behind-the-gateway). Only the two model servers are replaced, by [a small script](standin.py). On my Mac 29 of 60 requests waited when a server froze, and 30 of 252 were answered with cooldown on, against 102 with it off. GitHub Actions runs it on every push. To use real vLLM servers, see [Run it](#run-it).
 
 ## The two main findings
 
@@ -57,6 +57,21 @@ Each case was run twice, and both numbers are shown.
 **Healthy does not mean fast.** After the killed replica was started again, about 10 requests waited 1 to 6 seconds for their first token, even though `/health` had already returned 200.
 
 **One answer was cut off in each kill run.** The request that was running on the killed replica stopped half way. The gateway cannot retry it, because the user has already seen part of the answer.
+
+### Only the engine frozen, behind the gateway
+
+**These runs use stand-in servers, not vLLM.** The gateway and `SIGSTOP` are real. The stand-in copies what the real servers did in the Kubernetes runs: its API server answers `/health` with 200 and starts each answer with status 200, but no token comes. Light load, 4 requests per second, and the engine of one replica is frozen for 15 seconds.
+
+| Gateway | Requests during the freeze | Failed | Waited over 1s | Longest wait for the first token |
+| --- | --- | --- | --- | --- |
+| Default | 60, 60 | 0, 0 | 27, 30 | 14.8s, 15.0s |
+| 2s timeout, 2 retries | 60, 60 | 0, 6 | 19, 13 | 4.1s, 4.1s |
+
+**With its default settings, the gateway did not notice.** No request failed, so it kept sending the stuck replica about half of them, and they waited until the freeze ended. `/health` of that replica was 200 at the start and the end of the freeze.
+
+**A `stream_timeout` works here too.** It counts the time without a token, not only the time without an answer, so the gateway could try the other replica even after a status 200. It still sent some requests to the stuck one.
+
+I have not repeated this with real vLLM servers. For those, `lab.py --fault engine` looks for the same `EngineCore` process as the other scripts here, but I have not run it on one.
 
 ## Near full load
 
@@ -178,7 +193,7 @@ A [study of 156 serious incidents](https://arxiv.org/abs/2511.07424) in Microsof
 - **One gateway, one kind of routing.** Only LiteLLM 1.114.2 with its default routing, and vLLM 0.35.0 with vllm-metal 0.35.0.
 - **Small batches.** The near-full-load runs allow 4 requests at once per replica, far below vLLM's default.
 - **The killed-replica runs at 7 requests per second end too early.** At 60 seconds, requests still waited longer than normal for their first token. I did not measure how long the full recovery takes.
-- **The engine-only freeze never went through the gateway.** Behind LiteLLM I froze the whole server. I froze only the engine on Kubernetes without a gateway, and on a single server.
+- **Behind the gateway, the engine-only freeze used stand-ins.** With real vLLM behind LiteLLM I froze the whole server. I froze only a real engine on Kubernetes without a gateway, and on a single server.
 - One extra run was started again because a replica did not become ready within 180 seconds. I did not find the cause.
 - The numbers show how the system behaves. They are not a speed benchmark.
 
@@ -194,6 +209,7 @@ Some numbers cannot be rebuilt, because I did not save the data:
 
 - The capacity of about 8 and 5.6 requests per second, and what I worked out from it: the 1.4 per second with nowhere to go, the estimate of about 46 failures, and the "about 40% faster" above. `capacity.py` can now save its result with `--out`.
 - The startup time of about 13 seconds after a kill, and the 36 seconds of the one long freeze.
+- The `/health` answers of the replica whose engine was frozen behind the gateway. `lab.py` only prints them.
 - The one live run with Prometheus in `slo/DESIGN.md` (61, 91 and 48 seconds).
 
 The old files in `results/` also do not say when the fault began and ended, how many slots a replica had, or which gateway settings were used. For the gateway runs I take these from the commands below and from the file names. New result files have them in the first line, together with versions and the machine.
@@ -207,7 +223,7 @@ python lab.py --vllm /path/to/vllm --litellm /path/to/litellm --model /path/to/m
   --fault hang --seconds 38 --fault-at 10 --fault-end 25 --out results/hang.jsonl
 ```
 
-`--fault` is `none`, `kill` or `hang`. Add `--gateway-config gateway-timeout.yaml` for the timeout case. For the near-full-load runs, use `--slots 4 --max-tokens 200 --rate 7 --fault-at 10 --fault-end 30 --seconds 60`. Add `--limit 8` to refuse extra work, and `--gateway-config gateway-no-cooldown.yaml` to turn cooldown off. The 14 per second runs use `--rate 14 --seconds 45`. The raw data for all tables is in `results/`.
+`--fault` is `none`, `kill`, `hang` or `engine`. For the stand-in runs, use `--vllm ./standin.py --model standin --max-tokens 20`. Add `--gateway-config gateway-timeout.yaml` for the timeout case. For the near-full-load runs, use `--slots 4 --max-tokens 200 --rate 7 --fault-at 10 --fault-end 30 --seconds 60`. Add `--limit 8` to refuse extra work, and `--gateway-config gateway-no-cooldown.yaml` to turn cooldown off. The 14 per second runs use `--rate 14 --seconds 45`. The raw data for all tables is in `results/`.
 
 For the Kubernetes runs you need an arm64 cluster with about 7 GB of free memory, and the model files in `/models/model` on the node. I used k3s 1.37.4 in [Lima](https://github.com/lima-vm/lima). On other machines, change the image in `k8s/replicas.yaml`.
 
@@ -237,7 +253,7 @@ I have not run this yet. It is meant to remove the largest limits above:
 - Two separate NVIDIA GPUs, one per replica, and a model of about 8B parameters
 - vLLM's default batching, with no `--max-num-seqs`
 - Requests at random times instead of evenly spaced
-- An engine-only freeze behind the gateway, not only on Kubernetes
+- An engine-only freeze of real vLLM behind the gateway
 - `/health` against `/health_generate` as the check that decides who gets traffic
 - At least 10 runs per case, long enough to see the full recovery
 
