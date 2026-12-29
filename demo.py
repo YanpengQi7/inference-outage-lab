@@ -2,12 +2,12 @@
 # requires-python = ">=3.10,<3.14"
 # dependencies = ["litellm[proxy]==1.114.2"]
 # ///
-"""Break one of two replicas behind a real LiteLLM gateway, on any Mac or Linux machine, in about 4 minutes.
+"""Break one of two replicas behind a real LiteLLM gateway, on any Mac or Linux machine, in about 5 minutes.
 
 uv run demo.py
 
 The gateway, the load, SIGKILL and SIGSTOP are real. The two model servers are stand-ins (standin.py), so no GPU, vLLM or
-model is needed. Exits with 1 if the two findings do not show up.
+model is needed. Exits with 1 if the findings do not show up.
 """
 import json
 import os
@@ -51,17 +51,20 @@ def longest(rows):
 # The same windows as in the README: light load during the fault, heavy load from 2s after the fault until its end.
 killed = sent(run("killed", "--fault", "kill", *LIGHT), 10, 25)
 frozen = sent(run("frozen", "--fault", "hang", *LIGHT), 10, 25)
+engine = sent(run("engine-frozen", "--fault", "engine", *LIGHT), 10, 25)
 on = sent(run("cooldown-on", *FULL), 12, 30)
 off = sent(run("cooldown-off", *FULL, "--gateway-config", "gateway-no-cooldown.yaml"), 12, 30)
 
 print(f"""
 1. One of two replicas breaks for 15s. There is plenty of spare capacity.
 
-   Fault    Requests  Failed  Waited over 1s  Longest wait
-   Killed   {len(killed):8}  {len(killed) - answered(killed):6}  {slow(killed):14}  {longest(killed):11.1f}s
-   Frozen   {len(frozen):8}  {len(frozen) - answered(frozen):6}  {slow(frozen):14}  {longest(frozen):11.1f}s
+   Fault             Requests  Failed  Waited over 1s  Longest wait
+   Killed            {len(killed):8}  {len(killed) - answered(killed):6}  {slow(killed):14}  {longest(killed):11.1f}s
+   Frozen            {len(frozen):8}  {len(frozen) - answered(frozen):6}  {slow(frozen):14}  {longest(frozen):11.1f}s
+   Only engine frozen{len(engine):8}  {len(engine) - answered(engine):6}  {slow(engine):14}  {longest(engine):11.1f}s
 
    Real vLLM: killed 2, 2 failed and 0, 0 slow. Frozen 0, 0 failed and 28, 29 slow, up to 15.2s.
+   Not measured with real vLLM: only the engine frozen, behind the gateway.
 
 2. One replica is killed, and the other one gets more than it can carry. It refuses the extra work with a 503.
 
@@ -73,6 +76,7 @@ print(f"""
 """)
 problems = [text for bad, text in (
     (slow(frozen) <= slow(killed), "the frozen replica did not hold up more requests than the killed one"),
+    (slow(engine) <= slow(killed), "the frozen engine did not hold up more requests than the killed replica"),
     (answered(off) < 2 * answered(on), "cooldown did not make the outage much worse")) if bad]
-print("\n".join(f"NOT REPRODUCED: {x}" for x in problems) or "Both findings showed up.")
+print("\n".join(f"NOT REPRODUCED: {x}" for x in problems) or "All findings showed up.")
 sys.exit(bool(problems))

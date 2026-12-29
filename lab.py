@@ -1,6 +1,6 @@
 """Run two vLLM replicas behind LiteLLM, break one under load, and record what clients saw.
 
-python lab.py --vllm VLLM_BIN --litellm LITELLM_BIN --model MODEL_DIR --fault kill|hang --out results/kill.jsonl
+python lab.py --vllm VLLM_BIN --litellm LITELLM_BIN --model MODEL_DIR --fault kill|hang|engine --out results/kill.jsonl
 """
 import argparse
 import os
@@ -49,12 +49,20 @@ def signal_group(proc, sig):
         pass
 
 
+def engine_of(proc):
+    """The process that runs the model. The API server is another process, and it keeps answering."""
+    rows = subprocess.run(["ps", "-axo", "pid=,pgid=,command="], capture_output=True, text=True).stdout.splitlines()
+    found = [int(r.split()[0]) for r in rows if int(r.split()[1]) == proc.pid and "EngineCore" in r]
+    return found or sys.exit("found no engine process to freeze")
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--vllm", required=True)
     p.add_argument("--litellm", required=True)
     p.add_argument("--model", required=True)
-    p.add_argument("--fault", choices=("none", "kill", "hang"), required=True)
+    p.add_argument("--fault", choices=("none", "kill", "hang", "engine"), required=True,
+                   help="kill: end the replica. hang: freeze all of it. engine: freeze only its engine process")
     p.add_argument("--gateway-config", default="gateway.yaml")
     p.add_argument("--rate", type=float, default=4)
     p.add_argument("--max-tokens", type=int, default=100)
@@ -98,6 +106,11 @@ def main():
             signal_group(procs[victim], signal.SIGKILL)
         elif a.fault == "hang":
             signal_group(procs[victim], signal.SIGSTOP)
+        elif a.fault == "engine":
+            engine = engine_of(procs[victim])
+            for pid in engine:
+                os.kill(pid, signal.SIGSTOP)
+            health = healthy(f"http://127.0.0.1:{victim}/health")
         time.sleep(max(0, t0 + a.fault_end - time.time()))
         if a.fault != "none":
             ended = time.time()
@@ -108,6 +121,11 @@ def main():
             print(f"replica answered /health {ready - ended:.1f}s after it was started again")
         elif a.fault == "hang":
             signal_group(procs[victim], signal.SIGCONT)
+        elif a.fault == "engine":
+            health = health and healthy(f"http://127.0.0.1:{victim}/health")
+            print(f"/health of the replica with the frozen engine: {'200 at the start and the end' if health else 'not always 200'}")
+            for pid in engine:
+                os.kill(pid, signal.SIGCONT)
         run.wait()
         t = provenance.started(a.out)
         provenance.add(
