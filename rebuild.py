@@ -51,6 +51,37 @@ def p95(rows):
     return v[int(.95 * len(v))]
 
 
+def summary():
+    first = {n: [chart.first_minute(f"k8s-{n}-engine-r2-{i}") for i in (1, 2)] for n in ("docs", "fast")}
+    codes = {r["status"] for rows in first["docs"] for r in bad(rows)}
+    during = {n: [sent(rows, *LIGHT) for rows in runs(n)] for n in ("kill", "hang", "hang-timeout")}
+
+    def waited(name):
+        return pair(len(slower(rows, 1)) for rows in during[name])
+
+    def longest(name):
+        return f"{max(r['ttft'] or 0 for rows in during[name] for r in rows):.1f}s"
+
+    def answered(name):
+        return pair(len(ok(late_fault(f"{name}-{i}"))) for i in (1, 2))
+
+    light_, full = "LiteLLM, light load", "LiteLLM, 14 requests per second"
+    return [
+        ["What breaks (1 of 2 replicas)", "In front of it", "What clients saw", "With one setting changed"],
+        ["The engine freezes, its API server still answers", "Kubernetes, `/health` as the readiness probe",
+         f"{pair(len(bad(r)) for r in first['docs'])} of {len(first['docs'][0])} failed, "
+         f"all with status {'/'.join(map(str, sorted(codes)))}",
+         f"`/health_generate` as a fast readiness probe: {pair(len(bad(r)) for r in first['fast'])} failed"],
+        ["The whole server freezes", light_, f"{waited('hang')} of {len(during['hang'][0])} waited over 1s, up to {longest('hang')}",
+         f"2s timeout and 2 retries: {waited('hang-timeout')} waited, up to {longest('hang-timeout')}, "
+         f"and {pair(len(bad(r)) for r in during['hang-timeout'])} failed"],
+        ["The server is killed", light_, f"{pair(len(bad(r)) for r in during['kill'])} of {len(during['kill'][0])} failed, "
+         f"{'nobody' if waited('kill') == '0, 0' else waited('kill')} waited over 1s", ""],
+        ["The server is killed, and the other one refuses extra work", full,
+         f"{answered('load14-kill-limit')} of {len(late_fault('load14-kill-limit-1'))} answered",
+         f"`disable_cooldowns: true`: {answered('load14-kill-limit-nocooldown')} answered"]]
+
+
 def light():
     out = [["Fault on 1 of 2 replicas, for 15s", "Requests sent during the fault", "Failed", "Waited over 1s",
             "Longest wait for the first token"]]
@@ -290,7 +321,7 @@ def main():
             print(f"       {line}")
 
     replayed = {name: check.check(a.promtool, name) for name in check.EXPECT}
-    tables = (("With spare capacity", README, light()), ("Near full load", README, heavy()),
+    tables = (("Summary", README, summary()), ("With spare capacity", README, light()), ("Near full load", README, heavy()),
               ("Refusing extra work early", README, refusing()), ("Two safety features", README, cooldown()),
               ("Does Kubernetes notice?", README, kubernetes()), ("Which check notices what", README, probes()),
               ("Signals while stuck", DESIGN, signals()), ("Alert times", DESIGN, alerts(replayed)))

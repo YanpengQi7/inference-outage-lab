@@ -1,10 +1,28 @@
 # inference-outage-lab
 
-What do users see when one of your model servers breaks?
+What do users see when one of your model servers breaks? And why is a server that hangs worse than one that dies?
 
-This lab runs two real [vLLM](https://github.com/vllm-project/vllm) replicas behind a [LiteLLM](https://github.com/BerriAI/litellm) gateway or a Kubernetes Service. It kills or freezes one of them under load and records what each client got. It is for people who run vLLM and have to choose health checks, gateway settings and alerts.
+This lab puts two [vLLM](https://github.com/vllm-project/vllm) replicas behind a [LiteLLM](https://github.com/BerriAI/litellm) gateway or a Kubernetes Service, breaks one of them under load, and records what each client got. It is for people who run vLLM and have to choose health checks, gateway settings and alerts.
 
-**It is a lab, not production:** small models on one Mac, and two runs per case. See [Limits](#limits).
+| What breaks (1 of 2 replicas) | In front of it | What clients saw | With one setting changed |
+| --- | --- | --- | --- |
+| The engine freezes, its API server still answers | Kubernetes, `/health` as the readiness probe | 58, 58 of 120 failed, all with status 200 | `/health_generate` as a fast readiness probe: 8, 3 failed |
+| The whole server freezes | LiteLLM, light load | 28, 29 of 60 waited over 1s, up to 15.2s | 2s timeout and 2 retries: 16, 14 waited, up to 4.1s, and 2, 2 failed |
+| The server is killed | LiteLLM, light load | 2, 2 of 60 failed, nobody waited over 1s | |
+| The server is killed, and the other one refuses extra work | LiteLLM, 14 requests per second | 24, 24 of 252 answered | `disable_cooldowns: true`: 98, 98 answered |
+
+Two runs per case, and both numbers are shown. **It is a lab, not production:** these are real vLLM servers, but with small models on one Mac. See [Limits](#limits).
+
+**Try it.** This needs [uv](https://docs.astral.sh/uv/) and about 4 minutes, but no GPU, vLLM or model:
+
+```sh
+git clone https://github.com/YanpengQi7/inference-outage-lab && cd inference-outage-lab
+uv run demo.py
+```
+
+It repeats the three LiteLLM rows with the real gateway and real signals. Only the two model servers are replaced, by [a small script](standin.py). On my Mac 27 of 60 requests waited when a server froze, and 36 of 252 were answered with cooldown on, against 101 with it off. GitHub Actions runs it on every push. To use real vLLM servers, see [Run it](#run-it).
+
+## The two main findings
 
 **1. `/health` said 200 while about half of all requests failed, also with status 200.** I froze the engine of one replica on Kubernetes. Its API server still answered, so it kept getting traffic. In the first minute 58 of 120 requests failed, in both runs. With a fast `/health_generate` readiness check, 8 and 3 failed. [Details](#does-kubernetes-notice)
 
@@ -12,7 +30,7 @@ This lab runs two real [vLLM](https://github.com/vllm-project/vllm) replicas beh
 
 ![Share of requests that failed. Engine frozen on Kubernetes: 48% with /health for readiness, 5% with /health_generate. Replica killed behind LiteLLM: 90% with cooldown on, 61% with cooldown off.](chart.svg)
 
-What came out of it, as of 2026-12-24:
+What came out of it, as of 2026-12-29:
 
 - AIBrix [PR #3990](https://github.com/vllm-project/aibrix/pull/3990), merged: its deployment guide now shows `/health_generate` as a readiness check.
 - LiteLLM [PR #61165](https://github.com/BerriAI/litellm/pull/61165), open: keep the last working replica in use. I reported the problem in [#60738](https://github.com/BerriAI/litellm/issues/60738).
@@ -182,7 +200,7 @@ The old files in `results/` also do not say when the fault began and ended, how 
 
 ## Run it
 
-You need an Apple silicon Mac with [vllm-metal](https://github.com/vllm-project/vllm-metal), LiteLLM with its proxy (`pip install 'litellm[proxy]'`), and a small model in MLX format. I used `mlx-community/Qwen3-0.6B-4bit`. The scripts use only the Python standard library.
+Without vLLM, `uv run demo.py` is enough. For the real runs you need an Apple silicon Mac with [vllm-metal](https://github.com/vllm-project/vllm-metal), LiteLLM with its proxy (`pip install 'litellm[proxy]'`), and a small model in MLX format. I used `mlx-community/Qwen3-0.6B-4bit`. The scripts use only the Python standard library.
 
 ```sh
 python lab.py --vllm /path/to/vllm --litellm /path/to/litellm --model /path/to/model \
@@ -224,6 +242,15 @@ I have not run this yet. It is meant to remove the largest limits above:
 - At least 10 runs per case, long enough to see the full recovery
 
 After that: compare other gateways.
+
+## Related
+
+All of these are about one problem: a dependency that hangs without disconnecting.
+
+- [outage-proof](https://github.com/YanpengQi7/outage-proof) breaks the dependencies of a Node.js app and shows what goes down with them.
+- [flake8-tmo](https://github.com/YanpengQi7/flake8-tmo) finds Python clients that would wait forever.
+- [bowout](https://github.com/YanpengQi7/bowout) lets a Node.js service shut down on time when a dependency is stuck.
+- [ai-reliability-copilot](https://github.com/YanpengQi7/ai-reliability-copilot) was tested on the vLLM recordings from this lab.
 
 ## License
 
