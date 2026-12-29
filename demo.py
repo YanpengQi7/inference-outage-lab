@@ -20,8 +20,9 @@ FULL = ["--fault", "kill", "--slots", "4", "--limit", "8", "--max-tokens", "20",
 LIGHT = ["--max-tokens", "20", "--rate", "4", "--fault-at", "10", "--fault-end", "25", "--seconds", "38"]
 
 
-def run(name, *options):
-    print(f"running: {name} ...", flush=True)
+def run(number, name, start, end, *options):
+    """Run the lab once, and return the requests sent between start and end."""
+    print(f"{number} of 5: {name}, about 1 minute ...", flush=True)
     out = f"logs/demo-{name}.jsonl"
     done = subprocess.run([sys.executable, "lab.py", "--vllm", f"{HERE}/standin.py", "--model", "standin", "--out", out,
                            "--litellm", os.path.join(os.path.dirname(sys.executable), "litellm"), *options],
@@ -29,11 +30,10 @@ def run(name, *options):
     if done.returncode:
         sys.exit(f"{done.stdout}{done.stderr}\nThe logs are in {HERE}/logs")
     with open(f"{HERE}/{out}") as f:
-        return [json.loads(line) for line in f][1:]
-
-
-def sent(rows, start, end):
-    return [r for r in rows if start <= r["sent"] < end]
+        rows = [r for r in [json.loads(line) for line in f][1:] if start <= r["sent"] < end]
+    print(f"        {len(rows)} requests during the fault: {answered(rows)} answered, {slow(rows)} waited over 1s, "
+          f"longest wait {longest(rows):.1f}s", flush=True)
+    return rows
 
 
 def answered(rows):
@@ -49,11 +49,11 @@ def longest(rows):
 
 
 # The same windows as in the README: light load during the fault, heavy load from 2s after the fault until its end.
-killed = sent(run("killed", "--fault", "kill", *LIGHT), 10, 25)
-frozen = sent(run("frozen", "--fault", "hang", *LIGHT), 10, 25)
-engine = sent(run("engine-frozen", "--fault", "engine", *LIGHT), 10, 25)
-on = sent(run("cooldown-on", *FULL), 12, 30)
-off = sent(run("cooldown-off", *FULL, "--gateway-config", "gateway-no-cooldown.yaml"), 12, 30)
+killed = run(1, "killed", 10, 25, "--fault", "kill", *LIGHT)
+frozen = run(2, "frozen", 10, 25, "--fault", "hang", *LIGHT)
+engine = run(3, "engine-frozen", 10, 25, "--fault", "engine", *LIGHT)
+on = run(4, "cooldown-on", 12, 30, *FULL)
+off = run(5, "cooldown-off", 12, 30, *FULL, "--gateway-config", "gateway-no-cooldown.yaml")
 
 print(f"""
 1. One of two replicas breaks for 15s. There is plenty of spare capacity.
