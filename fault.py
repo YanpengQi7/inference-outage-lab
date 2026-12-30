@@ -144,6 +144,9 @@ def summary(rows, began, ended, slow):
     def hit(r):
         return r["result"] != "ok" or r["ttft"] > slow
 
+    def end(r):  # with room for rounding: a kill ends a request within a millisecond
+        return r["sent"] + r["seconds"] + .05
+
     during = [r for r in rows if began <= r["sent"] < ended]
     hits = [r for r in during if hit(r)]
     # A request sent just before the end of the fault does not wait long enough to count. So look at the last seconds as a whole.
@@ -155,8 +158,8 @@ def summary(rows, began, ended, slow):
         "hit_percent": round(100 * len(hits) / len(during), 1) if during else None,
         "last_hit": None if last is None else round(last, 1),
         "until_the_end": last is not None and last >= ended - began - slow - 10,
-        "cut_at_start": sum(r["result"] != "ok" for r in rows if r["sent"] < began < r["sent"] + r["seconds"]),
-        "hit_before": sum(hit(r) for r in rows if r["sent"] + r["seconds"] < began),
+        "cut_at_start": sum(r["result"] != "ok" for r in rows if r["sent"] < began < end(r)),
+        "hit_before": sum(hit(r) for r in rows if end(r) < began),
         "hit_after": sum(hit(r) for r in rows if r["sent"] >= ended),
     }
 
