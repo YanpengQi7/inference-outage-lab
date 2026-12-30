@@ -1,7 +1,7 @@
 """Send streaming chat requests at a fixed rate and record what each client saw.
 
 python load.py --url http://127.0.0.1:4000 --rate 4 --seconds 60 --out run.jsonl
-Uses only the standard library.
+The key can also come from the variable GATEWAY_KEY, so that it is not in the list of processes. Uses only the standard library.
 """
 import argparse
 import http.client
@@ -18,14 +18,14 @@ def one(url, key, model, max_tokens, timeout, started, n, prompt_words=0, system
     t0 = last = time.time()
     finish = None
     done = False
-    conn = http.client.HTTPConnection(u.hostname, u.port, timeout=timeout)
+    conn = (http.client.HTTPSConnection if u.scheme == "https" else http.client.HTTPConnection)(u.hostname, u.port, timeout=timeout)
     try:
         body = {
             "model": model, "stream": True, "max_tokens": max_tokens, "ignore_eos": True,
             "messages": [*([{"role": "system", "content": "word " * system_words}] if system_words else []),
                          {"role": "user", "content": f"Request {n}. " + "word " * prompt_words + "Count up from 1, one number per line."}],
         }
-        conn.request("POST", "/v1/chat/completions", json.dumps(body),
+        conn.request("POST", u.path.rstrip("/").removesuffix("/v1") + "/v1/chat/completions", json.dumps(body),
                      {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
         r = conn.getresponse()
         row["status"] = r.status
@@ -73,7 +73,7 @@ def one(url, key, model, max_tokens, timeout, started, n, prompt_words=0, system
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--url", required=True)
-    p.add_argument("--key", default="none")
+    p.add_argument("--key", default=os.environ.get("GATEWAY_KEY", "none"))
     p.add_argument("--model", default="m")
     p.add_argument("--rate", type=float, default=4)
     p.add_argument("--seconds", type=float, default=60)
