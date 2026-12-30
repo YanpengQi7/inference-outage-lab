@@ -12,7 +12,7 @@ import time
 import urllib.parse
 
 
-def one(url, key, model, max_tokens, timeout, started, n, prompt_words=0):
+def one(url, key, model, max_tokens, timeout, started, n, prompt_words=0, system_words=0):
     u = urllib.parse.urlparse(url)
     row = {"n": n, "sent": round(time.time() - started, 3), "status": 0, "tokens": 0, "ttft": None, "max_gap": 0.0}
     t0 = last = time.time()
@@ -22,7 +22,8 @@ def one(url, key, model, max_tokens, timeout, started, n, prompt_words=0):
     try:
         body = {
             "model": model, "stream": True, "max_tokens": max_tokens, "ignore_eos": True,
-            "messages": [{"role": "user", "content": f"Request {n}. " + "word " * prompt_words + "Count up from 1, one number per line."}],
+            "messages": [*([{"role": "system", "content": "word " * system_words}] if system_words else []),
+                         {"role": "user", "content": f"Request {n}. " + "word " * prompt_words + "Count up from 1, one number per line."}],
         }
         conn.request("POST", "/v1/chat/completions", json.dumps(body),
                      {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
@@ -59,7 +60,8 @@ def one(url, key, model, max_tokens, timeout, started, n, prompt_words=0):
         conn.close()
     row["seconds"] = round(time.time() - t0, 3)
     # "cut" is a stream that started and then ended without a finish reason: the user saw half an answer.
-    if finish and done and "error" not in row:
+    # An answer without a token is a failure, even if the gateway ends it as if all was well.
+    if finish and done and row["tokens"] and "error" not in row:
         row["result"] = "ok"
     elif row["tokens"]:
         row["result"] = "cut"
@@ -77,6 +79,7 @@ def main():
     p.add_argument("--seconds", type=float, default=60)
     p.add_argument("--max-tokens", type=int, default=100)
     p.add_argument("--prompt-words", type=int, default=0, help="make every prompt longer by this many words")
+    p.add_argument("--system-words", type=int, default=0, help="start every prompt with the same system prompt of this many words")
     p.add_argument("--timeout", type=float, default=30)
     p.add_argument("--out", required=True)
     a = p.parse_args()
@@ -84,7 +87,7 @@ def main():
     started = time.time()
 
     def run(n):
-        row = one(a.url, a.key, a.model, a.max_tokens, a.timeout, started, n, a.prompt_words)
+        row = one(a.url, a.key, a.model, a.max_tokens, a.timeout, started, n, a.prompt_words, a.system_words)
         with lock:
             rows.append(row)
 

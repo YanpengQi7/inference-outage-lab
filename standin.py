@@ -5,6 +5,8 @@ It takes the vLLM options that lab.py uses, answers /health, and streams a made-
 an API server, and an "EngineCore" that makes the tokens. The API server sends status 200 before the first token exists, so a
 frozen engine looks the way it did in the recordings of real servers: /health says 200, and a request gets a 200 and no tokens.
 
+/health_generate asks the engine for one token first, so it gets no answer when the engine is frozen.
+
 It runs --max-num-seqs requests at once and lets the others wait. With --max-num-queued-reqs it refuses new requests with a
 503 above that many running or waiting.
 
@@ -12,12 +14,14 @@ It is good for testing the gateway in front of it. It says nothing about vLLM. U
 """
 import argparse
 import json
+import select
 import socket
 import socketserver
 import subprocess
 import sys
 import threading
 import time
+import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TOKEN_SECONDS = 0.035
@@ -66,12 +70,54 @@ def api(a):
             self.end_headers()
             self.wfile.write(data)
 
+        def client_left(self):
+            return bool(select.select([self.connection], [], [], 0)[0]) and not self.connection.recv(1, socket.MSG_PEEK)
+
+        def generate(self, tokens):
+            """Give the number of new tokens each time some are there. Like vLLM, wait for the engine as long as the client does."""
+            while True:
+                try:  # a frozen engine accepts no more connections once its queue is full (128 on macOS)
+                    core_socket = socket.create_connection(("127.0.0.1", engine_port), timeout=1)
+                    break
+                except OSError:
+                    if self.client_left():
+                        raise
+            with core_socket:
+                core_socket.settimeout(None)
+                core_socket.sendall(f"{tokens}\n".encode())
+                while True:
+                    if core_socket in select.select([core_socket, self.connection], [], [])[0]:
+                        data = core_socket.recv(64)
+                        if not data:
+                            return
+                        yield len(data)
+                    elif self.client_left():
+                        raise ConnectionAbortedError
+
         def do_GET(self):
-            self.reply(200 if self.path == "/health" else 404, {})
+            if self.path == "/health_generate":
+                sum(self.generate(1))
+            if self.path == "/v1/models":
+                self.reply(200, {"object": "list", "data": [{"id": a.served_model_name, "object": "model"}]})
+            else:
+                self.reply(200 if self.path in ("/health", "/health_generate") else 404, {})
 
         def do_POST(self):
             nonlocal here
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if self.path == "/tokenize":  # vllm-router asks every replica for the tokens before it picks one
+                words = " ".join(str(m["content"]) for m in body.get("messages", [])) or str(body.get("prompt"))
+                tokens = [zlib.crc32(w.encode()) % 100_000 for w in words.split()]
+                return self.reply(200, {"count": len(tokens), "max_model_len": 2048, "tokens": tokens})
+            if self.path != "/v1/chat/completions":  # like vLLM, which has /render only with --enable-scale-out
+                return self.reply(404, {"detail": "Not Found"})
+            if not body.get("stream"):  # production-stack checks its replicas with one of these
+                sum(self.generate(body.get("max_tokens") or 20))
+                self.reply(200, {"id": "standin", "object": "chat.completion", "created": int(time.time()),
+                                 "model": a.served_model_name, "choices": [{"index": 0, "finish_reason": "length",
+                                                                            "message": {"role": "assistant", "content": "1"}}]})
+                return
+            print(f"{time.time():.3f} request", flush=True)
             with lock:
                 full = a.max_num_queued_reqs is not None and here >= a.max_num_queued_reqs
                 here += not full
@@ -91,14 +137,12 @@ def api(a):
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream")
             self.end_headers()  # HTTP/1.0, so the end of the connection is the end of the answer
-            with socket.create_connection(("127.0.0.1", engine_port)) as core_socket:
-                core_socket.sendall(f"{tokens}\n".encode())
-                n = 0
-                while data := core_socket.recv(64):
-                    for _ in data:
-                        n += 1
-                        self.event({"delta": {"role": "assistant", "content": f"{n}\n"},
-                                    "finish_reason": "length" if n == tokens else None})
+            n = 0
+            for new in self.generate(tokens):
+                for _ in range(new):
+                    n += 1
+                    self.event({"delta": {"role": "assistant", "content": f"{n}\n"},
+                                "finish_reason": "length" if n == tokens else None})
             self.wfile.write(b"data: [DONE]\n\n")
 
         def event(self, choice):
