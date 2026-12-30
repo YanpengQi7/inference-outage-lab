@@ -57,7 +57,12 @@ python fault.py --gateway https://gateway.test --model my-model \
   --fix   "kubectl exec vllm-0 -- sh -c 'kill -CONT \$(grep -l [E]ngineCore /proc/[0-9]*/cmdline | cut -d/ -f3)'"
 ```
 
-The `--fix` command also runs if you stop the test early. GitHub Actions tests `fault.py` with LiteLLM, with the stand-ins and with own commands. I have not run it with real vLLM yet.
+The `--fix` command also runs if you stop the test early. GitHub Actions tests `fault.py` with LiteLLM, with the stand-ins and with own commands.
+
+**It also ran against LiteLLM, vLLM Router, SGLang Router, nginx and Envoy, with stand-ins and with real vLLM 0.36.0**, once per case, on CI machines: [tables and settings](gateways/README.md). Two results from there:
+
+- Envoy with a health check every 5 seconds took a healthy vLLM server out again and again, because it reuses the connection of the check and vLLM closes it after 5 idle seconds. One line fixed it: `reuse_connection: false`.
+- `/health` said 200 more than a minute before the first token of a new server. Send a real request before you send traffic.
 
 Did you test a gateway that is not in this README? [Send me the table](https://github.com/YanpengQi7/inference-outage-lab/issues/new?template=gateway-result.yml), good or bad.
 
@@ -111,7 +116,7 @@ Each case was run twice, and both numbers are shown.
 
 **A `stream_timeout` works here too.** It counts the time without a token, not only the time without an answer, so the gateway could try the other replica even after a status 200. It still sent some requests to the stuck one.
 
-I have not repeated this with real vLLM servers behind LiteLLM. For those, `lab.py --fault engine` looks for the same `EngineCore` process as the other scripts here, but I have not run it on one.
+With real vLLM behind LiteLLM I have one longer run per setting, on a CI machine: [gateways/README.md](gateways/README.md). With default settings about half of the requests were hit there too, until the freeze ended. That run used `fault.py`. `lab.py --fault engine` looks for the same `EngineCore` process, but I have not run it on real vLLM.
 
 ## Four gateways, one frozen engine
 
@@ -255,7 +260,7 @@ A [study of 156 serious incidents](https://arxiv.org/abs/2511.07424) in Microsof
 - **Mostly one gateway.** Apart from the comparison of four gateways, only LiteLLM 1.114.2 with its default routing, and vLLM 0.35.0 with vllm-metal 0.35.0.
 - **Small batches.** The near-full-load runs allow 4 requests at once per replica, far below vLLM's default.
 - **The killed-replica runs at 7 requests per second end too early.** At 60 seconds, requests still waited longer than normal for their first token. I did not measure how long the full recovery takes.
-- **The engine-only freeze mostly used stand-ins behind a gateway.** With real vLLM I ran it behind vLLM Router and SGLang Router, one run per case. Behind LiteLLM I froze the whole real server.
+- **The engine-only freeze mostly used stand-ins behind a gateway.** With real vLLM I ran it once per case: behind vLLM Router and SGLang Router, and on small CI machines also behind LiteLLM, nginx and Envoy.
 - One extra run was started again because a replica did not become ready within 180 seconds. I did not find the cause.
 - The numbers show how the system behaves. They are not a speed benchmark.
 
@@ -317,7 +322,7 @@ I have not run this yet. It is meant to remove the largest limits above:
 - Two separate NVIDIA GPUs, one per replica, and a model of about 8B parameters
 - vLLM's default batching, with no `--max-num-seqs`
 - Requests at random times instead of evenly spaced
-- An engine-only freeze of real vLLM behind LiteLLM and the production-stack router
+- An engine-only freeze of real vLLM behind the production-stack router, and more than one run behind LiteLLM
 - `/health` against `/health_generate` as the check that decides who gets traffic
 - At least 10 runs per case, long enough to see the full recovery
 

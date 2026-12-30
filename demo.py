@@ -64,7 +64,7 @@ print(f"""
    Only engine frozen{len(engine):8}  {len(engine) - answered(engine):6}  {slow(engine):14}  {longest(engine):11.1f}s
 
    Real vLLM: killed 2, 2 failed and 0, 0 slow. Frozen 0, 0 failed and 28, 29 slow, up to 15.2s.
-   Not measured with real vLLM: only the engine frozen, behind the gateway.
+   Only the engine frozen, with real vLLM behind the gateway: see gateways/README.md.
 
 2. One replica is killed, and the other one gets more than it can carry. It refuses the extra work with a 503.
 

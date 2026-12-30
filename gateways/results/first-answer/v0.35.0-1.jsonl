@@ -1,0 +1,2 @@
+{"started": 1798631569.3877923, "url": "http://127.0.0.1:8101", "model": "m", "rate": 1.0, "seconds": 1.0, "max_tokens": 20, "prompt_words": 0, "system_words": 0, "timeout": 300.0, "out": "v0.35.0-first.jsonl"}
+{"n": 0, "sent": 0.0, "status": 200, "tokens": 20, "ttft": 62.331, "max_gap": 0.069, "seconds": 63.372, "result": "ok"}

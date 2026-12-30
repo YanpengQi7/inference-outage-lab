@@ -30,6 +30,8 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
       - name: Rebuild the tables and compare them with the text
         run: python rebuild.py
+      - name: Compare the tables of the five gateways with their raw data
+        run: python gateways/table.py --check
       - name: Test the alert rules on made-up data
         run: promtool test rules slo_test.yml
         working-directory: slo
