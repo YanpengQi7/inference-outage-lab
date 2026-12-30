@@ -103,6 +103,25 @@ def standin_engine():
     return out
 
 
+def gateways():
+    def hit(gateway, setup, prompts):
+        counts = []
+        for name in [f"{gateway}-{setup}-engine-{p}-{i}" for p in prompts for i in (1, 2)]:
+            head, rows = load(f"compare/engine-standin/{name}")
+            during = sent(rows, head["fault_began"], head["fault_ended"])
+            counts.append(sum(r["result"] != "ok" or r["ttft"] > 2 for r in during))
+        low, high = min(counts), max(counts)
+        return str(low) if low == high else f"{low} to {high}"
+
+    both_kinds = ("unique", "shared")
+    cases = (("LiteLLM", "litellm", "checks", both_kinds), ("production-stack router", "production-stack", "tuned", both_kinds),
+             ("SGLang Router, different prompts", "sglang-router", "tuned", ("unique",)),
+             ("SGLang Router, same system prompt", "sglang-router", "tuned", ("shared",)),
+             ("vLLM Router", "vllm-router", "tuned", both_kinds))
+    return [("Gateway", "Hit, default settings", "Hit, with a check that runs the engine"),
+            *((name, hit(g, "default", p), hit(g, setup, p)) for name, g, setup, p in cases)]
+
+
 def heavy():
     out = [["Load", "Fault", "Gateway", "Failed or cut off", "Answered, but waited over 5s"]]
     for load_, fault, gateway, name in (
@@ -334,7 +353,8 @@ def main():
             print(f"       {line}")
 
     replayed = {name: check.check(a.promtool, name) for name in check.EXPECT}
-    tables = (("Summary", README, summary()), ("With spare capacity", README, light()), ("Only the engine frozen, stand-ins", README, standin_engine()), ("Near full load", README, heavy()),
+    tables = (("Summary", README, summary()), ("With spare capacity", README, light()), ("Only the engine frozen, stand-ins", README, standin_engine()),
+              ("Four gateways", README, gateways()), ("Near full load", README, heavy()),
               ("Refusing extra work early", README, refusing()), ("Two safety features", README, cooldown()),
               ("Does Kubernetes notice?", README, kubernetes()), ("Which check notices what", README, probes()),
               ("Signals while stuck", DESIGN, signals()), ("Alert times", DESIGN, alerts(replayed)))

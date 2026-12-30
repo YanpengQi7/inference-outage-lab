@@ -34,6 +34,7 @@ What came out of it, as of 2026-12-29:
 
 - AIBrix [PR #3990](https://github.com/vllm-project/aibrix/pull/3990), merged: its deployment guide now shows `/health_generate` as a readiness check.
 - LiteLLM [PR #61165](https://github.com/BerriAI/litellm/pull/61165), open: keep the last working replica in use. I reported the problem in [#60738](https://github.com/BerriAI/litellm/issues/60738).
+- vLLM Router [PR #852](https://github.com/vllm-project/router/pull/852), open: send requests with the same prompt to the same server again, with a default vLLM.
 - llm-d [PR #3389](https://github.com/llm-d/llm-d/pull/3389), open: add `/health_generate` to its readiness guide.
 
 All tables below can be rebuilt from the raw data in this repo, without a GPU. See [Check the numbers](#check-the-numbers).
@@ -71,7 +72,27 @@ Each case was run twice, and both numbers are shown.
 
 **A `stream_timeout` works here too.** It counts the time without a token, not only the time without an answer, so the gateway could try the other replica even after a status 200. It still sent some requests to the stuck one.
 
-I have not repeated this with real vLLM servers. For those, `lab.py --fault engine` looks for the same `EngineCore` process as the other scripts here, but I have not run it on one.
+I have not repeated this with real vLLM servers behind LiteLLM. For those, `lab.py --fault engine` looks for the same `EngineCore` process as the other scripts here, but I have not run it on one.
+
+## Four gateways, one frozen engine
+
+**These runs use stand-in servers too.** The engine of one of two replicas is frozen for 4 minutes, at 4 requests per second: about 960 requests. A request is hit if it failed, or if its first token took more than 2 seconds. Each case was run twice, with different prompts and with the same long system prompt.
+
+| Gateway | Hit, default settings | Hit, with a check that runs the engine |
+| --- | --- | --- |
+| LiteLLM | 460 to 508 | 11 to 19 |
+| production-stack router | 476 | 11 to 13 |
+| SGLang Router, different prompts | 22 | 1 |
+| SGLang Router, same system prompt | 567 | 64 |
+| vLLM Router | 22 to 23 | 1 to 2 |
+
+**A check that makes the engine work helped every gateway, and none of them had one on in this setup.** For vLLM Router and SGLang Router it is `/health_generate` instead of `/health`. LiteLLM has background health checks with routing. The production-stack router can send test requests to a fixed list of servers, and here it could also try another server. On Kubernetes it can use readiness probes, which I did not test. All checks ran every 5 seconds.
+
+**Sending the same prompts to the same server can make a fault bigger.** With one long system prompt for all requests, SGLang Router sent most of them to the replica that was frozen.
+
+**The low numbers of vLLM Router come from a bug.** It also wants to send the same prompts to the same server, but that did not work with a default vLLM from 0.32 on ([issue #851](https://github.com/vllm-project/router/issues/851), [fix](https://github.com/vllm-project/router/pull/852)). In front of real vLLM 0.36.0, one run each, 8 requests were hit with the bug. With the fix it was 499, and 65 with the better check.
+
+This is not a ranking. The other faults, the runs with real vLLM and the exact settings are in [results/compare](results/compare/README.md).
 
 ## Near full load
 
@@ -187,13 +208,13 @@ A [study of 156 serious incidents](https://arxiv.org/abs/2511.07424) in Microsof
 
 - **Few runs.** Two per case. The direction was the same both times, but the exact numbers moved a lot. This is too little for error bars.
 - **Evenly spaced requests.** The load script sends one request every 1/rate seconds. Real traffic comes in bursts, which fill a queue sooner.
-- **One GPU for both replicas.** The gateway runs used one Apple M5 Pro laptop and no NVIDIA GPU. Because the GPU is shared, the replica that is left gets about 40% faster when the other one breaks. With separate GPUs it would not, so the near-full-load results are probably too kind.
+- **One GPU for both replicas.** The gateway runs used one Apple M5 Pro laptop, except for some runs of the comparison, which used one RTX 5080. Because the GPU is shared, the replica that is left gets about 40% faster when the other one breaks. With separate GPUs it would not, so the near-full-load results are probably too kind.
 - **Very small models.** Qwen3-0.6B (4-bit) behind the gateway. SmolLM2-135M on the CPU, on one k3s node in a virtual machine, for the Kubernetes runs.
 - **Not a real GPU hang.** A frozen replica is a process stopped with `SIGSTOP`. A real GPU hang may look different.
-- **One gateway, one kind of routing.** Only LiteLLM 1.114.2 with its default routing, and vLLM 0.35.0 with vllm-metal 0.35.0.
+- **Mostly one gateway.** Apart from the comparison of four gateways, only LiteLLM 1.114.2 with its default routing, and vLLM 0.35.0 with vllm-metal 0.35.0.
 - **Small batches.** The near-full-load runs allow 4 requests at once per replica, far below vLLM's default.
 - **The killed-replica runs at 7 requests per second end too early.** At 60 seconds, requests still waited longer than normal for their first token. I did not measure how long the full recovery takes.
-- **Behind the gateway, the engine-only freeze used stand-ins.** With real vLLM behind LiteLLM I froze the whole server. I froze only a real engine on Kubernetes without a gateway, and on a single server.
+- **The engine-only freeze mostly used stand-ins behind a gateway.** With real vLLM I ran it behind vLLM Router and SGLang Router, one run per case. Behind LiteLLM I froze the whole real server.
 - One extra run was started again because a replica did not become ready within 180 seconds. I did not find the cause.
 - The numbers show how the system behaves. They are not a speed benchmark.
 
@@ -225,6 +246,8 @@ python lab.py --vllm /path/to/vllm --litellm /path/to/litellm --model /path/to/m
 
 `--fault` is `none`, `kill`, `hang` or `engine`. For the stand-in runs, use `--vllm ./standin.py --model standin --max-tokens 20`. Add `--gateway-config gateway-timeout.yaml` for the timeout case. For the near-full-load runs, use `--slots 4 --max-tokens 200 --rate 7 --fault-at 10 --fault-end 30 --seconds 60`. Add `--limit 8` to refuse extra work, and `--gateway-config gateway-no-cooldown.yaml` to turn cooldown off. The 14 per second runs use `--rate 14 --seconds 45`. The raw data for all tables is in `results/`.
 
+For the comparison of gateways, use `compare.py` for one case or `compare_all.py` for many. Both explain their options at the top.
+
 For the Kubernetes runs you need an arm64 cluster with about 7 GB of free memory, and the model files in `/models/model` on the node. I used k3s 1.37.4 in [Lima](https://github.com/lima-vm/lima). On other machines, change the image in `k8s/replicas.yaml`.
 
 ```sh
@@ -253,11 +276,9 @@ I have not run this yet. It is meant to remove the largest limits above:
 - Two separate NVIDIA GPUs, one per replica, and a model of about 8B parameters
 - vLLM's default batching, with no `--max-num-seqs`
 - Requests at random times instead of evenly spaced
-- An engine-only freeze of real vLLM behind the gateway
+- An engine-only freeze of real vLLM behind LiteLLM and the production-stack router
 - `/health` against `/health_generate` as the check that decides who gets traffic
 - At least 10 runs per case, long enough to see the full recovery
-
-After that: compare other gateways.
 
 ## Related
 
