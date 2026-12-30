@@ -1,0 +1,52 @@
+name: gateways
+# Runs fault.py against five gateways, with stand-in servers and with real vLLM. By hand only: it takes about 20 minutes per job.
+# The table in gateways/README.md is made from the files that it uploads.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fault:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      max-parallel: 5  # leave room for other jobs of the account
+      matrix:
+        gateway: [litellm, vllm-router, sglang-router, nginx, envoy]
+        servers: [standin, vllm]
+    env:
+      ENVOY: 1.40.2
+      ENVOY_SHA256: 1d64506e25c1844f146162ddb2ece7010fa4e784faddb40a079021491f1f03cc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: 3.13.18
+      - name: Install the gateway
+        env:
+          GATEWAY: ${{ matrix.gateway }}
+        run: |
+          case $GATEWAY in
+            litellm) python -m pip install --quiet 'litellm[proxy]==1.114.2' ;;
+            vllm-router) python -m pip install --quiet vllm-router==0.1.18.1 ;;
+            sglang-router) python -m pip install --quiet sglang-router==0.3.2 ;;
+            nginx) which nginx || (sudo apt-get update && sudo apt-get install --yes nginx) ;;
+            envoy)
+              mkdir "$RUNNER_TEMP/bin"
+              curl -sSfL --retry 3 -o "$RUNNER_TEMP/bin/envoy" \
+                "https://github.com/envoyproxy/envoy/releases/download/v$ENVOY/envoy-$ENVOY-linux-x86_64"
+              echo "$ENVOY_SHA256  $RUNNER_TEMP/bin/envoy" | sha256sum --check
+              chmod +x "$RUNNER_TEMP/bin/envoy"
+              echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH" ;;
+          esac
+      - run: gateways/run.sh ${{ matrix.gateway }} default ${{ matrix.servers }}
+      - if: always()
+        run: gateways/run.sh ${{ matrix.gateway }} tuned ${{ matrix.servers }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.gateway }}-${{ matrix.servers }}
+          path: logs/gateways

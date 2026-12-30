@@ -1,0 +1,29 @@
+# Envoy in front of two model servers. It has no health checks and no retries unless you add them, see envoy-tuned.yaml.
+static_resources:
+  listeners:
+    - address: {socket_address: {address: 127.0.0.1, port_value: 4000}}
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: model
+                route_config:
+                  virtual_hosts:
+                    - name: model
+                      domains: ["*"]
+                      routes:
+                        - match: {prefix: /}
+                          route: {cluster: model, timeout: 0s}  # the default of 15 seconds cuts off long answers
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config: {"@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router}
+  clusters:
+    - name: model
+      type: STATIC
+      load_assignment:
+        cluster_name: model
+        endpoints:
+          - lb_endpoints:
+              - endpoint: {address: {socket_address: {address: 127.0.0.1, port_value: 8101}}}
+              - endpoint: {address: {socket_address: {address: 127.0.0.1, port_value: 8102}}}

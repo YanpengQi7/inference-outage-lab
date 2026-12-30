@@ -1,0 +1,36 @@
+# Like envoy.yaml, but every 5 seconds ask each server for real work of its engine, and leave out one that fails once.
+static_resources:
+  listeners:
+    - address: {socket_address: {address: 127.0.0.1, port_value: 4000}}
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: model
+                route_config:
+                  virtual_hosts:
+                    - name: model
+                      domains: ["*"]
+                      routes:
+                        - match: {prefix: /}
+                          route: {cluster: model, timeout: 0s}  # the default of 15 seconds cuts off long answers
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config: {"@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router}
+  clusters:
+    - name: model
+      type: STATIC
+      load_assignment:
+        cluster_name: model
+        endpoints:
+          - lb_endpoints:
+              - endpoint: {address: {socket_address: {address: 127.0.0.1, port_value: 8101}}}
+              - endpoint: {address: {socket_address: {address: 127.0.0.1, port_value: 8102}}}
+      health_checks:
+        - http_health_check: {path: /health_generate}
+          interval: 5s
+          timeout: 5s
+          unhealthy_threshold: 1
+          healthy_threshold: 1
+      common_lb_config: {healthy_panic_threshold: {value: 0}}  # the default uses all servers again once half of them are out
