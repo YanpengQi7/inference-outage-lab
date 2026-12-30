@@ -26,9 +26,11 @@ Envoy's log shows the cause. In `reuse`, 63 of 225 checks on a connection that h
 
 So with Envoy and vLLM, do one of these: set `reuse_connection: false` (Envoy Gateway 1.10 calls it `disableConnectionReuse`), make vLLM's timeout clearly longer than the interval, or allow 2 failed checks. The last one never took the healthy server out here, but a frozen server stays in for one more check, so more requests are hit. I only tested an interval of 5 seconds.
 
+[On an RTX 5080 without Docker](../results/gpu-5080/README.md#2-envoy) it was the same cause, but much rarer: the healthy server was taken out in 2 of 5 runs of `reuse`, once each, and in 0 of 5 of `tuned`. So a short test can miss it.
+
 Normal requests can hit the same moment: see [llm-d-router #6044](https://github.com/llm-d/llm-d-router/issues/6044). That is not my measurement.
 
-**2. `/health` says 200 long before the first answer.** On one kind of CI machine the first token came about a minute later (59 to 70 seconds), on the others after 7 to 10 seconds. The table is below. `/health_generate` did wait for the engine. This is a CPU build with a tiny model, so expect other times on a GPU. But send a new server a real request before it gets traffic.
+**2. `/health` says 200 long before the first answer.** On one kind of CI machine the first token came about a minute later (59 to 70 seconds), on the others after 7 to 10 seconds. The table is below. `/health_generate` did wait for the engine. This is a CPU build with a tiny model. [On an RTX 5080](../results/gpu-5080/README.md#3-first-answer-after-a-start) the first token came after 18 to 20 ms. But send a new server a real request before it gets traffic.
 
 **3. After a freeze, a real server first has to catch up.** Behind LiteLLM with default settings, 5 and 6 requests that were sent after the end of the freeze still waited more than 2 seconds, up to 9 seconds. With stand-ins there were none. I think the engine first works on requests whose clients have already given up. I did not check that.
 

@@ -59,6 +59,8 @@ I ran this state again with 1 to 4 clients, 10 checks each, and read `/metrics` 
 
 It is not the false alarm that matters most: no healthy server was called stuck. But in a script the exit code 2 looks the same.
 More than two reads, or a look at how many requests wait, would tell the two apart.
+- This is changed since [17c2d1c](https://github.com/YanpengQi7/ai-reliability-copilot/commit/17c2d1c): requests must now wait at five
+  reads in about 8 seconds. All numbers here are from 0.3.0, before that change.
 
 ## 2. Envoy
 

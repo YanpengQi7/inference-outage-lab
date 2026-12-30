@@ -64,6 +64,8 @@ The `--fix` command also runs if you stop the test early. GitHub Actions tests `
 - Envoy with a health check every 5 seconds took a healthy vLLM server out again and again. It reuses the connection of the check, and vLLM closes that after 5 idle seconds. With an engine frozen, 27 to 76 of about 240 requests were hit in 6 runs. With `reuse_connection: false` it was 6 to 10, also in 6 runs.
 - `/health` said 200 up to 70 seconds before the first token of a new server. Send a real request before you send traffic.
 
+[On a real GPU](results/gpu-5080/README.md), one RTX 5080, both were milder. Envoy took the healthy server out in 2 of 5 runs, once each, and in 0 of 5 with `reuse_connection: false`. The first token came 18 to 20 ms after `/health` said 200.
+
 Did you test a gateway that is not in this README? [Send me the table](https://github.com/YanpengQi7/inference-outage-lab/issues/new?template=gateway-result.yml), good or bad.
 
 ## The two main findings
