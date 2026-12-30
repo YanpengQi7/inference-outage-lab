@@ -1,0 +1,9 @@
+# Same as gateway.yaml, but every 5 seconds ask each replica for a real answer, and route around one that gives none.
+model_list:
+  - model_name: m
+    litellm_params: {model: hosted_vllm/m, api_base: "http://127.0.0.1:8101/v1", api_key: none}
+    model_info: {health_check_timeout: 5}
+  - model_name: m
+    litellm_params: {model: hosted_vllm/m, api_base: "http://127.0.0.1:8102/v1", api_key: none}
+    model_info: {health_check_timeout: 5}
+general_settings: {master_key: sk-local-test, background_health_checks: true, health_check_interval: 5, enable_health_check_routing: true}

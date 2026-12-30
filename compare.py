@@ -30,7 +30,8 @@ def rust(*first):
 
 def litellm(a, urls, port):
     """The config files of the lab, with the ports of this slot."""
-    text = open("gateway-timeout.yaml" if a.setup == "tuned" else "gateway.yaml").read()
+    text = open({"default": "gateway.yaml", "tuned": "gateway-timeout.yaml", "checks": "gateway-checks.yaml",
+                 "tuned-checks": "gateway-timeout-checks.yaml"}[a.setup]).read()
     for old, new in zip(lab.PORTS, urls):
         text = text.replace(f"http://127.0.0.1:{old}", new)
     path = f"logs/compare-{a.slot}.yaml"
@@ -74,7 +75,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--gateway", choices=GATEWAYS, required=True)
     p.add_argument("--bin", required=True, help="the program of the gateway")
-    p.add_argument("--setup", choices=("default", "tuned"), default="default")
+    p.add_argument("--setup", choices=("default", "tuned", "checks", "tuned-checks"), default="default",
+                   help="the last two are for litellm only")
     p.add_argument("--fault", choices=("none", "kill", "hang", "engine"), required=True)
     p.add_argument("--system-words", type=int, default=0, help="the same system prompt, this long, for every request")
     p.add_argument("--rate", type=float, default=4)
@@ -84,6 +86,8 @@ def main():
     p.add_argument("--vllm-args", default="", help="more options for --vllm, in one string: --vllm-args=--enable-scale-out")
     p.add_argument("--out", required=True)
     a = p.parse_args()
+    if a.setup.endswith("checks") and a.gateway != "litellm":
+        p.error(f"--setup {a.setup} is for litellm only")
     if bool(a.vllm) != bool(a.model):
         p.error("--vllm and --model go together")
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
