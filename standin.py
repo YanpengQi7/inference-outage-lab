@@ -45,7 +45,7 @@ def engine(slots):
 
     class Engine(socketserver.ThreadingTCPServer):
         daemon_threads = True
-        request_queue_size = 128
+        request_queue_size = 2048
 
     server = Engine(("127.0.0.1", 0), Request)
     print(server.server_address[1], flush=True)
@@ -109,7 +109,9 @@ def api(a):
                 words = " ".join(str(m["content"]) for m in body.get("messages", [])) or str(body.get("prompt"))
                 tokens = [zlib.crc32(w.encode()) % 100_000 for w in words.split()]
                 return self.reply(200, {"count": len(tokens), "max_model_len": 2048, "tokens": tokens})
-            if self.path != "/v1/chat/completions":  # like vLLM, which has /render only with --enable-scale-out
+            if self.path.endswith("/render"):  # like vLLM from 0.32 on, without --enable-scale-out. It was a 404 before
+                return self.reply(403, {"error": {"message": "Scale-out endpoints are disabled.", "code": 403}})
+            if self.path != "/v1/chat/completions":
                 return self.reply(404, {"detail": "Not Found"})
             if not body.get("stream"):  # production-stack checks its replicas with one of these
                 sum(self.generate(body.get("max_tokens") or 20))
@@ -152,7 +154,7 @@ def api(a):
 
     class Server(ThreadingHTTPServer):
         daemon_threads = True
-        request_queue_size = 128
+        request_queue_size = 2048
 
     Server((a.host, a.port), Handler).serve_forever()
 
