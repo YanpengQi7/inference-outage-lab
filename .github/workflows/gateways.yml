@@ -3,6 +3,10 @@ name: gateways
 # The table in gateways/README.md is made from the files that it uploads.
 on:
   workflow_dispatch:
+    inputs:
+      gateways:
+        description: Which ones, as a JSON list
+        default: '["litellm", "vllm-router", "sglang-router", "nginx", "envoy"]'
 permissions:
   contents: read
 jobs:
@@ -13,7 +17,7 @@ jobs:
       fail-fast: false
       max-parallel: 5  # leave room for other jobs of the account
       matrix:
-        gateway: [litellm, vllm-router, sglang-router, nginx, envoy]
+        gateway: ${{ fromJSON(inputs.gateways) }}
         servers: [standin, vllm]
     env:
       ENVOY: 1.40.2
