@@ -340,8 +340,10 @@ def main():
     p.add_argument("--promtool", default="promtool")
     p.add_argument("--print", action="store_true", help="print the rebuilt tables")
     a = p.parse_args()
-    if not shutil.which(a.promtool):
+    found = shutil.which(a.promtool)
+    if not found:
         sys.exit(f"{a.promtool} not found. It comes with Prometheus: https://prometheus.io/download/")
+    a.promtool = os.path.abspath(found)  # some commands run in slo/
     text = {name: open(f"{HERE}/{name}").read() for name in (README, DESIGN)}
     failed = 0
 
