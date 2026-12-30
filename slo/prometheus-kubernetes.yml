@@ -1,6 +1,6 @@
 # The same two jobs as prometheus.yml, for vLLM pods on Kubernetes. Change the lines marked CHANGE.
 # With the Prometheus Operator, put the two jobs into additionalScrapeConfigs.
-# Prometheus needs the right to list and watch pods. k8s-test/monitoring.yaml has a small example.
+# Prometheus needs the right to list and watch pods in all namespaces. k8s-test/monitoring.yaml has a small example.
 global: {scrape_interval: 5s, evaluation_interval: 15s}
 rule_files: [vllm.rules.yml]
 scrape_configs:
