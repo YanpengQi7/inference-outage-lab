@@ -1,0 +1,28 @@
+# The same two jobs as prometheus.yml, for vLLM pods on Kubernetes. Change the lines marked CHANGE.
+# With the Prometheus Operator, put the two jobs into additionalScrapeConfigs.
+# Prometheus needs the right to list and watch pods. k8s-test/monitoring.yaml has a small example.
+global: {scrape_interval: 5s, evaluation_interval: 15s}
+rule_files: [vllm.rules.yml]
+scrape_configs:
+  - job_name: vllm
+    kubernetes_sd_configs: [{role: pod}]
+    relabel_configs:
+      - {source_labels: [__meta_kubernetes_pod_label_app], regex: vllm, action: keep}  # CHANGE: the label of your vLLM pods
+      - {source_labels: [__meta_kubernetes_pod_container_port_number], regex: "8000", action: keep}  # CHANGE: the port of vLLM
+      - {source_labels: [__meta_kubernetes_pod_phase], regex: Succeeded|Failed, action: drop}
+      # The alerts say which pod it is, not only an IP address.
+      - {source_labels: [__meta_kubernetes_namespace, __meta_kubernetes_pod_name], separator: /, target_label: instance}
+  # Ask every pod itself, not the Service. The Service leaves out a stuck pod or answers from a healthy one, and hides the fault.
+  - job_name: vllm-generate
+    metrics_path: /probe
+    scrape_interval: 15s
+    scrape_timeout: 10s
+    params: {module: [generate]}
+    kubernetes_sd_configs: [{role: pod}]
+    relabel_configs:
+      - {source_labels: [__meta_kubernetes_pod_label_app], regex: vllm, action: keep}  # CHANGE: the same two again
+      - {source_labels: [__meta_kubernetes_pod_container_port_number], regex: "8000", action: keep}
+      - {source_labels: [__meta_kubernetes_pod_phase], regex: Succeeded|Failed, action: drop}
+      - {source_labels: [__meta_kubernetes_namespace, __meta_kubernetes_pod_name], separator: /, target_label: instance}
+      - {source_labels: [__address__], target_label: __param_target, replacement: "http://$1/health_generate?timeout_s=5"}
+      - {target_label: __address__, replacement: "blackbox:9115"}  # the address of your blackbox exporter

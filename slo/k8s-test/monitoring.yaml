@@ -1,0 +1,70 @@
+# Prometheus and the blackbox exporter with the files of slo/, and two stand-in vLLM servers. For run.sh.
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: prometheus}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: prometheus}
+rules: [{apiGroups: [""], resources: [pods], verbs: [get, list, watch]}]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: prometheus}
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: prometheus}
+subjects: [{kind: ServiceAccount, name: prometheus, namespace: default}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus}
+spec:
+  selector: {matchLabels: {app: prometheus}}
+  template:
+    metadata: {labels: {app: prometheus}}
+    spec:
+      serviceAccountName: prometheus
+      containers:
+        - name: prometheus
+          image: docker.io/prom/prometheus:v3.17.0
+          args: [--config.file=/slo/prometheus-kubernetes.yml, --storage.tsdb.path=/prometheus]
+          readinessProbe: {httpGet: {path: /-/ready, port: 9090}, periodSeconds: 2}
+          volumeMounts: [{name: slo, mountPath: /slo}]
+      volumes: [{name: slo, configMap: {name: slo}}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: blackbox}
+spec:
+  selector: {matchLabels: {app: blackbox}}
+  template:
+    metadata: {labels: {app: blackbox}}
+    spec:
+      containers:
+        - name: blackbox
+          image: docker.io/prom/blackbox-exporter:v0.30.0
+          args: [--config.file=/slo/blackbox.yml]
+          volumeMounts: [{name: slo, mountPath: /slo}]
+      volumes: [{name: slo, configMap: {name: slo}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: blackbox}
+spec: {selector: {app: blackbox}, ports: [{port: 9115}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: vllm}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: vllm}}
+  template:
+    metadata: {labels: {app: vllm}}
+    spec:
+      containers:
+        - name: vllm
+          image: docker.io/library/python:3.13-slim
+          command: [python, /standin/standin.py, serve, standin, --host, 0.0.0.0, --port, "8000"]
+          ports: [{containerPort: 8000}]
+          readinessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 2}
+          volumeMounts: [{name: standin, mountPath: /standin}]
+      volumes: [{name: standin, configMap: {name: standin}}]

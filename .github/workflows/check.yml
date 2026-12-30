@@ -48,3 +48,59 @@ jobs:
       - run: python -m pip install --quiet uv
       - name: Break a stand-in replica behind the real gateway
         run: uv run demo.py
+  own-gateway:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GATEWAY_KEY: sk-local-test
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      LITELLM_TELEMETRY: "False"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: 3.13.18
+      - run: python -m pip install --quiet 'litellm[proxy]==1.114.2'
+      - name: Start one gateway with default settings and one with health checks
+        run: |
+          mkdir -p logs
+          sed 's/810\([12]\)/811\1/' gateway-checks.yaml > logs/checks.yaml
+          nohup litellm --config gateway.yaml --port 4000 > logs/default.log 2>&1 &
+          nohup litellm --config logs/checks.yaml --port 4001 > logs/checks.log 2>&1 &
+      - name: fault.py must find the problem of the default settings
+        run: |
+          code=0
+          python fault.py --gateway http://127.0.0.1:4000 --label "LiteLLM 1.114.2, default settings" --max-hit 15 || code=$?
+          test "$code" = 1
+      - name: fault.py must pass the gateway that checks its servers
+        run: >
+          python fault.py --gateway http://127.0.0.1:4001/v1 --ports 8111,8112 --faults engine
+          --label "LiteLLM 1.114.2, background health checks every 5s" --max-hit 15
+      - name: Break a server with own commands
+        run: |
+          for port in 8101 8102; do
+            nohup python standin.py serve standin --port $port > logs/own-$port.log 2>&1 &
+            broken=$!  # the second one
+          done
+          engine="pgrep -P $broken"
+          code=0
+          python fault.py --gateway http://127.0.0.1:4000 --fault-seconds 20 --max-hit 15 \
+            --break "kill -STOP \$($engine)" --fix "kill -CONT \$($engine)" || code=$?
+          test "$code" = 1
+          test "$(ps -o stat= -p "$($engine)" | cut -c1)" = S  # the server is repaired
+      - if: failure()
+        run: tail -n 40 logs/*.log
+  kubernetes-alerts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: kind create cluster --wait 120s
+      - name: Freeze an engine in a pod and wait for the alert
+        run: slo/k8s-test/run.sh
+      - if: failure()
+        run: kubectl get pods,events; kubectl logs deploy/prometheus --tail 40; kubectl logs deploy/blackbox --tail 20
