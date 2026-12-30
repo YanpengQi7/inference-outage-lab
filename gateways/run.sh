@@ -58,8 +58,9 @@ for n in 1 2; do  # one after the other, so that the second one finds the model 
     --cpuset-cpus "$((2 * n - 2)),$((2 * n - 1))" -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=2 -e VLLM_CPU_KVCACHE_SPACE=1 \
     "$vllm_image" "$model" --served-model-name m --max-model-len 2048 --dtype float32 --enforce-eager >/dev/null
   ready "http://127.0.0.1:810$n"
-  python load.py --url "http://127.0.0.1:810$n" --rate 1 --seconds 5 --max-tokens 20 --out /dev/null  # warm up
-  curl -s -m 180 -o /dev/null "http://127.0.0.1:810$n/health_generate?timeout_s=170"  # the first one can be slow, see README.md
+  # /health can say 200 more than a minute before the first answer is there, so wait for real answers
+  python load.py --url "http://127.0.0.1:810$n" --rate 1 --seconds 5 --max-tokens 20 --timeout 300 --out "$out/warm-$n.jsonl"
+  if grep -q '"result": "failed"' "$out/warm-$n.jsonl"; then echo "vllm-$n failed during the warm-up" >&2; docker logs "vllm-$n" 2>&1 | tail -50; exit 1; fi
 done
 label="$label, vLLM $(curl -s "${urls[0]}/version" | grep -o '[0-9][0-9.]*' | head -1)"
 start_gateway

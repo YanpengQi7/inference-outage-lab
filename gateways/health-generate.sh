@@ -3,7 +3,8 @@
 #
 #   gateways/health-generate.sh v0.36.0
 #
-# First one call with a lot of patience, and a normal request one second behind it. Then once per second with a limit of 10 seconds:
+# First one normal request, as soon as /health says 200. Then one call with a lot of patience, and a normal request one second
+# behind it. Then once per second with a limit of 10 seconds:
 # 60 times while the server is idle and 60 times while it gets 2 requests per second, and /health next to it.
 # Writes logs/health-generate/VERSION.csv. Needs Docker on an x86 Linux machine, but no GPU.
 set -euo pipefail
@@ -18,7 +19,9 @@ docker run -d --name vllm-1 --cap-add SYS_PTRACE --shm-size 1g -p 127.0.0.1:8101
   -e OMP_NUM_THREADS=2 -e VLLM_CPU_KVCACHE_SPACE=1 "vllm/vllm-openai-cpu:$version-x86_64" HuggingFaceTB/SmolLM2-135M-Instruct \
   --served-model-name m --max-model-len 2048 --dtype float32 --enforce-eager >/dev/null
 for _ in $(seq 200); do curl -sf -m 5 "$url/health" >/dev/null && break; sleep 2; done
-python load.py --url "$url" --rate 1 --seconds 5 --max-tokens 20 --out /dev/null  # warm up
+sleep 3  # /health says 200 now. How long does the first real answer take?
+python load.py --url "$url" --rate 1 --seconds 1 --max-tokens 20 --timeout 300 --out "logs/health-generate/$version-first.jsonl"
+echo "the first request after /health said 200: $(tail -1 "logs/health-generate/$version-first.jsonl")"
 
 echo "state,check,status,seconds" >"$out"
 ask() { # state, path, limit
