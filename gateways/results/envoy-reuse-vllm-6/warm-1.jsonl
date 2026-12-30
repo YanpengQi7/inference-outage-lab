@@ -1,0 +1,6 @@
+{"started": 1798648496.4008036, "url": "http://127.0.0.1:8101", "model": "m", "rate": 1.0, "seconds": 5.0, "max_tokens": 20, "prompt_words": 0, "system_words": 0, "timeout": 300.0, "out": "warm-1.jsonl"}
+{"n": 0, "sent": 0.0, "status": 200, "tokens": 20, "ttft": 70.08, "max_gap": 0.573, "seconds": 72.259, "result": "ok"}
+{"n": 1, "sent": 1.0, "status": 200, "tokens": 20, "ttft": 69.653, "max_gap": 0.096, "seconds": 71.329, "result": "ok"}
+{"n": 2, "sent": 2.0, "status": 200, "tokens": 19, "ttft": 68.653, "max_gap": 0.096, "seconds": 70.329, "result": "ok"}
+{"n": 3, "sent": 3.0, "status": 200, "tokens": 15, "ttft": 67.653, "max_gap": 0.268, "seconds": 69.329, "result": "ok"}
+{"n": 4, "sent": 4.0, "status": 200, "tokens": 18, "ttft": 66.653, "max_gap": 0.249, "seconds": 68.329, "result": "ok"}

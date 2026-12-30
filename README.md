@@ -59,10 +59,10 @@ python fault.py --gateway https://gateway.test --model my-model \
 
 The `--fix` command also runs if you stop the test early. GitHub Actions tests `fault.py` with LiteLLM, with the stand-ins and with own commands.
 
-**It also ran against LiteLLM, vLLM Router, SGLang Router, nginx and Envoy, with stand-ins and with real vLLM 0.36.0**, once per case, on CI machines: [tables and settings](gateways/README.md). Two results from there:
+**It also ran against LiteLLM, vLLM Router, SGLang Router, nginx and Envoy, with stand-ins and with real vLLM 0.36.0**, on CI machines, mostly once per case: [tables and settings](gateways/README.md). Two results from there:
 
-- Envoy with a health check every 5 seconds took a healthy vLLM server out again and again, because it reuses the connection of the check and vLLM closes it after 5 idle seconds. One line fixed it: `reuse_connection: false`.
-- `/health` said 200 more than a minute before the first token of a new server. Send a real request before you send traffic.
+- Envoy with a health check every 5 seconds took a healthy vLLM server out again and again. It reuses the connection of the check, and vLLM closes that after 5 idle seconds. With an engine frozen, 27 to 76 of about 240 requests were hit in 6 runs. With `reuse_connection: false` it was 6 to 10, also in 6 runs.
+- `/health` said 200 up to 70 seconds before the first token of a new server. Send a real request before you send traffic.
 
 Did you test a gateway that is not in this README? [Send me the table](https://github.com/YanpengQi7/inference-outage-lab/issues/new?template=gateway-result.yml), good or bad.
 

@@ -17,6 +17,8 @@ When the engine of a vLLM server hangs, `/health` still says 200, `/metrics` sti
 
 If you skip step 3, only `VllmCannotGenerate` is missing. It is the fastest one, and the only one that works without traffic.
 
+`VllmRequestsWithoutTokens` is also in [awesome-prometheus-alerts](https://github.com/samber/awesome-prometheus-alerts/blob/master/dist/rules/vllm/embedded-exporter.yml), as `VllmAnswersWithoutTokens`. The condition is the same, but that one looks at 2 minutes instead of 1, waits 1 minute instead of 30 seconds, and has the severity `critical` instead of `page`. So it fires later.
+
 With the Prometheus Operator, put the jobs into `additionalScrapeConfigs` and make a `PrometheusRule` from the rules. The label must be one that your Prometheus looks for:
 
 ```sh
