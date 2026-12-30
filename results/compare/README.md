@@ -75,8 +75,19 @@ Now `/render` answers 200, and before the fault one replica got all 80 requests.
 
 All 1160 requests of both runs were ok. The metric was read every 2 seconds, so the last few requests are missing from it.
 
-## Open
+## Why real vLLM gives 498 and the first stand-in 83-84
 
-With the engine frozen and the same system prompt, stand-in servers gave 83-84 for vLLM Router with default settings, real vLLM with
-`--enable-scale-out` gives 498 (not ok and late together). The reason is not known. Real vLLM answers in about 0.05 s, the stand-in
-in about 0.7 s.
+Engine frozen, same system prompt, vLLM Router default with working cache-aware routing (not ok and late together). The stand-in made
+one token per word. A real tokenizer splits numbers into digits, and every prompt here has a request number in it. So the broken
+replica often matches one digit more than the healthy one, and the router looks at load only if both match equally well.
+
+Tested on a Mac with the stand-in, one run each, about 960 requests during the fault:
+
+| tokens | slow answers (0.7 s) | fast answers (0.05 s) |
+|---|---|---|
+| one per word | 84 | 73 |
+| numbers split into digits | 523 | 500 |
+
+These runs used the router with the fix from [vllm-project/router#852](https://github.com/vllm-project/router/pull/852), which makes
+cache-aware routing work without `--enable-scale-out`. [#842](https://github.com/vllm-project/router/pull/842), by someone else,
+compares full cache blocks instead of single tokens. I have not tested it.
