@@ -32,7 +32,7 @@ grep -m1 "model name" /proc/cpuinfo
 ask first "/health_generate?timeout_s=170" 180 &
 first=$!
 sleep 1
-python load.py --url "$url" --rate 1 --seconds 1 --max-tokens 1 --timeout 180 --out "logs/health-generate/$version-behind.jsonl" &
+python load.py --url "$url" --rate 1 --seconds 1 --max-tokens 20 --timeout 180 --out "logs/health-generate/$version-behind.jsonl" &
 behind=$!
 sleep 3
 if kill -0 $first 2>/dev/null; then  # still not back: where is the engine?

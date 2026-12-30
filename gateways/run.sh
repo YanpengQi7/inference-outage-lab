@@ -60,7 +60,7 @@ for n in 1 2; do  # one after the other, so that the second one finds the model 
   ready "http://127.0.0.1:810$n"
   # /health can say 200 more than a minute before the first answer is there, so wait for real answers
   python load.py --url "http://127.0.0.1:810$n" --rate 1 --seconds 5 --max-tokens 20 --timeout 300 --out "$out/warm-$n.jsonl"
-  if grep -q '"result": "failed"' "$out/warm-$n.jsonl"; then echo "vllm-$n failed during the warm-up" >&2; docker logs "vllm-$n" 2>&1 | tail -50; exit 1; fi
+  if grep -q '"result": "\(failed\|cut\)"' "$out/warm-$n.jsonl"; then echo "vllm-$n failed during the warm-up" >&2; docker logs "vllm-$n" 2>&1 | tail -50; exit 1; fi
 done
 label="$label, vLLM $(curl -s "${urls[0]}/version" | grep -o '[0-9][0-9.]*' | head -1)"
 start_gateway
