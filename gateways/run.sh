@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run fault.py against one gateway, with stand-in servers or with real vLLM.
 #
-#   gateways/run.sh litellm|vllm-router|sglang-router|nginx|envoy default|tuned standin|vllm
+#   gateways/run.sh litellm|vllm-router|sglang-router|nginx|envoy default|tuned standin|vllm    (envoy also has the setup "reuse")
 #
 # The gateway must be installed. For vllm it needs Docker on an x86 Linux machine with 4 cores and 16 GB, but no GPU: it starts two
 # CPU servers with a very small model. The raw data goes to logs/gateways/. Used by .github/workflows/gateways.yml.
@@ -34,7 +34,10 @@ case $gateway in
     command=(nginx -p "$PWD/logs/nginx/" -c "$PWD/gateways/nginx$file.conf" -g 'daemon off; error_log stderr;') ;;
   envoy)
     version="Envoy $(envoy --version | grep -o '[0-9]*\.[0-9]*\.[0-9]*' | head -1)"
-    command=(envoy -c "gateways/envoy$file.yaml") ;;
+    if [ "$setup" = reuse ]; then  # like tuned, but the checks share a connection, which is Envoy's default
+      grep -v "reuse_connection: false" gateways/envoy-tuned.yaml >logs/envoy-reuse.yaml
+      command=(envoy -c logs/envoy-reuse.yaml)
+    else command=(envoy -c "gateways/envoy$file.yaml"); fi ;;
   *) echo "unknown gateway $gateway" >&2; exit 2 ;;
 esac
 

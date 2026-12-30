@@ -7,6 +7,9 @@ on:
       gateways:
         description: Which ones, as a JSON list
         default: '["litellm", "vllm-router", "sglang-router", "nginx", "envoy"]'
+      setups:
+        description: Which setups
+        default: default tuned
 permissions:
   contents: read
 jobs:
@@ -46,9 +49,12 @@ jobs:
               chmod +x "$RUNNER_TEMP/bin/envoy"
               echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH" ;;
           esac
-      - run: gateways/run.sh ${{ matrix.gateway }} default ${{ matrix.servers }}
-      - if: always()
-        run: gateways/run.sh ${{ matrix.gateway }} tuned ${{ matrix.servers }}
+      - env:
+          SETUPS: ${{ inputs.setups }}
+        run: |
+          failed=0
+          for setup in $SETUPS; do gateways/run.sh ${{ matrix.gateway }} "$setup" ${{ matrix.servers }} || failed=1; done
+          exit $failed
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
