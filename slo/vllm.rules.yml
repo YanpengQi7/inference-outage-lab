@@ -3,8 +3,11 @@ groups:
     interval: 15s
     rules:
       # Needs a blackbox exporter that calls /health_generate, see prometheus.yml. Works with no traffic too.
+      # The second line keeps it quiet while a new server loads its model, which can take many minutes.
       - alert: VllmCannotGenerate
-        expr: probe_success{job="vllm-generate"} == 0
+        expr: |
+          probe_success{job="vllm-generate"} == 0
+          and max_over_time(probe_success{job="vllm-generate"}[1d]) == 1
         for: 30s
         labels: {severity: page}
         annotations:
@@ -21,7 +24,7 @@ groups:
         annotations:
           summary: "{{ $labels.instance }} ends requests with status 200 but makes no tokens"
       - alert: VllmDown
-        expr: up{job="vllm"} == 0
+        expr: up{job="vllm"} == 0 and max_over_time(up{job="vllm"}[1d]) == 1
         for: 30s
         labels: {severity: page}
         annotations:

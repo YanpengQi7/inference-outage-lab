@@ -74,6 +74,8 @@ I also ran the real thing once: Prometheus 3.17.0 and blackbox exporter 0.30.0 w
 
 The SLO alerts are slower on purpose. In a test with made-up data, with one of two replicas stuck, the fast one fired between 15 and 20 minutes and the slow one between 40 and 50. They are there for problems that nobody thought of. They are not the way to find a stuck engine. `check.py` prints them but does not judge them, because a recording has only a few minutes of data. In the live run they fired after 48 seconds, but only because Prometheus had just started and had no older data. Expect that on a new setup.
 
+**A server that is still loading its model does not page.** `VllmCannotGenerate` and `VllmDown` only fire for a server that worked at some time in the last day. Without this, every rollout of a model that loads for more than about 45 seconds would page. So a new server that never starts does not page either: watch the rollout for that. `slo_test.yml` covers this with made-up data.
+
 ## Handling it
 
 **Readiness: use `/health_generate` with short limits.** 2 second limit, every 3 seconds, 2 failures. In the Kubernetes test the replica left the Service after 7 seconds. With the 20 second limit from the vLLM guide it took 64. Under heavy overload the short limits did not remove any replica.

@@ -1,5 +1,5 @@
 # promtool test rules slo_test.yml
-# Made-up series for the slow alerts, which need hours of data. One request per second per replica.
+# Made-up series: the slow alerts, which need hours of data, with one request per second per replica, and a server that starts.
 rule_files: [vllm.rules.yml]
 evaluation_interval: 1m
 tests:
@@ -32,3 +32,19 @@ tests:
       - {eval_time: 6h2m, alertname: VllmSloFastBurn, exp_alerts: []}
       - {eval_time: 6h30m, alertname: VllmSloFastBurn, exp_alerts: []}
       - {eval_time: 6h30m, alertname: VllmSloSlowBurn, exp_alerts: []}
+  - name: a new server loads its model for 10 minutes, works for 10, and then its engine freezes
+    interval: 15s
+    input_series:
+      - {series: 'up{job="vllm",instance="a"}', values: "0x39 1x80"}
+      - {series: 'probe_success{job="vllm-generate",instance="a"}', values: "0x39 1x39 0x40"}
+    alert_rule_test:
+      - {eval_time: 9m, alertname: VllmCannotGenerate, exp_alerts: []}
+      - {eval_time: 9m, alertname: VllmDown, exp_alerts: []}
+      - {eval_time: 19m, alertname: VllmCannotGenerate, exp_alerts: []}
+      - eval_time: 21m
+        alertname: VllmCannotGenerate
+        exp_alerts:
+          - exp_labels: {job: vllm-generate, instance: a, severity: page}
+            exp_annotations:
+              summary: "a cannot generate tokens"
+              description: "/health may still say 200. Check that the pod left the Service, then restart it."
