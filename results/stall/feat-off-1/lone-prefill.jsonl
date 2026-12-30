@@ -1,0 +1,13 @@
+{"case": "lone-prefill", "args": "", "sent": 12, "failed": 0, "hit": 0, "limit": 15, "per_replica": [12, 0], "owner": 0, "owner_share": 1.0, "prefix": {"prefix_miss": 1, "prefix_hit": 11}, "prefix_hit_share": 0.917, "status": {"200": 12}, "max_ttft": 13.046, "arrivals": [[0.01, 12.01, 24.01, 36.0, 48.0, 60.01, 72.01, 84.0, 96.01, 108.01, 120.0, 132.0], []]}
+{"n": 0, "sent": 0.0, "status": 200, "tokens": 20, "ttft": 13.046, "max_gap": 0.038, "seconds": 13.711, "result": "ok", "stream": true}
+{"n": 1, "sent": 12.005, "status": 200, "tokens": 20, "ttft": 13.043, "max_gap": 0.039, "seconds": 13.706, "result": "ok", "stream": true}
+{"n": 2, "sent": 24.004, "status": 200, "tokens": 20, "ttft": 13.039, "max_gap": 0.04, "seconds": 13.709, "result": "ok", "stream": true}
+{"n": 3, "sent": 36.001, "status": 200, "tokens": 20, "ttft": 13.043, "max_gap": 0.039, "seconds": 13.708, "result": "ok", "stream": true}
+{"n": 4, "sent": 48.001, "status": 200, "tokens": 20, "ttft": 13.043, "max_gap": 0.039, "seconds": 13.708, "result": "ok", "stream": true}
+{"n": 5, "sent": 60.005, "status": 200, "tokens": 20, "ttft": 13.043, "max_gap": 0.038, "seconds": 13.706, "result": "ok", "stream": true}
+{"n": 6, "sent": 72.002, "status": 200, "tokens": 20, "ttft": 13.042, "max_gap": 0.038, "seconds": 13.709, "result": "ok", "stream": true}
+{"n": 7, "sent": 84.002, "status": 200, "tokens": 20, "ttft": 13.041, "max_gap": 0.039, "seconds": 13.708, "result": "ok", "stream": true}
+{"n": 8, "sent": 96.004, "status": 200, "tokens": 20, "ttft": 13.042, "max_gap": 0.039, "seconds": 13.708, "result": "ok", "stream": true}
+{"n": 9, "sent": 108.002, "status": 200, "tokens": 20, "ttft": 13.041, "max_gap": 0.038, "seconds": 13.708, "result": "ok", "stream": true}
+{"n": 10, "sent": 120.0, "status": 200, "tokens": 20, "ttft": 13.045, "max_gap": 0.037, "seconds": 13.709, "result": "ok", "stream": true}
+{"n": 11, "sent": 132.001, "status": 200, "tokens": 20, "ttft": 13.043, "max_gap": 0.039, "seconds": 13.708, "result": "ok", "stream": true}

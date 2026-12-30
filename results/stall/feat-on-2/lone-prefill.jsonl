@@ -1,0 +1,13 @@
+{"case": "lone-prefill", "args": "--worker-stall-timeout-secs 10", "sent": 12, "failed": 0, "hit": 0, "limit": 15, "per_replica": [0, 12], "owner": 1, "owner_share": 1.0, "prefix": {"prefix_hit": 11, "prefix_miss": 1}, "prefix_hit_share": 0.917, "status": {"200": 12}, "max_ttft": 13.054, "arrivals": [[], [0.01, 12.01, 24.01, 36.01, 48.01, 60.01, 72.01, 84.01, 96.01, 108.01, 120.01, 132.01]]}
+{"n": 0, "sent": 0.001, "status": 200, "tokens": 20, "ttft": 13.048, "max_gap": 0.04, "seconds": 13.713, "result": "ok", "stream": true}
+{"n": 1, "sent": 12.004, "status": 200, "tokens": 20, "ttft": 13.047, "max_gap": 0.044, "seconds": 13.717, "result": "ok", "stream": true}
+{"n": 2, "sent": 24.0, "status": 200, "tokens": 20, "ttft": 13.052, "max_gap": 0.043, "seconds": 13.715, "result": "ok", "stream": true}
+{"n": 3, "sent": 36.004, "status": 200, "tokens": 20, "ttft": 13.048, "max_gap": 0.042, "seconds": 13.716, "result": "ok", "stream": true}
+{"n": 4, "sent": 48.002, "status": 200, "tokens": 20, "ttft": 13.054, "max_gap": 0.045, "seconds": 13.715, "result": "ok", "stream": true}
+{"n": 5, "sent": 60.004, "status": 200, "tokens": 20, "ttft": 13.05, "max_gap": 0.044, "seconds": 13.717, "result": "ok", "stream": true}
+{"n": 6, "sent": 72.003, "status": 200, "tokens": 20, "ttft": 13.052, "max_gap": 0.044, "seconds": 13.714, "result": "ok", "stream": true}
+{"n": 7, "sent": 84.001, "status": 200, "tokens": 20, "ttft": 13.045, "max_gap": 0.042, "seconds": 13.713, "result": "ok", "stream": true}
+{"n": 8, "sent": 96.009, "status": 200, "tokens": 20, "ttft": 13.05, "max_gap": 0.044, "seconds": 13.713, "result": "ok", "stream": true}
+{"n": 9, "sent": 108.007, "status": 200, "tokens": 20, "ttft": 13.047, "max_gap": 0.042, "seconds": 13.71, "result": "ok", "stream": true}
+{"n": 10, "sent": 120.008, "status": 200, "tokens": 20, "ttft": 13.044, "max_gap": 0.041, "seconds": 13.715, "result": "ok", "stream": true}
+{"n": 11, "sent": 132.001, "status": 200, "tokens": 20, "ttft": 13.051, "max_gap": 0.042, "seconds": 13.718, "result": "ok", "stream": true}

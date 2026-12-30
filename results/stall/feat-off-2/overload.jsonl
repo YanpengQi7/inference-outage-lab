@@ -1,0 +1,721 @@
+{"case": "overload", "args": "", "sent": 720, "failed": 175, "hit": 696, "limit": 2, "per_replica": [458, 262], "owner": 0, "owner_share": 0.636, "prefix": {"prefix_hit": 658, "load_imbalance": 61, "prefix_miss": 1}, "prefix_hit_share": 0.914, "status": {"200": 720}, "max_ttft": 30.008, "arrivals": [[0.01, 0.18, 0.34, 0.51, 0.67, 0.84, 1.01, 1.17, 1.34, 1.51, 1.68, 1.84, 2.01, 2.17, 2.34, 2.51, 2.67, 2.84, 3.01, 3.17, 3.34, 3.51, 3.67, 3.84, 4.01, 4.17, 4.34, 4.51, 4.67, 4.84, 5.01, 5.17, 5.34, 5.5, 5.68, 5.84, 6.01, 6.18, 6.34, 6.51, 6.67, 6.84, 7.01, 7.18, 7.34, 7.51, 7.67, 7.84, 8.01, 8.17, 8.34, 8.51, 8.67, 8.84, 9.01, 9.18, 9.34, 9.51, 9.68, 9.84, 10.01, 10.18, 10.34, 10.51, 10.68, 10.84, 11.01, 11.17, 11.34, 11.5, 11.67, 11.84, 12.01, 12.17, 12.34, 12.51, 12.68, 12.84, 13.01, 13.18, 13.34, 13.5, 13.67, 13.84, 14.01, 14.17, 14.34, 14.51, 14.67, 14.84, 15.01, 15.18, 15.34, 16.67, 16.84, 17.01, 17.17, 17.34, 17.51, 17.68, 17.84, 18.34, 18.51, 18.67, 18.84, 19.01, 20.01, 20.17, 20.34, 20.5, 20.68, 21.68, 21.84, 23.34, 23.5, 23.67, 23.84, 24.01, 24.18, 24.34, 24.51, 24.68, 24.84, 25.01, 26.68, 26.84, 27.01, 27.18, 27.34, 27.51, 27.67, 28.34, 28.51, 28.67, 28.84, 29.01, 30.0, 30.18, 30.34, 30.5, 30.67, 31.67, 31.84, 33.34, 33.51, 33.67, 33.85, 34.01, 34.18, 34.34, 34.51, 34.67, 34.84, 35.01, 36.67, 36.84, 37.01, 37.18, 37.34, 37.5, 37.68, 38.34, 38.51, 38.67, 38.84, 39.01, 40.01, 40.17, 40.34, 40.51, 40.68, 41.67, 41.84, 43.34, 43.51, 43.68, 43.84, 44.01, 44.18, 44.34, 44.51, 44.68, 44.84, 45.01, 46.67, 46.84, 47.01, 47.18, 47.34, 47.51, 47.68, 47.84, 48.01, 48.18, 48.35, 48.51, 48.68, 48.84, 49.01, 49.18, 49.34, 51.68, 51.84, 52.01, 52.17, 52.34, 52.51, 52.68, 52.84, 53.01, 53.18, 53.34, 53.51, 53.68, 53.84, 55.01, 55.18, 55.34, 55.51, 55.68, 55.84, 56.01, 56.17, 56.34, 56.68, 58.34, 58.51, 58.68, 58.84, 59.01, 59.18, 59.34, 59.51, 59.68, 59.84, 60.01, 60.18, 60.34, 61.68, 61.84, 62.01, 62.18, 62.34, 62.51, 62.68, 62.84, 63.34, 63.51, 63.67, 63.84, 65.01, 65.18, 65.34, 65.51, 65.68, 65.84, 66.01, 66.18, 66.34, 66.68, 68.34, 68.51, 68.68, 68.84, 69.01, 69.18, 69.35, 69.51, 69.68, 69.84, 70.01, 70.18, 70.34, 71.68, 71.84, 72.01, 72.18, 72.34, 72.51, 72.68, 72.84, 73.01, 73.18, 75.01, 75.18, 75.34, 75.51, 75.68, 75.84, 76.01, 76.18, 76.34, 76.51, 76.68, 76.85, 77.01, 78.34, 78.51, 78.68, 78.84, 79.01, 79.18, 79.35, 79.51, 79.68, 79.84, 80.01, 80.18, 81.68, 81.84, 82.01, 82.18, 82.34, 82.51, 82.68, 82.84, 83.01, 83.18, 83.34, 83.51, 83.67, 83.84, 84.01, 85.01, 85.18, 85.34, 85.51, 85.68, 85.84, 86.01, 86.18, 86.68, 86.84, 87.01, 87.18, 87.34, 87.51, 87.68, 90.01, 90.18, 90.34, 90.51, 90.68, 90.84, 91.01, 91.17, 91.34, 91.51, 91.68, 91.84, 92.01, 92.18, 92.34, 92.51, 92.68, 92.84, 93.01, 93.34, 93.51, 93.67, 93.84, 94.01, 95.01, 95.18, 95.34, 95.51, 96.68, 96.84, 97.01, 97.18, 97.34, 97.51, 97.68, 97.84, 98.34, 98.51, 98.68, 98.84, 100.01, 100.18, 100.34, 100.51, 100.68, 100.84, 101.01, 101.18, 101.34, 101.51, 101.68, 101.85, 103.35, 103.51, 103.67, 103.85, 104.01, 104.18, 104.35, 104.51, 104.68, 104.84, 105.01, 105.18, 105.35, 106.68, 106.84, 107.01, 107.18, 107.34, 107.51, 107.68, 107.84, 108.01, 108.18, 108.34, 110.01, 110.18, 110.34, 110.51, 110.68, 110.84, 111.01, 111.17, 111.34, 111.51, 111.68, 111.84, 112.01, 112.18, 113.35, 113.51, 113.68, 113.84, 114.01, 114.18, 114.34, 114.51, 114.68, 114.84, 115.01, 115.18, 115.35, 115.51, 115.68, 115.84, 116.01, 116.18, 116.34, 116.67, 118.34, 118.51, 118.68, 118.84, 119.01, 119.18, 119.35, 119.51, 119.68, 119.85], [15.51, 15.67, 15.84, 16.01, 16.17, 16.34, 16.51, 18.01, 18.18, 19.18, 19.34, 19.51, 19.68, 19.84, 20.84, 21.01, 21.18, 21.34, 21.51, 22.01, 22.18, 22.34, 22.51, 22.68, 22.84, 23.01, 23.18, 25.18, 25.34, 25.51, 25.68, 25.84, 26.01, 26.17, 26.34, 26.51, 27.84, 28.01, 28.17, 29.17, 29.34, 29.51, 29.68, 29.84, 30.84, 31.01, 31.18, 31.34, 31.51, 32.01, 32.18, 32.34, 32.51, 32.67, 32.84, 33.0, 33.18, 35.17, 35.34, 35.51, 35.68, 35.84, 36.01, 36.18, 36.34, 36.51, 37.84, 38.01, 38.18, 39.17, 39.35, 39.51, 39.68, 39.84, 40.84, 41.01, 41.17, 41.34, 41.51, 42.01, 42.18, 42.34, 42.51, 42.68, 42.84, 43.01, 43.18, 45.18, 45.34, 45.51, 45.68, 45.84, 46.01, 46.17, 46.34, 46.51, 49.51, 49.68, 49.84, 50.01, 50.18, 50.34, 50.51, 50.68, 50.84, 51.01, 51.18, 51.34, 51.51, 54.01, 54.18, 54.34, 54.51, 54.67, 54.84, 56.51, 56.84, 57.01, 57.18, 57.34, 57.51, 57.68, 57.84, 58.02, 58.18, 60.51, 60.68, 60.84, 61.01, 61.18, 61.34, 61.51, 63.01, 63.18, 64.01, 64.18, 64.34, 64.51, 64.68, 64.84, 66.51, 66.85, 67.01, 67.17, 67.34, 67.51, 67.68, 67.84, 68.01, 68.18, 70.51, 70.68, 70.85, 71.01, 71.17, 71.34, 71.51, 73.34, 73.51, 73.68, 73.84, 74.01, 74.18, 74.34, 74.51, 74.68, 74.84, 77.18, 77.34, 77.51, 77.68, 77.84, 78.01, 78.17, 80.34, 80.51, 80.67, 80.84, 81.01, 81.18, 81.35, 81.51, 84.18, 84.34, 84.51, 84.68, 84.84, 86.34, 86.51, 87.84, 88.01, 88.18, 88.34, 88.51, 88.68, 88.84, 89.01, 89.18, 89.34, 89.51, 89.67, 89.84, 93.18, 94.18, 94.34, 94.51, 94.68, 94.84, 95.67, 95.84, 96.01, 96.18, 96.34, 96.51, 98.01, 98.18, 99.01, 99.18, 99.34, 99.51, 99.68, 99.85, 102.01, 102.18, 102.34, 102.51, 102.68, 102.84, 103.01, 103.18, 105.51, 105.68, 105.85, 106.01, 106.18, 106.34, 106.51, 108.51, 108.68, 108.84, 109.01, 109.18, 109.34, 109.51, 109.68, 109.85, 112.34, 112.51, 112.68, 112.84, 113.01, 113.18, 116.51, 116.84, 117.01, 117.18, 117.34, 117.51, 117.68, 117.84, 118.01, 118.18]]}
+{"n": 0, "sent": 0.001, "status": 200, "tokens": 20, "ttft": 0.111, "max_gap": 0.105, "seconds": 2.009, "result": "ok", "stream": true}
+{"n": 1, "sent": 0.171, "status": 200, "tokens": 20, "ttft": 0.111, "max_gap": 0.104, "seconds": 2.007, "result": "ok", "stream": true}
+{"n": 2, "sent": 0.334, "status": 200, "tokens": 20, "ttft": 0.109, "max_gap": 0.104, "seconds": 2.011, "result": "ok", "stream": true}
+{"n": 3, "sent": 0.504, "status": 200, "tokens": 20, "ttft": 0.108, "max_gap": 0.104, "seconds": 2.011, "result": "ok", "stream": true}
+{"n": 4, "sent": 0.668, "status": 200, "tokens": 20, "ttft": 1.441, "max_gap": 0.105, "seconds": 3.346, "result": "ok", "stream": true}
+{"n": 5, "sent": 0.839, "status": 200, "tokens": 20, "ttft": 1.445, "max_gap": 0.105, "seconds": 3.342, "result": "ok", "stream": true}
+{"n": 6, "sent": 1.003, "status": 200, "tokens": 20, "ttft": 1.447, "max_gap": 0.102, "seconds": 3.343, "result": "ok", "stream": true}
+{"n": 7, "sent": 1.17, "status": 200, "tokens": 20, "ttft": 1.449, "max_gap": 0.103, "seconds": 3.35, "result": "ok", "stream": true}
+{"n": 8, "sent": 1.337, "status": 200, "tokens": 20, "ttft": 2.782, "max_gap": 0.103, "seconds": 4.682, "result": "ok", "stream": true}
+{"n": 9, "sent": 1.505, "status": 200, "tokens": 20, "ttft": 2.78, "max_gap": 0.104, "seconds": 4.677, "result": "ok", "stream": true}
+{"n": 10, "sent": 1.671, "status": 200, "tokens": 20, "ttft": 2.781, "max_gap": 0.105, "seconds": 4.681, "result": "ok", "stream": true}
+{"n": 11, "sent": 1.839, "status": 200, "tokens": 20, "ttft": 2.786, "max_gap": 0.104, "seconds": 4.683, "result": "ok", "stream": true}
+{"n": 12, "sent": 2.005, "status": 200, "tokens": 20, "ttft": 4.119, "max_gap": 0.103, "seconds": 6.014, "result": "ok", "stream": true}
+{"n": 13, "sent": 2.17, "status": 200, "tokens": 20, "ttft": 4.117, "max_gap": 0.105, "seconds": 6.016, "result": "ok", "stream": true}
+{"n": 14, "sent": 2.339, "status": 200, "tokens": 20, "ttft": 4.118, "max_gap": 0.105, "seconds": 6.014, "result": "ok", "stream": true}
+{"n": 15, "sent": 2.503, "status": 200, "tokens": 20, "ttft": 4.122, "max_gap": 0.104, "seconds": 6.023, "result": "ok", "stream": true}
+{"n": 16, "sent": 2.667, "status": 200, "tokens": 20, "ttft": 5.457, "max_gap": 0.104, "seconds": 7.357, "result": "ok", "stream": true}
+{"n": 17, "sent": 2.839, "status": 200, "tokens": 20, "ttft": 5.452, "max_gap": 0.105, "seconds": 7.347, "result": "ok", "stream": true}
+{"n": 18, "sent": 3.005, "status": 200, "tokens": 20, "ttft": 5.453, "max_gap": 0.105, "seconds": 7.352, "result": "ok", "stream": true}
+{"n": 19, "sent": 3.167, "status": 200, "tokens": 20, "ttft": 5.462, "max_gap": 0.105, "seconds": 7.36, "result": "ok", "stream": true}
+{"n": 20, "sent": 3.336, "status": 200, "tokens": 20, "ttft": 6.79, "max_gap": 0.104, "seconds": 8.694, "result": "ok", "stream": true}
+{"n": 21, "sent": 3.505, "status": 200, "tokens": 20, "ttft": 6.786, "max_gap": 0.105, "seconds": 8.682, "result": "ok", "stream": true}
+{"n": 22, "sent": 3.669, "status": 200, "tokens": 20, "ttft": 6.79, "max_gap": 0.105, "seconds": 8.689, "result": "ok", "stream": true}
+{"n": 23, "sent": 3.837, "status": 200, "tokens": 20, "ttft": 6.793, "max_gap": 0.105, "seconds": 8.695, "result": "ok", "stream": true}
+{"n": 24, "sent": 4.002, "status": 200, "tokens": 20, "ttft": 8.127, "max_gap": 0.104, "seconds": 10.03, "result": "ok", "stream": true}
+{"n": 25, "sent": 4.169, "status": 200, "tokens": 20, "ttft": 8.118, "max_gap": 0.105, "seconds": 10.023, "result": "ok", "stream": true}
+{"n": 26, "sent": 4.339, "status": 200, "tokens": 20, "ttft": 8.123, "max_gap": 0.104, "seconds": 10.025, "result": "ok", "stream": true}
+{"n": 27, "sent": 4.502, "status": 200, "tokens": 20, "ttft": 8.133, "max_gap": 0.105, "seconds": 10.031, "result": "ok", "stream": true}
+{"n": 28, "sent": 4.668, "status": 200, "tokens": 20, "ttft": 9.465, "max_gap": 0.105, "seconds": 11.365, "result": "ok", "stream": true}
+{"n": 29, "sent": 4.838, "status": 200, "tokens": 20, "ttft": 9.455, "max_gap": 0.104, "seconds": 11.359, "result": "ok", "stream": true}
+{"n": 30, "sent": 5.002, "status": 200, "tokens": 20, "ttft": 9.464, "max_gap": 0.104, "seconds": 11.366, "result": "ok", "stream": true}
+{"n": 31, "sent": 5.169, "status": 200, "tokens": 20, "ttft": 9.469, "max_gap": 0.102, "seconds": 11.367, "result": "ok", "stream": true}
+{"n": 32, "sent": 5.336, "status": 200, "tokens": 20, "ttft": 10.8, "max_gap": 0.104, "seconds": 12.702, "result": "ok", "stream": true}
+{"n": 33, "sent": 5.501, "status": 200, "tokens": 20, "ttft": 10.799, "max_gap": 0.104, "seconds": 12.698, "result": "ok", "stream": true}
+{"n": 34, "sent": 5.67, "status": 200, "tokens": 20, "ttft": 10.799, "max_gap": 0.105, "seconds": 12.699, "result": "ok", "stream": true}
+{"n": 35, "sent": 5.836, "status": 200, "tokens": 20, "ttft": 10.802, "max_gap": 0.103, "seconds": 12.701, "result": "ok", "stream": true}
+{"n": 36, "sent": 6.003, "status": 200, "tokens": 20, "ttft": 12.14, "max_gap": 0.104, "seconds": 14.039, "result": "ok", "stream": true}
+{"n": 37, "sent": 6.172, "status": 200, "tokens": 20, "ttft": 12.13, "max_gap": 0.104, "seconds": 14.032, "result": "ok", "stream": true}
+{"n": 38, "sent": 6.338, "status": 200, "tokens": 20, "ttft": 12.135, "max_gap": 0.102, "seconds": 14.036, "result": "ok", "stream": true}
+{"n": 39, "sent": 6.503, "status": 200, "tokens": 20, "ttft": 12.138, "max_gap": 0.102, "seconds": 14.037, "result": "ok", "stream": true}
+{"n": 40, "sent": 6.67, "status": 200, "tokens": 20, "ttft": 13.475, "max_gap": 0.105, "seconds": 15.376, "result": "ok", "stream": true}
+{"n": 41, "sent": 6.839, "status": 200, "tokens": 20, "ttft": 13.47, "max_gap": 0.104, "seconds": 15.371, "result": "ok", "stream": true}
+{"n": 42, "sent": 7.001, "status": 200, "tokens": 20, "ttft": 13.475, "max_gap": 0.104, "seconds": 15.378, "result": "ok", "stream": true}
+{"n": 43, "sent": 7.169, "status": 200, "tokens": 20, "ttft": 13.476, "max_gap": 0.103, "seconds": 15.377, "result": "ok", "stream": true}
+{"n": 44, "sent": 7.338, "status": 200, "tokens": 20, "ttft": 14.811, "max_gap": 0.104, "seconds": 16.708, "result": "ok", "stream": true}
+{"n": 45, "sent": 7.501, "status": 200, "tokens": 20, "ttft": 14.814, "max_gap": 0.103, "seconds": 16.714, "result": "ok", "stream": true}
+{"n": 46, "sent": 7.669, "status": 200, "tokens": 20, "ttft": 14.813, "max_gap": 0.104, "seconds": 16.709, "result": "ok", "stream": true}
+{"n": 47, "sent": 7.839, "status": 200, "tokens": 20, "ttft": 14.809, "max_gap": 0.103, "seconds": 16.711, "result": "ok", "stream": true}
+{"n": 48, "sent": 8.004, "status": 200, "tokens": 20, "ttft": 16.144, "max_gap": 0.105, "seconds": 18.048, "result": "ok", "stream": true}
+{"n": 49, "sent": 8.169, "status": 200, "tokens": 20, "ttft": 16.15, "max_gap": 0.103, "seconds": 18.05, "result": "ok", "stream": true}
+{"n": 50, "sent": 8.339, "status": 200, "tokens": 20, "ttft": 16.145, "max_gap": 0.104, "seconds": 18.043, "result": "ok", "stream": true}
+{"n": 51, "sent": 8.504, "status": 200, "tokens": 20, "ttft": 16.149, "max_gap": 0.104, "seconds": 18.051, "result": "ok", "stream": true}
+{"n": 52, "sent": 8.669, "status": 200, "tokens": 20, "ttft": 17.487, "max_gap": 0.104, "seconds": 19.388, "result": "ok", "stream": true}
+{"n": 53, "sent": 8.839, "status": 200, "tokens": 20, "ttft": 17.482, "max_gap": 0.105, "seconds": 19.383, "result": "ok", "stream": true}
+{"n": 54, "sent": 9.005, "status": 200, "tokens": 20, "ttft": 17.477, "max_gap": 0.105, "seconds": 19.381, "result": "ok", "stream": true}
+{"n": 55, "sent": 9.172, "status": 200, "tokens": 20, "ttft": 17.488, "max_gap": 0.104, "seconds": 19.388, "result": "ok", "stream": true}
+{"n": 56, "sent": 9.336, "status": 200, "tokens": 20, "ttft": 18.823, "max_gap": 0.104, "seconds": 20.726, "result": "ok", "stream": true}
+{"n": 57, "sent": 9.503, "status": 200, "tokens": 20, "ttft": 18.823, "max_gap": 0.104, "seconds": 20.723, "result": "ok", "stream": true}
+{"n": 58, "sent": 9.671, "status": 200, "tokens": 20, "ttft": 18.815, "max_gap": 0.105, "seconds": 20.72, "result": "ok", "stream": true}
+{"n": 59, "sent": 9.834, "status": 200, "tokens": 20, "ttft": 18.831, "max_gap": 0.104, "seconds": 20.731, "result": "ok", "stream": true}
+{"n": 60, "sent": 10.005, "status": 200, "tokens": 20, "ttft": 20.161, "max_gap": 0.105, "seconds": 22.062, "result": "ok", "stream": true}
+{"n": 61, "sent": 10.172, "status": 200, "tokens": 20, "ttft": 20.157, "max_gap": 0.104, "seconds": 22.06, "result": "ok", "stream": true}
+{"n": 62, "sent": 10.337, "status": 200, "tokens": 20, "ttft": 20.155, "max_gap": 0.104, "seconds": 22.059, "result": "ok", "stream": true}
+{"n": 63, "sent": 10.503, "status": 200, "tokens": 20, "ttft": 20.167, "max_gap": 0.104, "seconds": 22.066, "result": "ok", "stream": true}
+{"n": 64, "sent": 10.67, "status": 200, "tokens": 20, "ttft": 21.502, "max_gap": 0.104, "seconds": 23.402, "result": "ok", "stream": true}
+{"n": 65, "sent": 10.836, "status": 200, "tokens": 20, "ttft": 21.502, "max_gap": 0.105, "seconds": 23.4, "result": "ok", "stream": true}
+{"n": 66, "sent": 11.005, "status": 200, "tokens": 20, "ttft": 21.496, "max_gap": 0.104, "seconds": 23.393, "result": "ok", "stream": true}
+{"n": 67, "sent": 11.169, "status": 200, "tokens": 20, "ttft": 21.504, "max_gap": 0.105, "seconds": 23.405, "result": "ok", "stream": true}
+{"n": 68, "sent": 11.337, "status": 200, "tokens": 20, "ttft": 22.84, "max_gap": 0.104, "seconds": 24.737, "result": "ok", "stream": true}
+{"n": 69, "sent": 11.502, "status": 200, "tokens": 20, "ttft": 22.837, "max_gap": 0.104, "seconds": 24.739, "result": "ok", "stream": true}
+{"n": 70, "sent": 11.669, "status": 200, "tokens": 20, "ttft": 22.834, "max_gap": 0.105, "seconds": 24.735, "result": "ok", "stream": true}
+{"n": 71, "sent": 11.839, "status": 200, "tokens": 20, "ttft": 22.839, "max_gap": 0.104, "seconds": 24.737, "result": "ok", "stream": true}
+{"n": 72, "sent": 12.005, "status": 200, "tokens": 20, "ttft": 24.173, "max_gap": 0.104, "seconds": 26.072, "result": "ok", "stream": true}
+{"n": 73, "sent": 12.171, "status": 200, "tokens": 20, "ttft": 24.174, "max_gap": 0.103, "seconds": 26.075, "result": "ok", "stream": true}
+{"n": 74, "sent": 12.339, "status": 200, "tokens": 20, "ttft": 24.169, "max_gap": 0.104, "seconds": 26.065, "result": "ok", "stream": true}
+{"n": 75, "sent": 12.505, "status": 200, "tokens": 20, "ttft": 24.176, "max_gap": 0.104, "seconds": 26.074, "result": "ok", "stream": true}
+{"n": 76, "sent": 12.671, "status": 200, "tokens": 20, "ttft": 25.511, "max_gap": 0.104, "seconds": 27.411, "result": "ok", "stream": true}
+{"n": 77, "sent": 12.838, "status": 200, "tokens": 20, "ttft": 25.511, "max_gap": 0.104, "seconds": 27.409, "result": "ok", "stream": true}
+{"n": 78, "sent": 13.005, "status": 200, "tokens": 20, "ttft": 25.5, "max_gap": 0.104, "seconds": 27.404, "result": "ok", "stream": true}
+{"n": 79, "sent": 13.171, "status": 200, "tokens": 20, "ttft": 25.508, "max_gap": 0.104, "seconds": 27.413, "result": "ok", "stream": true}
+{"n": 80, "sent": 13.339, "status": 200, "tokens": 20, "ttft": 26.849, "max_gap": 0.104, "seconds": 28.749, "result": "ok", "stream": true}
+{"n": 81, "sent": 13.5, "status": 200, "tokens": 20, "ttft": 26.852, "max_gap": 0.104, "seconds": 28.752, "result": "ok", "stream": true}
+{"n": 82, "sent": 13.669, "status": 200, "tokens": 20, "ttft": 26.842, "max_gap": 0.103, "seconds": 28.741, "result": "ok", "stream": true}
+{"n": 83, "sent": 13.836, "status": 200, "tokens": 20, "ttft": 26.85, "max_gap": 0.104, "seconds": 28.753, "result": "ok", "stream": true}
+{"n": 84, "sent": 14.004, "status": 200, "tokens": 20, "ttft": 28.184, "max_gap": 0.104, "seconds": 30.086, "result": "ok", "stream": true}
+{"n": 85, "sent": 14.168, "status": 200, "tokens": 20, "ttft": 28.19, "max_gap": 0.105, "seconds": 30.086, "result": "ok", "stream": true}
+{"n": 86, "sent": 14.336, "status": 200, "tokens": 20, "ttft": 28.178, "max_gap": 0.104, "seconds": 30.08, "result": "ok", "stream": true}
+{"n": 87, "sent": 14.505, "status": 200, "tokens": 20, "ttft": 28.183, "max_gap": 0.104, "seconds": 30.084, "result": "ok", "stream": true}
+{"n": 88, "sent": 14.671, "status": 200, "tokens": 20, "ttft": 29.521, "max_gap": 0.103, "seconds": 31.424, "result": "ok", "stream": true}
+{"n": 89, "sent": 14.838, "status": 200, "tokens": 20, "ttft": 29.521, "max_gap": 0.103, "seconds": 31.421, "result": "ok", "stream": true}
+{"n": 90, "sent": 15.005, "status": 200, "tokens": 20, "ttft": 29.518, "max_gap": 0.104, "seconds": 31.415, "result": "ok", "stream": true}
+{"n": 91, "sent": 15.171, "status": 200, "tokens": 20, "ttft": 29.523, "max_gap": 0.103, "seconds": 31.423, "result": "ok", "stream": true}
+{"n": 92, "sent": 15.338, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 93, "sent": 15.505, "status": 200, "tokens": 20, "ttft": 0.109, "max_gap": 0.103, "seconds": 2.008, "result": "ok", "stream": true}
+{"n": 94, "sent": 15.669, "status": 200, "tokens": 20, "ttft": 0.112, "max_gap": 0.104, "seconds": 2.012, "result": "ok", "stream": true}
+{"n": 95, "sent": 15.835, "status": 200, "tokens": 20, "ttft": 0.107, "max_gap": 0.105, "seconds": 2.007, "result": "ok", "stream": true}
+{"n": 96, "sent": 16.003, "status": 200, "tokens": 20, "ttft": 0.112, "max_gap": 0.106, "seconds": 2.012, "result": "ok", "stream": true}
+{"n": 97, "sent": 16.169, "status": 200, "tokens": 20, "ttft": 1.449, "max_gap": 0.104, "seconds": 3.349, "result": "ok", "stream": true}
+{"n": 98, "sent": 16.336, "status": 200, "tokens": 20, "ttft": 1.451, "max_gap": 0.105, "seconds": 3.347, "result": "ok", "stream": true}
+{"n": 99, "sent": 16.505, "status": 200, "tokens": 20, "ttft": 1.442, "max_gap": 0.104, "seconds": 3.341, "result": "ok", "stream": true}
+{"n": 100, "sent": 16.669, "status": 200, "tokens": 20, "ttft": 29.694, "max_gap": 0.102, "seconds": 31.593, "result": "ok", "stream": true}
+{"n": 101, "sent": 16.836, "status": 200, "tokens": 20, "ttft": 29.566, "max_gap": 0.104, "seconds": 31.468, "result": "ok", "stream": true}
+{"n": 102, "sent": 17.002, "status": 200, "tokens": 20, "ttft": 29.521, "max_gap": 0.103, "seconds": 31.424, "result": "ok", "stream": true}
+{"n": 103, "sent": 17.169, "status": 200, "tokens": 20, "ttft": 29.53, "max_gap": 0.104, "seconds": 31.43, "result": "ok", "stream": true}
+{"n": 104, "sent": 17.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 105, "sent": 17.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 106, "sent": 17.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 107, "sent": 17.836, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 108, "sent": 18.005, "status": 200, "tokens": 20, "ttft": 0.112, "max_gap": 0.104, "seconds": 2.015, "result": "ok", "stream": true}
+{"n": 109, "sent": 18.169, "status": 200, "tokens": 20, "ttft": 1.454, "max_gap": 0.104, "seconds": 3.354, "result": "ok", "stream": true}
+{"n": 110, "sent": 18.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 111, "sent": 18.502, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.005, "result": "failed", "stream": true}
+{"n": 112, "sent": 18.67, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 113, "sent": 18.836, "status": 200, "tokens": 20, "ttft": 29.934, "max_gap": 0.104, "seconds": 31.835, "result": "ok", "stream": true}
+{"n": 114, "sent": 19.004, "status": 200, "tokens": 20, "ttft": 29.81, "max_gap": 0.102, "seconds": 31.711, "result": "ok", "stream": true}
+{"n": 115, "sent": 19.172, "status": 200, "tokens": 20, "ttft": 0.614, "max_gap": 0.102, "seconds": 2.512, "result": "ok", "stream": true}
+{"n": 116, "sent": 19.339, "status": 200, "tokens": 20, "ttft": 0.613, "max_gap": 0.104, "seconds": 2.51, "result": "ok", "stream": true}
+{"n": 117, "sent": 19.501, "status": 200, "tokens": 20, "ttft": 0.623, "max_gap": 0.103, "seconds": 2.52, "result": "ok", "stream": true}
+{"n": 118, "sent": 19.672, "status": 200, "tokens": 20, "ttft": 1.954, "max_gap": 0.105, "seconds": 3.855, "result": "ok", "stream": true}
+{"n": 119, "sent": 19.837, "status": 200, "tokens": 20, "ttft": 1.952, "max_gap": 0.104, "seconds": 3.851, "result": "ok", "stream": true}
+{"n": 120, "sent": 20.005, "status": 200, "tokens": 20, "ttft": 28.901, "max_gap": 0.105, "seconds": 30.804, "result": "ok", "stream": true}
+{"n": 121, "sent": 20.17, "status": 200, "tokens": 20, "ttft": 28.766, "max_gap": 0.103, "seconds": 30.666, "result": "ok", "stream": true}
+{"n": 122, "sent": 20.338, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.005, "result": "failed", "stream": true}
+{"n": 123, "sent": 20.501, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.005, "result": "failed", "stream": true}
+{"n": 124, "sent": 20.671, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 125, "sent": 20.836, "status": 200, "tokens": 20, "ttft": 1.115, "max_gap": 0.104, "seconds": 3.013, "result": "ok", "stream": true}
+{"n": 126, "sent": 21.005, "status": 200, "tokens": 20, "ttft": 1.117, "max_gap": 0.105, "seconds": 3.02, "result": "ok", "stream": true}
+{"n": 127, "sent": 21.17, "status": 200, "tokens": 20, "ttft": 2.462, "max_gap": 0.104, "seconds": 4.362, "result": "ok", "stream": true}
+{"n": 128, "sent": 21.339, "status": 200, "tokens": 20, "ttft": 2.454, "max_gap": 0.103, "seconds": 4.352, "result": "ok", "stream": true}
+{"n": 129, "sent": 21.502, "status": 200, "tokens": 20, "ttft": 2.451, "max_gap": 0.102, "seconds": 4.349, "result": "ok", "stream": true}
+{"n": 130, "sent": 21.672, "status": 200, "tokens": 20, "ttft": 29.268, "max_gap": 0.105, "seconds": 31.169, "result": "ok", "stream": true}
+{"n": 131, "sent": 21.837, "status": 200, "tokens": 20, "ttft": 29.143, "max_gap": 0.105, "seconds": 31.043, "result": "ok", "stream": true}
+{"n": 132, "sent": 22.003, "status": 200, "tokens": 20, "ttft": 2.122, "max_gap": 0.103, "seconds": 4.023, "result": "ok", "stream": true}
+{"n": 133, "sent": 22.172, "status": 200, "tokens": 20, "ttft": 3.463, "max_gap": 0.104, "seconds": 5.362, "result": "ok", "stream": true}
+{"n": 134, "sent": 22.338, "status": 200, "tokens": 20, "ttft": 3.458, "max_gap": 0.103, "seconds": 5.356, "result": "ok", "stream": true}
+{"n": 135, "sent": 22.503, "status": 200, "tokens": 20, "ttft": 3.453, "max_gap": 0.104, "seconds": 5.353, "result": "ok", "stream": true}
+{"n": 136, "sent": 22.672, "status": 200, "tokens": 20, "ttft": 3.455, "max_gap": 0.104, "seconds": 5.359, "result": "ok", "stream": true}
+{"n": 137, "sent": 22.835, "status": 200, "tokens": 20, "ttft": 4.802, "max_gap": 0.105, "seconds": 6.704, "result": "ok", "stream": true}
+{"n": 138, "sent": 23.003, "status": 200, "tokens": 20, "ttft": 4.796, "max_gap": 0.103, "seconds": 6.693, "result": "ok", "stream": true}
+{"n": 139, "sent": 23.171, "status": 200, "tokens": 20, "ttft": 4.791, "max_gap": 0.103, "seconds": 6.69, "result": "ok", "stream": true}
+{"n": 140, "sent": 23.337, "status": 200, "tokens": 20, "ttft": 27.689, "max_gap": 0.103, "seconds": 29.589, "result": "ok", "stream": true}
+{"n": 141, "sent": 23.5, "status": 200, "tokens": 20, "ttft": 27.619, "max_gap": 0.105, "seconds": 29.52, "result": "ok", "stream": true}
+{"n": 142, "sent": 23.671, "status": 200, "tokens": 20, "ttft": 29.274, "max_gap": 0.104, "seconds": 31.174, "result": "ok", "stream": true}
+{"n": 143, "sent": 23.838, "status": 200, "tokens": 20, "ttft": 29.148, "max_gap": 0.104, "seconds": 31.048, "result": "ok", "stream": true}
+{"n": 144, "sent": 24.004, "status": 200, "tokens": 20, "ttft": 29.023, "max_gap": 0.105, "seconds": 30.927, "result": "ok", "stream": true}
+{"n": 145, "sent": 24.171, "status": 200, "tokens": 20, "ttft": 28.954, "max_gap": 0.102, "seconds": 30.854, "result": "ok", "stream": true}
+{"n": 146, "sent": 24.337, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 147, "sent": 24.503, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.005, "result": "failed", "stream": true}
+{"n": 148, "sent": 24.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 149, "sent": 24.837, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 150, "sent": 25.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 151, "sent": 25.172, "status": 200, "tokens": 20, "ttft": 2.964, "max_gap": 0.103, "seconds": 4.861, "result": "ok", "stream": true}
+{"n": 152, "sent": 25.336, "status": 200, "tokens": 20, "ttft": 4.305, "max_gap": 0.104, "seconds": 6.208, "result": "ok", "stream": true}
+{"n": 153, "sent": 25.502, "status": 200, "tokens": 20, "ttft": 4.298, "max_gap": 0.104, "seconds": 6.199, "result": "ok", "stream": true}
+{"n": 154, "sent": 25.672, "status": 200, "tokens": 20, "ttft": 4.29, "max_gap": 0.104, "seconds": 6.193, "result": "ok", "stream": true}
+{"n": 155, "sent": 25.838, "status": 200, "tokens": 20, "ttft": 4.299, "max_gap": 0.104, "seconds": 6.198, "result": "ok", "stream": true}
+{"n": 156, "sent": 26.005, "status": 200, "tokens": 20, "ttft": 5.643, "max_gap": 0.104, "seconds": 7.543, "result": "ok", "stream": true}
+{"n": 157, "sent": 26.172, "status": 200, "tokens": 20, "ttft": 5.634, "max_gap": 0.104, "seconds": 7.532, "result": "ok", "stream": true}
+{"n": 158, "sent": 26.339, "status": 200, "tokens": 20, "ttft": 5.629, "max_gap": 0.103, "seconds": 7.531, "result": "ok", "stream": true}
+{"n": 159, "sent": 26.501, "status": 200, "tokens": 20, "ttft": 5.638, "max_gap": 0.104, "seconds": 7.539, "result": "ok", "stream": true}
+{"n": 160, "sent": 26.672, "status": 200, "tokens": 20, "ttft": 28.52, "max_gap": 0.105, "seconds": 30.423, "result": "ok", "stream": true}
+{"n": 161, "sent": 26.839, "status": 200, "tokens": 20, "ttft": 28.402, "max_gap": 0.105, "seconds": 30.302, "result": "ok", "stream": true}
+{"n": 162, "sent": 27.004, "status": 200, "tokens": 20, "ttft": 28.328, "max_gap": 0.104, "seconds": 30.227, "result": "ok", "stream": true}
+{"n": 163, "sent": 27.171, "status": 200, "tokens": 20, "ttft": 28.184, "max_gap": 0.104, "seconds": 30.082, "result": "ok", "stream": true}
+{"n": 164, "sent": 27.335, "status": 200, "tokens": 20, "ttft": 29.863, "max_gap": 0.103, "seconds": 31.765, "result": "ok", "stream": true}
+{"n": 165, "sent": 27.502, "status": 200, "tokens": 20, "ttft": 29.744, "max_gap": 0.103, "seconds": 31.642, "result": "ok", "stream": true}
+{"n": 166, "sent": 27.671, "status": 200, "tokens": 20, "ttft": 29.666, "max_gap": 0.105, "seconds": 31.566, "result": "ok", "stream": true}
+{"n": 167, "sent": 27.839, "status": 200, "tokens": 20, "ttft": 5.815, "max_gap": 0.104, "seconds": 7.715, "result": "ok", "stream": true}
+{"n": 168, "sent": 28.005, "status": 200, "tokens": 20, "ttft": 5.803, "max_gap": 0.105, "seconds": 7.701, "result": "ok", "stream": true}
+{"n": 169, "sent": 28.169, "status": 200, "tokens": 20, "ttft": 5.803, "max_gap": 0.104, "seconds": 7.704, "result": "ok", "stream": true}
+{"n": 170, "sent": 28.337, "status": 200, "tokens": 20, "ttft": 29.017, "max_gap": 0.104, "seconds": 30.919, "result": "ok", "stream": true}
+{"n": 171, "sent": 28.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 172, "sent": 28.667, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 173, "sent": 28.836, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 174, "sent": 29.004, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 175, "sent": 29.17, "status": 200, "tokens": 20, "ttft": 4.975, "max_gap": 0.104, "seconds": 6.872, "result": "ok", "stream": true}
+{"n": 176, "sent": 29.335, "status": 200, "tokens": 20, "ttft": 6.324, "max_gap": 0.104, "seconds": 8.224, "result": "ok", "stream": true}
+{"n": 177, "sent": 29.505, "status": 200, "tokens": 20, "ttft": 6.305, "max_gap": 0.105, "seconds": 8.206, "result": "ok", "stream": true}
+{"n": 178, "sent": 29.672, "status": 200, "tokens": 20, "ttft": 6.303, "max_gap": 0.104, "seconds": 8.202, "result": "ok", "stream": true}
+{"n": 179, "sent": 29.837, "status": 200, "tokens": 20, "ttft": 6.306, "max_gap": 0.104, "seconds": 8.209, "result": "ok", "stream": true}
+{"n": 180, "sent": 30.001, "status": 200, "tokens": 20, "ttft": 29.407, "max_gap": 0.105, "seconds": 31.308, "result": "ok", "stream": true}
+{"n": 181, "sent": 30.172, "status": 200, "tokens": 20, "ttft": 29.279, "max_gap": 0.104, "seconds": 31.176, "result": "ok", "stream": true}
+{"n": 182, "sent": 30.336, "status": 200, "tokens": 20, "ttft": 29.211, "max_gap": 0.104, "seconds": 31.111, "result": "ok", "stream": true}
+{"n": 183, "sent": 30.501, "status": 200, "tokens": 20, "ttft": 29.061, "max_gap": 0.103, "seconds": 30.963, "result": "ok", "stream": true}
+{"n": 184, "sent": 30.669, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 185, "sent": 30.838, "status": 200, "tokens": 20, "ttft": 6.825, "max_gap": 0.104, "seconds": 8.724, "result": "ok", "stream": true}
+{"n": 186, "sent": 31.005, "status": 200, "tokens": 20, "ttft": 6.811, "max_gap": 0.104, "seconds": 8.71, "result": "ok", "stream": true}
+{"n": 187, "sent": 31.172, "status": 200, "tokens": 20, "ttft": 6.807, "max_gap": 0.105, "seconds": 8.704, "result": "ok", "stream": true}
+{"n": 188, "sent": 31.335, "status": 200, "tokens": 20, "ttft": 6.817, "max_gap": 0.104, "seconds": 8.715, "result": "ok", "stream": true}
+{"n": 189, "sent": 31.501, "status": 200, "tokens": 20, "ttft": 8.166, "max_gap": 0.105, "seconds": 10.066, "result": "ok", "stream": true}
+{"n": 190, "sent": 31.668, "status": 200, "tokens": 20, "ttft": 29.785, "max_gap": 0.104, "seconds": 31.681, "result": "ok", "stream": true}
+{"n": 191, "sent": 31.839, "status": 200, "tokens": 20, "ttft": 29.713, "max_gap": 0.103, "seconds": 31.613, "result": "ok", "stream": true}
+{"n": 192, "sent": 32.003, "status": 200, "tokens": 20, "ttft": 7.816, "max_gap": 0.104, "seconds": 9.715, "result": "ok", "stream": true}
+{"n": 193, "sent": 32.172, "status": 200, "tokens": 20, "ttft": 7.807, "max_gap": 0.104, "seconds": 9.704, "result": "ok", "stream": true}
+{"n": 194, "sent": 32.337, "status": 200, "tokens": 20, "ttft": 7.814, "max_gap": 0.104, "seconds": 9.716, "result": "ok", "stream": true}
+{"n": 195, "sent": 32.505, "status": 200, "tokens": 20, "ttft": 9.167, "max_gap": 0.105, "seconds": 11.065, "result": "ok", "stream": true}
+{"n": 196, "sent": 32.67, "status": 200, "tokens": 20, "ttft": 9.15, "max_gap": 0.104, "seconds": 11.05, "result": "ok", "stream": true}
+{"n": 197, "sent": 32.839, "status": 200, "tokens": 20, "ttft": 9.14, "max_gap": 0.103, "seconds": 11.04, "result": "ok", "stream": true}
+{"n": 198, "sent": 33.001, "status": 200, "tokens": 20, "ttft": 9.157, "max_gap": 0.105, "seconds": 11.057, "result": "ok", "stream": true}
+{"n": 199, "sent": 33.169, "status": 200, "tokens": 20, "ttft": 10.505, "max_gap": 0.104, "seconds": 12.402, "result": "ok", "stream": true}
+{"n": 200, "sent": 33.339, "status": 200, "tokens": 20, "ttft": 28.226, "max_gap": 0.103, "seconds": 30.128, "result": "ok", "stream": true}
+{"n": 201, "sent": 33.504, "status": 200, "tokens": 20, "ttft": 28.115, "max_gap": 0.103, "seconds": 30.012, "result": "ok", "stream": true}
+{"n": 202, "sent": 33.668, "status": 200, "tokens": 20, "ttft": 29.784, "max_gap": 0.105, "seconds": 31.681, "result": "ok", "stream": true}
+{"n": 203, "sent": 33.839, "status": 200, "tokens": 20, "ttft": 29.715, "max_gap": 0.104, "seconds": 31.618, "result": "ok", "stream": true}
+{"n": 204, "sent": 34.002, "status": 200, "tokens": 20, "ttft": 29.57, "max_gap": 0.103, "seconds": 31.47, "result": "ok", "stream": true}
+{"n": 205, "sent": 34.172, "status": 200, "tokens": 20, "ttft": 29.448, "max_gap": 0.104, "seconds": 31.348, "result": "ok", "stream": true}
+{"n": 206, "sent": 34.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 207, "sent": 34.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.005, "result": "failed", "stream": true}
+{"n": 208, "sent": 34.667, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 209, "sent": 34.838, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 210, "sent": 35.004, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 211, "sent": 35.169, "status": 200, "tokens": 20, "ttft": 8.654, "max_gap": 0.105, "seconds": 10.555, "result": "ok", "stream": true}
+{"n": 212, "sent": 35.335, "status": 200, "tokens": 20, "ttft": 8.648, "max_gap": 0.103, "seconds": 10.547, "result": "ok", "stream": true}
+{"n": 213, "sent": 35.505, "status": 200, "tokens": 20, "ttft": 8.656, "max_gap": 0.104, "seconds": 10.556, "result": "ok", "stream": true}
+{"n": 214, "sent": 35.67, "status": 200, "tokens": 20, "ttft": 10.005, "max_gap": 0.103, "seconds": 11.902, "result": "ok", "stream": true}
+{"n": 215, "sent": 35.834, "status": 200, "tokens": 20, "ttft": 9.995, "max_gap": 0.103, "seconds": 11.895, "result": "ok", "stream": true}
+{"n": 216, "sent": 36.005, "status": 200, "tokens": 20, "ttft": 9.978, "max_gap": 0.104, "seconds": 11.877, "result": "ok", "stream": true}
+{"n": 217, "sent": 36.172, "status": 200, "tokens": 20, "ttft": 9.99, "max_gap": 0.105, "seconds": 11.894, "result": "ok", "stream": true}
+{"n": 218, "sent": 36.339, "status": 200, "tokens": 20, "ttft": 11.337, "max_gap": 0.104, "seconds": 13.239, "result": "ok", "stream": true}
+{"n": 219, "sent": 36.505, "status": 200, "tokens": 20, "ttft": 11.329, "max_gap": 0.103, "seconds": 13.229, "result": "ok", "stream": true}
+{"n": 220, "sent": 36.671, "status": 200, "tokens": 20, "ttft": 29.093, "max_gap": 0.104, "seconds": 30.994, "result": "ok", "stream": true}
+{"n": 221, "sent": 36.837, "status": 200, "tokens": 20, "ttft": 28.941, "max_gap": 0.105, "seconds": 30.842, "result": "ok", "stream": true}
+{"n": 222, "sent": 37.003, "status": 200, "tokens": 20, "ttft": 28.827, "max_gap": 0.105, "seconds": 30.728, "result": "ok", "stream": true}
+{"n": 223, "sent": 37.17, "status": 200, "tokens": 20, "ttft": 28.69, "max_gap": 0.104, "seconds": 30.59, "result": "ok", "stream": true}
+{"n": 224, "sent": 37.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 225, "sent": 37.501, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.004, "result": "failed", "stream": true}
+{"n": 226, "sent": 37.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 227, "sent": 37.835, "status": 200, "tokens": 20, "ttft": 10.153, "max_gap": 0.102, "seconds": 12.051, "result": "ok", "stream": true}
+{"n": 228, "sent": 38.005, "status": 200, "tokens": 20, "ttft": 10.167, "max_gap": 0.105, "seconds": 12.066, "result": "ok", "stream": true}
+{"n": 229, "sent": 38.172, "status": 200, "tokens": 20, "ttft": 11.51, "max_gap": 0.104, "seconds": 13.407, "result": "ok", "stream": true}
+{"n": 230, "sent": 38.338, "status": 200, "tokens": 20, "ttft": 29.528, "max_gap": 0.105, "seconds": 31.428, "result": "ok", "stream": true}
+{"n": 231, "sent": 38.505, "status": 200, "tokens": 20, "ttft": 29.466, "max_gap": 0.103, "seconds": 31.369, "result": "ok", "stream": true}
+{"n": 232, "sent": 38.669, "status": 200, "tokens": 20, "ttft": 29.316, "max_gap": 0.103, "seconds": 31.218, "result": "ok", "stream": true}
+{"n": 233, "sent": 38.839, "status": 200, "tokens": 20, "ttft": 29.201, "max_gap": 0.105, "seconds": 31.102, "result": "ok", "stream": true}
+{"n": 234, "sent": 39.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 235, "sent": 39.167, "status": 200, "tokens": 20, "ttft": 10.672, "max_gap": 0.104, "seconds": 12.572, "result": "ok", "stream": true}
+{"n": 236, "sent": 39.339, "status": 200, "tokens": 20, "ttft": 10.651, "max_gap": 0.104, "seconds": 12.55, "result": "ok", "stream": true}
+{"n": 237, "sent": 39.503, "status": 200, "tokens": 20, "ttft": 10.671, "max_gap": 0.105, "seconds": 12.572, "result": "ok", "stream": true}
+{"n": 238, "sent": 39.671, "status": 200, "tokens": 20, "ttft": 12.01, "max_gap": 0.103, "seconds": 13.91, "result": "ok", "stream": true}
+{"n": 239, "sent": 39.839, "status": 200, "tokens": 20, "ttft": 12.002, "max_gap": 0.104, "seconds": 13.902, "result": "ok", "stream": true}
+{"n": 240, "sent": 40.001, "status": 200, "tokens": 20, "ttft": 29.975, "max_gap": 0.105, "seconds": 31.878, "result": "ok", "stream": true}
+{"n": 241, "sent": 40.17, "status": 200, "tokens": 20, "ttft": 29.821, "max_gap": 0.102, "seconds": 31.72, "result": "ok", "stream": true}
+{"n": 242, "sent": 40.336, "status": 200, "tokens": 20, "ttft": 29.709, "max_gap": 0.102, "seconds": 31.61, "result": "ok", "stream": true}
+{"n": 243, "sent": 40.501, "status": 200, "tokens": 20, "ttft": 29.572, "max_gap": 0.103, "seconds": 31.472, "result": "ok", "stream": true}
+{"n": 244, "sent": 40.671, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 245, "sent": 40.839, "status": 200, "tokens": 20, "ttft": 11.155, "max_gap": 0.103, "seconds": 13.056, "result": "ok", "stream": true}
+{"n": 246, "sent": 41.004, "status": 200, "tokens": 20, "ttft": 11.175, "max_gap": 0.103, "seconds": 13.074, "result": "ok", "stream": true}
+{"n": 247, "sent": 41.168, "status": 200, "tokens": 20, "ttft": 12.518, "max_gap": 0.104, "seconds": 14.413, "result": "ok", "stream": true}
+{"n": 248, "sent": 41.334, "status": 200, "tokens": 20, "ttft": 12.512, "max_gap": 0.104, "seconds": 14.412, "result": "ok", "stream": true}
+{"n": 249, "sent": 41.505, "status": 200, "tokens": 20, "ttft": 12.494, "max_gap": 0.104, "seconds": 14.392, "result": "ok", "stream": true}
+{"n": 250, "sent": 41.669, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.005, "result": "failed", "stream": true}
+{"n": 251, "sent": 41.836, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 252, "sent": 42.004, "status": 200, "tokens": 20, "ttft": 12.178, "max_gap": 0.104, "seconds": 14.074, "result": "ok", "stream": true}
+{"n": 253, "sent": 42.172, "status": 200, "tokens": 20, "ttft": 13.514, "max_gap": 0.105, "seconds": 15.412, "result": "ok", "stream": true}
+{"n": 254, "sent": 42.338, "status": 200, "tokens": 20, "ttft": 13.513, "max_gap": 0.104, "seconds": 15.413, "result": "ok", "stream": true}
+{"n": 255, "sent": 42.501, "status": 200, "tokens": 20, "ttft": 13.5, "max_gap": 0.102, "seconds": 15.401, "result": "ok", "stream": true}
+{"n": 256, "sent": 42.672, "status": 200, "tokens": 20, "ttft": 13.511, "max_gap": 0.105, "seconds": 15.408, "result": "ok", "stream": true}
+{"n": 257, "sent": 42.837, "status": 200, "tokens": 20, "ttft": 14.846, "max_gap": 0.104, "seconds": 16.75, "result": "ok", "stream": true}
+{"n": 258, "sent": 43.004, "status": 200, "tokens": 20, "ttft": 14.85, "max_gap": 0.104, "seconds": 16.751, "result": "ok", "stream": true}
+{"n": 259, "sent": 43.172, "status": 200, "tokens": 20, "ttft": 14.831, "max_gap": 0.106, "seconds": 16.731, "result": "ok", "stream": true}
+{"n": 260, "sent": 43.338, "status": 200, "tokens": 20, "ttft": 28.736, "max_gap": 0.104, "seconds": 30.64, "result": "ok", "stream": true}
+{"n": 261, "sent": 43.505, "status": 200, "tokens": 20, "ttft": 28.683, "max_gap": 0.104, "seconds": 30.584, "result": "ok", "stream": true}
+{"n": 262, "sent": 43.67, "status": 200, "tokens": 20, "ttft": 28.526, "max_gap": 0.104, "seconds": 30.425, "result": "ok", "stream": true}
+{"n": 263, "sent": 43.837, "status": 200, "tokens": 20, "ttft": 28.42, "max_gap": 0.104, "seconds": 30.32, "result": "ok", "stream": true}
+{"n": 264, "sent": 44.0, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.011, "result": "failed", "stream": true}
+{"n": 265, "sent": 44.171, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 266, "sent": 44.336, "status": 200, "tokens": 20, "ttft": 29.862, "max_gap": 0.105, "seconds": 31.762, "result": "ok", "stream": true}
+{"n": 267, "sent": 44.505, "status": 200, "tokens": 20, "ttft": 29.753, "max_gap": 0.105, "seconds": 31.654, "result": "ok", "stream": true}
+{"n": 268, "sent": 44.67, "status": 200, "tokens": 20, "ttft": 29.611, "max_gap": 0.103, "seconds": 31.514, "result": "ok", "stream": true}
+{"n": 269, "sent": 44.836, "status": 200, "tokens": 20, "ttft": 29.56, "max_gap": 0.103, "seconds": 31.463, "result": "ok", "stream": true}
+{"n": 270, "sent": 45.005, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 271, "sent": 45.172, "status": 200, "tokens": 20, "ttft": 13.009, "max_gap": 0.104, "seconds": 14.908, "result": "ok", "stream": true}
+{"n": 272, "sent": 45.339, "status": 200, "tokens": 20, "ttft": 14.353, "max_gap": 0.103, "seconds": 16.251, "result": "ok", "stream": true}
+{"n": 273, "sent": 45.503, "status": 200, "tokens": 20, "ttft": 14.357, "max_gap": 0.104, "seconds": 16.254, "result": "ok", "stream": true}
+{"n": 274, "sent": 45.67, "status": 200, "tokens": 20, "ttft": 14.34, "max_gap": 0.104, "seconds": 16.238, "result": "ok", "stream": true}
+{"n": 275, "sent": 45.838, "status": 200, "tokens": 20, "ttft": 14.344, "max_gap": 0.103, "seconds": 16.247, "result": "ok", "stream": true}
+{"n": 276, "sent": 46.003, "status": 200, "tokens": 20, "ttft": 15.691, "max_gap": 0.105, "seconds": 17.591, "result": "ok", "stream": true}
+{"n": 277, "sent": 46.17, "status": 200, "tokens": 20, "ttft": 15.688, "max_gap": 0.104, "seconds": 17.592, "result": "ok", "stream": true}
+{"n": 278, "sent": 46.338, "status": 200, "tokens": 20, "ttft": 15.672, "max_gap": 0.109, "seconds": 17.573, "result": "ok", "stream": true}
+{"n": 279, "sent": 46.505, "status": 200, "tokens": 20, "ttft": 15.686, "max_gap": 0.105, "seconds": 17.586, "result": "ok", "stream": true}
+{"n": 280, "sent": 46.667, "status": 200, "tokens": 20, "ttft": 29.597, "max_gap": 0.105, "seconds": 31.498, "result": "ok", "stream": true}
+{"n": 281, "sent": 46.839, "status": 200, "tokens": 20, "ttft": 29.449, "max_gap": 0.103, "seconds": 31.351, "result": "ok", "stream": true}
+{"n": 282, "sent": 47.004, "status": 200, "tokens": 20, "ttft": 29.399, "max_gap": 0.104, "seconds": 31.295, "result": "ok", "stream": true}
+{"n": 283, "sent": 47.17, "status": 200, "tokens": 20, "ttft": 29.234, "max_gap": 0.104, "seconds": 31.132, "result": "ok", "stream": true}
+{"n": 284, "sent": 47.337, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 285, "sent": 47.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 286, "sent": 47.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 287, "sent": 47.836, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 288, "sent": 48.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.011, "result": "failed", "stream": true}
+{"n": 289, "sent": 48.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 290, "sent": 48.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 291, "sent": 48.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 292, "sent": 48.671, "status": 200, "tokens": 20, "ttft": 30.008, "max_gap": 0.104, "seconds": 31.906, "result": "ok", "stream": true}
+{"n": 293, "sent": 48.836, "status": 200, "tokens": 20, "ttft": 29.865, "max_gap": 0.103, "seconds": 31.766, "result": "ok", "stream": true}
+{"n": 294, "sent": 49.003, "status": 200, "tokens": 20, "ttft": 29.811, "max_gap": 0.104, "seconds": 31.709, "result": "ok", "stream": true}
+{"n": 295, "sent": 49.172, "status": 200, "tokens": 20, "ttft": 29.643, "max_gap": 0.105, "seconds": 31.546, "result": "ok", "stream": true}
+{"n": 296, "sent": 49.337, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 297, "sent": 49.501, "status": 200, "tokens": 20, "ttft": 14.196, "max_gap": 0.104, "seconds": 16.095, "result": "ok", "stream": true}
+{"n": 298, "sent": 49.672, "status": 200, "tokens": 20, "ttft": 14.193, "max_gap": 0.103, "seconds": 16.094, "result": "ok", "stream": true}
+{"n": 299, "sent": 49.839, "status": 200, "tokens": 20, "ttft": 14.177, "max_gap": 0.104, "seconds": 16.078, "result": "ok", "stream": true}
+{"n": 300, "sent": 50.002, "status": 200, "tokens": 20, "ttft": 14.191, "max_gap": 0.105, "seconds": 16.094, "result": "ok", "stream": true}
+{"n": 301, "sent": 50.172, "status": 200, "tokens": 20, "ttft": 15.527, "max_gap": 0.103, "seconds": 17.43, "result": "ok", "stream": true}
+{"n": 302, "sent": 50.337, "status": 200, "tokens": 20, "ttft": 15.534, "max_gap": 0.104, "seconds": 17.433, "result": "ok", "stream": true}
+{"n": 303, "sent": 50.503, "status": 200, "tokens": 20, "ttft": 15.516, "max_gap": 0.104, "seconds": 17.418, "result": "ok", "stream": true}
+{"n": 304, "sent": 50.67, "status": 200, "tokens": 20, "ttft": 15.531, "max_gap": 0.105, "seconds": 17.429, "result": "ok", "stream": true}
+{"n": 305, "sent": 50.839, "status": 200, "tokens": 20, "ttft": 16.867, "max_gap": 0.104, "seconds": 18.768, "result": "ok", "stream": true}
+{"n": 306, "sent": 51.005, "status": 200, "tokens": 20, "ttft": 16.869, "max_gap": 0.102, "seconds": 18.769, "result": "ok", "stream": true}
+{"n": 307, "sent": 51.17, "status": 200, "tokens": 20, "ttft": 16.857, "max_gap": 0.103, "seconds": 18.755, "result": "ok", "stream": true}
+{"n": 308, "sent": 51.337, "status": 200, "tokens": 20, "ttft": 16.866, "max_gap": 0.104, "seconds": 18.767, "result": "ok", "stream": true}
+{"n": 309, "sent": 51.504, "status": 200, "tokens": 20, "ttft": 18.204, "max_gap": 0.104, "seconds": 20.103, "result": "ok", "stream": true}
+{"n": 310, "sent": 51.669, "status": 200, "tokens": 20, "ttft": 29.041, "max_gap": 0.105, "seconds": 30.937, "result": "ok", "stream": true}
+{"n": 311, "sent": 51.838, "status": 200, "tokens": 20, "ttft": 28.977, "max_gap": 0.105, "seconds": 30.879, "result": "ok", "stream": true}
+{"n": 312, "sent": 52.001, "status": 200, "tokens": 20, "ttft": 28.82, "max_gap": 0.104, "seconds": 30.724, "result": "ok", "stream": true}
+{"n": 313, "sent": 52.168, "status": 200, "tokens": 20, "ttft": 28.719, "max_gap": 0.104, "seconds": 30.617, "result": "ok", "stream": true}
+{"n": 314, "sent": 52.337, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 315, "sent": 52.504, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 316, "sent": 52.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 317, "sent": 52.836, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 318, "sent": 53.005, "status": 200, "tokens": 20, "ttft": 29.91, "max_gap": 0.103, "seconds": 31.812, "result": "ok", "stream": true}
+{"n": 319, "sent": 53.171, "status": 200, "tokens": 20, "ttft": 29.853, "max_gap": 0.105, "seconds": 31.755, "result": "ok", "stream": true}
+{"n": 320, "sent": 53.337, "status": 200, "tokens": 20, "ttft": 29.69, "max_gap": 0.103, "seconds": 31.591, "result": "ok", "stream": true}
+{"n": 321, "sent": 53.504, "status": 200, "tokens": 20, "ttft": 29.585, "max_gap": 0.103, "seconds": 31.484, "result": "ok", "stream": true}
+{"n": 322, "sent": 53.67, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.01, "result": "failed", "stream": true}
+{"n": 323, "sent": 53.839, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 324, "sent": 54.002, "status": 200, "tokens": 20, "ttft": 15.877, "max_gap": 0.103, "seconds": 17.778, "result": "ok", "stream": true}
+{"n": 325, "sent": 54.17, "status": 200, "tokens": 20, "ttft": 15.858, "max_gap": 0.105, "seconds": 17.756, "result": "ok", "stream": true}
+{"n": 326, "sent": 54.337, "status": 200, "tokens": 20, "ttft": 15.871, "max_gap": 0.101, "seconds": 17.771, "result": "ok", "stream": true}
+{"n": 327, "sent": 54.503, "status": 200, "tokens": 20, "ttft": 17.206, "max_gap": 0.107, "seconds": 19.106, "result": "ok", "stream": true}
+{"n": 328, "sent": 54.67, "status": 200, "tokens": 20, "ttft": 17.212, "max_gap": 0.104, "seconds": 19.112, "result": "ok", "stream": true}
+{"n": 329, "sent": 54.838, "status": 200, "tokens": 20, "ttft": 17.189, "max_gap": 0.105, "seconds": 19.092, "result": "ok", "stream": true}
+{"n": 330, "sent": 55.005, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 331, "sent": 55.172, "status": 200, "tokens": 20, "ttft": 29.919, "max_gap": 0.104, "seconds": 31.82, "result": "ok", "stream": true}
+{"n": 332, "sent": 55.338, "status": 200, "tokens": 20, "ttft": 29.781, "max_gap": 0.105, "seconds": 31.686, "result": "ok", "stream": true}
+{"n": 333, "sent": 55.504, "status": 200, "tokens": 20, "ttft": 29.732, "max_gap": 0.105, "seconds": 31.632, "result": "ok", "stream": true}
+{"n": 334, "sent": 55.672, "status": 200, "tokens": 20, "ttft": 29.564, "max_gap": 0.105, "seconds": 31.465, "result": "ok", "stream": true}
+{"n": 335, "sent": 55.839, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 336, "sent": 56.003, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 337, "sent": 56.168, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 338, "sent": 56.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 339, "sent": 56.501, "status": 200, "tokens": 20, "ttft": 15.712, "max_gap": 0.104, "seconds": 17.612, "result": "ok", "stream": true}
+{"n": 340, "sent": 56.67, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.01, "result": "failed", "stream": true}
+{"n": 341, "sent": 56.838, "status": 200, "tokens": 20, "ttft": 16.875, "max_gap": 0.104, "seconds": 18.774, "result": "ok", "stream": true}
+{"n": 342, "sent": 57.002, "status": 200, "tokens": 20, "ttft": 16.882, "max_gap": 0.104, "seconds": 18.784, "result": "ok", "stream": true}
+{"n": 343, "sent": 57.172, "status": 200, "tokens": 20, "ttft": 16.861, "max_gap": 0.103, "seconds": 18.763, "result": "ok", "stream": true}
+{"n": 344, "sent": 57.338, "status": 200, "tokens": 20, "ttft": 16.877, "max_gap": 0.103, "seconds": 18.78, "result": "ok", "stream": true}
+{"n": 345, "sent": 57.503, "status": 200, "tokens": 20, "ttft": 18.215, "max_gap": 0.104, "seconds": 20.111, "result": "ok", "stream": true}
+{"n": 346, "sent": 57.67, "status": 200, "tokens": 20, "ttft": 18.221, "max_gap": 0.102, "seconds": 20.119, "result": "ok", "stream": true}
+{"n": 347, "sent": 57.837, "status": 200, "tokens": 20, "ttft": 18.203, "max_gap": 0.105, "seconds": 20.103, "result": "ok", "stream": true}
+{"n": 348, "sent": 58.006, "status": 200, "tokens": 20, "ttft": 18.213, "max_gap": 0.105, "seconds": 20.116, "result": "ok", "stream": true}
+{"n": 349, "sent": 58.172, "status": 200, "tokens": 20, "ttft": 19.544, "max_gap": 0.103, "seconds": 21.445, "result": "ok", "stream": true}
+{"n": 350, "sent": 58.339, "status": 200, "tokens": 20, "ttft": 28.993, "max_gap": 0.104, "seconds": 30.895, "result": "ok", "stream": true}
+{"n": 351, "sent": 58.503, "status": 200, "tokens": 20, "ttft": 28.941, "max_gap": 0.105, "seconds": 30.838, "result": "ok", "stream": true}
+{"n": 352, "sent": 58.672, "status": 200, "tokens": 20, "ttft": 28.771, "max_gap": 0.104, "seconds": 30.673, "result": "ok", "stream": true}
+{"n": 353, "sent": 58.837, "status": 200, "tokens": 20, "ttft": 28.667, "max_gap": 0.104, "seconds": 30.562, "result": "ok", "stream": true}
+{"n": 354, "sent": 59.005, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 355, "sent": 59.17, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 356, "sent": 59.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 357, "sent": 59.504, "status": 200, "tokens": 20, "ttft": 30.0, "max_gap": 0.103, "seconds": 31.9, "result": "ok", "stream": true}
+{"n": 358, "sent": 59.672, "status": 200, "tokens": 20, "ttft": 29.868, "max_gap": 0.104, "seconds": 31.769, "result": "ok", "stream": true}
+{"n": 359, "sent": 59.836, "status": 200, "tokens": 20, "ttft": 29.812, "max_gap": 0.104, "seconds": 31.713, "result": "ok", "stream": true}
+{"n": 360, "sent": 60.001, "status": 200, "tokens": 20, "ttft": 29.65, "max_gap": 0.105, "seconds": 31.55, "result": "ok", "stream": true}
+{"n": 361, "sent": 60.169, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 362, "sent": 60.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 363, "sent": 60.501, "status": 200, "tokens": 20, "ttft": 17.393, "max_gap": 0.106, "seconds": 19.29, "result": "ok", "stream": true}
+{"n": 364, "sent": 60.67, "status": 200, "tokens": 20, "ttft": 17.375, "max_gap": 0.103, "seconds": 19.276, "result": "ok", "stream": true}
+{"n": 365, "sent": 60.836, "status": 200, "tokens": 20, "ttft": 17.386, "max_gap": 0.103, "seconds": 19.291, "result": "ok", "stream": true}
+{"n": 366, "sent": 61.005, "status": 200, "tokens": 20, "ttft": 18.717, "max_gap": 0.103, "seconds": 20.614, "result": "ok", "stream": true}
+{"n": 367, "sent": 61.172, "status": 200, "tokens": 20, "ttft": 18.724, "max_gap": 0.103, "seconds": 20.624, "result": "ok", "stream": true}
+{"n": 368, "sent": 61.337, "status": 200, "tokens": 20, "ttft": 18.712, "max_gap": 0.102, "seconds": 20.611, "result": "ok", "stream": true}
+{"n": 369, "sent": 61.505, "status": 200, "tokens": 20, "ttft": 18.725, "max_gap": 0.105, "seconds": 20.623, "result": "ok", "stream": true}
+{"n": 370, "sent": 61.67, "status": 200, "tokens": 20, "ttft": 29.984, "max_gap": 0.105, "seconds": 31.884, "result": "ok", "stream": true}
+{"n": 371, "sent": 61.839, "status": 200, "tokens": 20, "ttft": 29.813, "max_gap": 0.105, "seconds": 31.716, "result": "ok", "stream": true}
+{"n": 372, "sent": 62.005, "status": 200, "tokens": 20, "ttft": 29.709, "max_gap": 0.104, "seconds": 31.608, "result": "ok", "stream": true}
+{"n": 373, "sent": 62.172, "status": 200, "tokens": 20, "ttft": 29.571, "max_gap": 0.102, "seconds": 31.472, "result": "ok", "stream": true}
+{"n": 374, "sent": 62.335, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 375, "sent": 62.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 376, "sent": 62.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 377, "sent": 62.839, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 378, "sent": 63.005, "status": 200, "tokens": 20, "ttft": 18.72, "max_gap": 0.105, "seconds": 20.619, "result": "ok", "stream": true}
+{"n": 379, "sent": 63.172, "status": 200, "tokens": 20, "ttft": 18.729, "max_gap": 0.104, "seconds": 20.629, "result": "ok", "stream": true}
+{"n": 380, "sent": 63.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 381, "sent": 63.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 382, "sent": 63.669, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 383, "sent": 63.838, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 384, "sent": 64.002, "status": 200, "tokens": 20, "ttft": 18.051, "max_gap": 0.104, "seconds": 19.949, "result": "ok", "stream": true}
+{"n": 385, "sent": 64.172, "status": 200, "tokens": 20, "ttft": 18.062, "max_gap": 0.103, "seconds": 19.962, "result": "ok", "stream": true}
+{"n": 386, "sent": 64.339, "status": 200, "tokens": 20, "ttft": 19.39, "max_gap": 0.104, "seconds": 21.29, "result": "ok", "stream": true}
+{"n": 387, "sent": 64.505, "status": 200, "tokens": 20, "ttft": 19.401, "max_gap": 0.103, "seconds": 21.298, "result": "ok", "stream": true}
+{"n": 388, "sent": 64.672, "status": 200, "tokens": 20, "ttft": 19.38, "max_gap": 0.104, "seconds": 21.285, "result": "ok", "stream": true}
+{"n": 389, "sent": 64.837, "status": 200, "tokens": 20, "ttft": 19.401, "max_gap": 0.105, "seconds": 21.302, "result": "ok", "stream": true}
+{"n": 390, "sent": 65.002, "status": 200, "tokens": 20, "ttft": 29.063, "max_gap": 0.104, "seconds": 30.962, "result": "ok", "stream": true}
+{"n": 391, "sent": 65.172, "status": 200, "tokens": 20, "ttft": 28.897, "max_gap": 0.104, "seconds": 30.794, "result": "ok", "stream": true}
+{"n": 392, "sent": 65.339, "status": 200, "tokens": 20, "ttft": 28.785, "max_gap": 0.105, "seconds": 30.685, "result": "ok", "stream": true}
+{"n": 393, "sent": 65.502, "status": 200, "tokens": 20, "ttft": 28.65, "max_gap": 0.104, "seconds": 30.552, "result": "ok", "stream": true}
+{"n": 394, "sent": 65.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 395, "sent": 65.839, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 396, "sent": 66.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 397, "sent": 66.172, "status": 200, "tokens": 20, "ttft": 29.987, "max_gap": 0.103, "seconds": 31.884, "result": "ok", "stream": true}
+{"n": 398, "sent": 66.339, "status": 200, "tokens": 20, "ttft": 29.932, "max_gap": 0.104, "seconds": 31.832, "result": "ok", "stream": true}
+{"n": 399, "sent": 66.501, "status": 200, "tokens": 20, "ttft": 19.232, "max_gap": 0.104, "seconds": 21.133, "result": "ok", "stream": true}
+{"n": 400, "sent": 66.669, "status": 200, "tokens": 20, "ttft": 29.603, "max_gap": 0.105, "seconds": 31.505, "result": "ok", "stream": true}
+{"n": 401, "sent": 66.839, "status": 200, "tokens": 20, "ttft": 19.067, "max_gap": 0.103, "seconds": 20.969, "result": "ok", "stream": true}
+{"n": 402, "sent": 67.004, "status": 200, "tokens": 20, "ttft": 19.054, "max_gap": 0.104, "seconds": 20.958, "result": "ok", "stream": true}
+{"n": 403, "sent": 67.169, "status": 200, "tokens": 20, "ttft": 19.074, "max_gap": 0.103, "seconds": 20.973, "result": "ok", "stream": true}
+{"n": 404, "sent": 67.338, "status": 200, "tokens": 20, "ttft": 20.4, "max_gap": 0.104, "seconds": 22.3, "result": "ok", "stream": true}
+{"n": 405, "sent": 67.505, "status": 200, "tokens": 20, "ttft": 20.405, "max_gap": 0.103, "seconds": 22.304, "result": "ok", "stream": true}
+{"n": 406, "sent": 67.672, "status": 200, "tokens": 20, "ttft": 20.393, "max_gap": 0.104, "seconds": 22.294, "result": "ok", "stream": true}
+{"n": 407, "sent": 67.836, "status": 200, "tokens": 20, "ttft": 20.411, "max_gap": 0.103, "seconds": 22.309, "result": "ok", "stream": true}
+{"n": 408, "sent": 68.002, "status": 200, "tokens": 20, "ttft": 21.741, "max_gap": 0.104, "seconds": 23.639, "result": "ok", "stream": true}
+{"n": 409, "sent": 68.172, "status": 200, "tokens": 20, "ttft": 21.74, "max_gap": 0.104, "seconds": 23.643, "result": "ok", "stream": true}
+{"n": 410, "sent": 68.336, "status": 200, "tokens": 20, "ttft": 27.998, "max_gap": 0.103, "seconds": 29.896, "result": "ok", "stream": true}
+{"n": 411, "sent": 68.504, "status": 200, "tokens": 20, "ttft": 29.653, "max_gap": 0.104, "seconds": 31.557, "result": "ok", "stream": true}
+{"n": 412, "sent": 68.669, "status": 200, "tokens": 20, "ttft": 29.607, "max_gap": 0.104, "seconds": 31.507, "result": "ok", "stream": true}
+{"n": 413, "sent": 68.839, "status": 200, "tokens": 20, "ttft": 29.438, "max_gap": 0.103, "seconds": 31.338, "result": "ok", "stream": true}
+{"n": 414, "sent": 69.004, "status": 200, "tokens": 20, "ttft": 29.333, "max_gap": 0.105, "seconds": 31.233, "result": "ok", "stream": true}
+{"n": 415, "sent": 69.169, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 416, "sent": 69.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.01, "result": "failed", "stream": true}
+{"n": 417, "sent": 69.502, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.01, "result": "failed", "stream": true}
+{"n": 418, "sent": 69.669, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 419, "sent": 69.834, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 420, "sent": 70.001, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 421, "sent": 70.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 422, "sent": 70.337, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 423, "sent": 70.505, "status": 200, "tokens": 20, "ttft": 19.563, "max_gap": 0.104, "seconds": 21.463, "result": "ok", "stream": true}
+{"n": 424, "sent": 70.672, "status": 200, "tokens": 20, "ttft": 19.577, "max_gap": 0.104, "seconds": 21.477, "result": "ok", "stream": true}
+{"n": 425, "sent": 70.839, "status": 200, "tokens": 20, "ttft": 20.907, "max_gap": 0.105, "seconds": 22.806, "result": "ok", "stream": true}
+{"n": 426, "sent": 71.005, "status": 200, "tokens": 20, "ttft": 20.91, "max_gap": 0.104, "seconds": 22.815, "result": "ok", "stream": true}
+{"n": 427, "sent": 71.167, "status": 200, "tokens": 20, "ttft": 20.904, "max_gap": 0.108, "seconds": 22.805, "result": "ok", "stream": true}
+{"n": 428, "sent": 71.335, "status": 200, "tokens": 20, "ttft": 20.919, "max_gap": 0.104, "seconds": 22.819, "result": "ok", "stream": true}
+{"n": 429, "sent": 71.506, "status": 200, "tokens": 20, "ttft": 22.244, "max_gap": 0.104, "seconds": 24.144, "result": "ok", "stream": true}
+{"n": 430, "sent": 71.672, "status": 200, "tokens": 20, "ttft": 28.901, "max_gap": 0.104, "seconds": 30.803, "result": "ok", "stream": true}
+{"n": 431, "sent": 71.838, "status": 200, "tokens": 20, "ttft": 28.848, "max_gap": 0.104, "seconds": 30.746, "result": "ok", "stream": true}
+{"n": 432, "sent": 72.002, "status": 200, "tokens": 20, "ttft": 28.684, "max_gap": 0.103, "seconds": 30.582, "result": "ok", "stream": true}
+{"n": 433, "sent": 72.172, "status": 200, "tokens": 20, "ttft": 28.574, "max_gap": 0.104, "seconds": 30.475, "result": "ok", "stream": true}
+{"n": 434, "sent": 72.336, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 435, "sent": 72.501, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 436, "sent": 72.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 437, "sent": 72.839, "status": 200, "tokens": 20, "ttft": 29.913, "max_gap": 0.103, "seconds": 31.812, "result": "ok", "stream": true}
+{"n": 438, "sent": 73.005, "status": 200, "tokens": 20, "ttft": 29.777, "max_gap": 0.104, "seconds": 31.677, "result": "ok", "stream": true}
+{"n": 439, "sent": 73.172, "status": 200, "tokens": 20, "ttft": 29.719, "max_gap": 0.102, "seconds": 31.614, "result": "ok", "stream": true}
+{"n": 440, "sent": 73.338, "status": 200, "tokens": 20, "ttft": 20.587, "max_gap": 0.102, "seconds": 22.487, "result": "ok", "stream": true}
+{"n": 441, "sent": 73.503, "status": 200, "tokens": 20, "ttft": 20.573, "max_gap": 0.104, "seconds": 22.472, "result": "ok", "stream": true}
+{"n": 442, "sent": 73.669, "status": 200, "tokens": 20, "ttft": 20.588, "max_gap": 0.105, "seconds": 22.49, "result": "ok", "stream": true}
+{"n": 443, "sent": 73.839, "status": 200, "tokens": 20, "ttft": 21.916, "max_gap": 0.104, "seconds": 23.814, "result": "ok", "stream": true}
+{"n": 444, "sent": 74.002, "status": 200, "tokens": 20, "ttft": 21.927, "max_gap": 0.104, "seconds": 23.823, "result": "ok", "stream": true}
+{"n": 445, "sent": 74.169, "status": 200, "tokens": 20, "ttft": 21.912, "max_gap": 0.105, "seconds": 23.812, "result": "ok", "stream": true}
+{"n": 446, "sent": 74.339, "status": 200, "tokens": 20, "ttft": 21.926, "max_gap": 0.104, "seconds": 23.825, "result": "ok", "stream": true}
+{"n": 447, "sent": 74.503, "status": 200, "tokens": 20, "ttft": 23.252, "max_gap": 0.103, "seconds": 25.155, "result": "ok", "stream": true}
+{"n": 448, "sent": 74.672, "status": 200, "tokens": 20, "ttft": 23.258, "max_gap": 0.105, "seconds": 25.158, "result": "ok", "stream": true}
+{"n": 449, "sent": 74.838, "status": 200, "tokens": 20, "ttft": 23.248, "max_gap": 0.104, "seconds": 25.145, "result": "ok", "stream": true}
+{"n": 450, "sent": 75.001, "status": 200, "tokens": 20, "ttft": 27.892, "max_gap": 0.104, "seconds": 29.793, "result": "ok", "stream": true}
+{"n": 451, "sent": 75.172, "status": 200, "tokens": 20, "ttft": 29.583, "max_gap": 0.103, "seconds": 31.483, "result": "ok", "stream": true}
+{"n": 452, "sent": 75.334, "status": 200, "tokens": 20, "ttft": 29.451, "max_gap": 0.104, "seconds": 31.351, "result": "ok", "stream": true}
+{"n": 453, "sent": 75.504, "status": 200, "tokens": 20, "ttft": 29.386, "max_gap": 0.105, "seconds": 31.288, "result": "ok", "stream": true}
+{"n": 454, "sent": 75.672, "status": 200, "tokens": 20, "ttft": 29.227, "max_gap": 0.104, "seconds": 31.128, "result": "ok", "stream": true}
+{"n": 455, "sent": 75.836, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 456, "sent": 76.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.01, "result": "failed", "stream": true}
+{"n": 457, "sent": 76.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 458, "sent": 76.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 459, "sent": 76.504, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 460, "sent": 76.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.015, "result": "failed", "stream": true}
+{"n": 461, "sent": 76.838, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 462, "sent": 77.005, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 463, "sent": 77.172, "status": 200, "tokens": 20, "ttft": 21.093, "max_gap": 0.104, "seconds": 22.997, "result": "ok", "stream": true}
+{"n": 464, "sent": 77.339, "status": 200, "tokens": 20, "ttft": 22.422, "max_gap": 0.102, "seconds": 24.324, "result": "ok", "stream": true}
+{"n": 465, "sent": 77.505, "status": 200, "tokens": 20, "ttft": 22.43, "max_gap": 0.104, "seconds": 24.329, "result": "ok", "stream": true}
+{"n": 466, "sent": 77.672, "status": 200, "tokens": 20, "ttft": 22.413, "max_gap": 0.104, "seconds": 24.315, "result": "ok", "stream": true}
+{"n": 467, "sent": 77.838, "status": 200, "tokens": 20, "ttft": 22.436, "max_gap": 0.107, "seconds": 24.336, "result": "ok", "stream": true}
+{"n": 468, "sent": 78.003, "status": 200, "tokens": 20, "ttft": 23.764, "max_gap": 0.104, "seconds": 25.663, "result": "ok", "stream": true}
+{"n": 469, "sent": 78.169, "status": 200, "tokens": 20, "ttft": 23.769, "max_gap": 0.102, "seconds": 25.669, "result": "ok", "stream": true}
+{"n": 470, "sent": 78.339, "status": 200, "tokens": 20, "ttft": 28.827, "max_gap": 0.103, "seconds": 30.727, "result": "ok", "stream": true}
+{"n": 471, "sent": 78.503, "status": 200, "tokens": 20, "ttft": 28.695, "max_gap": 0.105, "seconds": 30.595, "result": "ok", "stream": true}
+{"n": 472, "sent": 78.672, "status": 200, "tokens": 20, "ttft": 28.636, "max_gap": 0.107, "seconds": 30.536, "result": "ok", "stream": true}
+{"n": 473, "sent": 78.838, "status": 200, "tokens": 20, "ttft": 28.475, "max_gap": 0.103, "seconds": 30.376, "result": "ok", "stream": true}
+{"n": 474, "sent": 79.005, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 475, "sent": 79.173, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 476, "sent": 79.339, "status": 200, "tokens": 20, "ttft": 29.97, "max_gap": 0.104, "seconds": 31.877, "result": "ok", "stream": true}
+{"n": 477, "sent": 79.504, "status": 200, "tokens": 20, "ttft": 29.814, "max_gap": 0.104, "seconds": 31.715, "result": "ok", "stream": true}
+{"n": 478, "sent": 79.669, "status": 200, "tokens": 20, "ttft": 29.703, "max_gap": 0.107, "seconds": 31.605, "result": "ok", "stream": true}
+{"n": 479, "sent": 79.836, "status": 200, "tokens": 20, "ttft": 29.573, "max_gap": 0.103, "seconds": 31.472, "result": "ok", "stream": true}
+{"n": 480, "sent": 80.005, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.011, "result": "failed", "stream": true}
+{"n": 481, "sent": 80.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 482, "sent": 80.336, "status": 200, "tokens": 20, "ttft": 21.754, "max_gap": 0.104, "seconds": 23.655, "result": "ok", "stream": true}
+{"n": 483, "sent": 80.502, "status": 200, "tokens": 20, "ttft": 21.776, "max_gap": 0.104, "seconds": 23.672, "result": "ok", "stream": true}
+{"n": 484, "sent": 80.667, "status": 200, "tokens": 20, "ttft": 23.104, "max_gap": 0.103, "seconds": 25.005, "result": "ok", "stream": true}
+{"n": 485, "sent": 80.836, "status": 200, "tokens": 20, "ttft": 23.104, "max_gap": 0.104, "seconds": 25.007, "result": "ok", "stream": true}
+{"n": 486, "sent": 81.002, "status": 200, "tokens": 20, "ttft": 23.093, "max_gap": 0.104, "seconds": 24.994, "result": "ok", "stream": true}
+{"n": 487, "sent": 81.171, "status": 200, "tokens": 20, "ttft": 23.104, "max_gap": 0.105, "seconds": 25.008, "result": "ok", "stream": true}
+{"n": 488, "sent": 81.339, "status": 200, "tokens": 20, "ttft": 24.437, "max_gap": 0.103, "seconds": 26.335, "result": "ok", "stream": true}
+{"n": 489, "sent": 81.503, "status": 200, "tokens": 20, "ttft": 24.445, "max_gap": 0.104, "seconds": 26.343, "result": "ok", "stream": true}
+{"n": 490, "sent": 81.672, "status": 200, "tokens": 20, "ttft": 29.705, "max_gap": 0.105, "seconds": 31.605, "result": "ok", "stream": true}
+{"n": 491, "sent": 81.839, "status": 200, "tokens": 20, "ttft": 29.574, "max_gap": 0.105, "seconds": 31.474, "result": "ok", "stream": true}
+{"n": 492, "sent": 82.005, "status": 200, "tokens": 20, "ttft": 29.514, "max_gap": 0.103, "seconds": 31.413, "result": "ok", "stream": true}
+{"n": 493, "sent": 82.172, "status": 200, "tokens": 20, "ttft": 29.354, "max_gap": 0.104, "seconds": 31.255, "result": "ok", "stream": true}
+{"n": 494, "sent": 82.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 495, "sent": 82.504, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 496, "sent": 82.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 497, "sent": 82.838, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 498, "sent": 83.006, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 499, "sent": 83.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 500, "sent": 83.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 501, "sent": 83.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 502, "sent": 83.67, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 503, "sent": 83.835, "status": 200, "tokens": 20, "ttft": 29.99, "max_gap": 0.103, "seconds": 31.886, "result": "ok", "stream": true}
+{"n": 504, "sent": 84.002, "status": 200, "tokens": 20, "ttft": 29.93, "max_gap": 0.103, "seconds": 31.83, "result": "ok", "stream": true}
+{"n": 505, "sent": 84.172, "status": 200, "tokens": 20, "ttft": 21.928, "max_gap": 0.104, "seconds": 23.828, "result": "ok", "stream": true}
+{"n": 506, "sent": 84.334, "status": 200, "tokens": 20, "ttft": 21.95, "max_gap": 0.104, "seconds": 23.846, "result": "ok", "stream": true}
+{"n": 507, "sent": 84.501, "status": 200, "tokens": 20, "ttft": 23.275, "max_gap": 0.103, "seconds": 25.178, "result": "ok", "stream": true}
+{"n": 508, "sent": 84.672, "status": 200, "tokens": 20, "ttft": 23.277, "max_gap": 0.105, "seconds": 25.179, "result": "ok", "stream": true}
+{"n": 509, "sent": 84.839, "status": 200, "tokens": 20, "ttft": 23.267, "max_gap": 0.105, "seconds": 25.167, "result": "ok", "stream": true}
+{"n": 510, "sent": 85.002, "status": 200, "tokens": 20, "ttft": 28.94, "max_gap": 0.104, "seconds": 30.84, "result": "ok", "stream": true}
+{"n": 511, "sent": 85.169, "status": 200, "tokens": 20, "ttft": 28.821, "max_gap": 0.104, "seconds": 30.721, "result": "ok", "stream": true}
+{"n": 512, "sent": 85.337, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 513, "sent": 85.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 514, "sent": 85.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 515, "sent": 85.839, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 516, "sent": 86.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 517, "sent": 86.172, "status": 200, "tokens": 20, "ttft": 29.963, "max_gap": 0.103, "seconds": 31.865, "result": "ok", "stream": true}
+{"n": 518, "sent": 86.338, "status": 200, "tokens": 20, "ttft": 21.944, "max_gap": 0.104, "seconds": 23.847, "result": "ok", "stream": true}
+{"n": 519, "sent": 86.505, "status": 200, "tokens": 20, "ttft": 23.274, "max_gap": 0.104, "seconds": 25.177, "result": "ok", "stream": true}
+{"n": 520, "sent": 86.672, "status": 200, "tokens": 20, "ttft": 29.48, "max_gap": 0.103, "seconds": 31.377, "result": "ok", "stream": true}
+{"n": 521, "sent": 86.839, "status": 200, "tokens": 20, "ttft": 29.355, "max_gap": 0.104, "seconds": 31.259, "result": "ok", "stream": true}
+{"n": 522, "sent": 87.002, "status": 200, "tokens": 20, "ttft": 29.233, "max_gap": 0.104, "seconds": 31.129, "result": "ok", "stream": true}
+{"n": 523, "sent": 87.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 524, "sent": 87.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 525, "sent": 87.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 526, "sent": 87.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 527, "sent": 87.835, "status": 200, "tokens": 20, "ttft": 22.12, "max_gap": 0.104, "seconds": 24.017, "result": "ok", "stream": true}
+{"n": 528, "sent": 88.005, "status": 200, "tokens": 20, "ttft": 22.103, "max_gap": 0.105, "seconds": 24.006, "result": "ok", "stream": true}
+{"n": 529, "sent": 88.17, "status": 200, "tokens": 20, "ttft": 22.119, "max_gap": 0.107, "seconds": 24.019, "result": "ok", "stream": true}
+{"n": 530, "sent": 88.335, "status": 200, "tokens": 20, "ttft": 23.452, "max_gap": 0.105, "seconds": 25.353, "result": "ok", "stream": true}
+{"n": 531, "sent": 88.501, "status": 200, "tokens": 20, "ttft": 23.455, "max_gap": 0.104, "seconds": 25.356, "result": "ok", "stream": true}
+{"n": 532, "sent": 88.672, "status": 200, "tokens": 20, "ttft": 23.443, "max_gap": 0.103, "seconds": 25.343, "result": "ok", "stream": true}
+{"n": 533, "sent": 88.838, "status": 200, "tokens": 20, "ttft": 23.456, "max_gap": 0.105, "seconds": 25.352, "result": "ok", "stream": true}
+{"n": 534, "sent": 89.005, "status": 200, "tokens": 20, "ttft": 24.787, "max_gap": 0.102, "seconds": 26.686, "result": "ok", "stream": true}
+{"n": 535, "sent": 89.17, "status": 200, "tokens": 20, "ttft": 24.794, "max_gap": 0.105, "seconds": 26.691, "result": "ok", "stream": true}
+{"n": 536, "sent": 89.336, "status": 200, "tokens": 20, "ttft": 24.784, "max_gap": 0.104, "seconds": 26.683, "result": "ok", "stream": true}
+{"n": 537, "sent": 89.504, "status": 200, "tokens": 20, "ttft": 24.789, "max_gap": 0.102, "seconds": 26.687, "result": "ok", "stream": true}
+{"n": 538, "sent": 89.667, "status": 200, "tokens": 20, "ttft": 26.126, "max_gap": 0.104, "seconds": 28.028, "result": "ok", "stream": true}
+{"n": 539, "sent": 89.839, "status": 200, "tokens": 20, "ttft": 26.127, "max_gap": 0.103, "seconds": 28.027, "result": "ok", "stream": true}
+{"n": 540, "sent": 90.005, "status": 200, "tokens": 20, "ttft": 28.341, "max_gap": 0.104, "seconds": 30.24, "result": "ok", "stream": true}
+{"n": 541, "sent": 90.171, "status": 200, "tokens": 20, "ttft": 28.187, "max_gap": 0.103, "seconds": 30.084, "result": "ok", "stream": true}
+{"n": 542, "sent": 90.335, "status": 200, "tokens": 20, "ttft": 28.064, "max_gap": 0.104, "seconds": 29.968, "result": "ok", "stream": true}
+{"n": 543, "sent": 90.504, "status": 200, "tokens": 20, "ttft": 27.935, "max_gap": 0.109, "seconds": 29.834, "result": "ok", "stream": true}
+{"n": 544, "sent": 90.669, "status": 200, "tokens": 20, "ttft": 29.681, "max_gap": 0.103, "seconds": 31.58, "result": "ok", "stream": true}
+{"n": 545, "sent": 90.835, "status": 200, "tokens": 20, "ttft": 29.525, "max_gap": 0.104, "seconds": 31.422, "result": "ok", "stream": true}
+{"n": 546, "sent": 91.005, "status": 200, "tokens": 20, "ttft": 29.404, "max_gap": 0.103, "seconds": 31.304, "result": "ok", "stream": true}
+{"n": 547, "sent": 91.168, "status": 200, "tokens": 20, "ttft": 29.275, "max_gap": 0.104, "seconds": 31.176, "result": "ok", "stream": true}
+{"n": 548, "sent": 91.334, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 549, "sent": 91.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 550, "sent": 91.671, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 551, "sent": 91.836, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 552, "sent": 92.005, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.01, "result": "failed", "stream": true}
+{"n": 553, "sent": 92.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 554, "sent": 92.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 555, "sent": 92.501, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 556, "sent": 92.671, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 557, "sent": 92.838, "status": 200, "tokens": 20, "ttft": 29.933, "max_gap": 0.102, "seconds": 31.832, "result": "ok", "stream": true}
+{"n": 558, "sent": 93.001, "status": 200, "tokens": 20, "ttft": 29.82, "max_gap": 0.103, "seconds": 31.719, "result": "ok", "stream": true}
+{"n": 559, "sent": 93.172, "status": 200, "tokens": 20, "ttft": 22.952, "max_gap": 0.105, "seconds": 24.852, "result": "ok", "stream": true}
+{"n": 560, "sent": 93.338, "status": 200, "tokens": 20, "ttft": 29.519, "max_gap": 0.104, "seconds": 31.419, "result": "ok", "stream": true}
+{"n": 561, "sent": 93.504, "status": 200, "tokens": 20, "ttft": 29.464, "max_gap": 0.103, "seconds": 31.362, "result": "ok", "stream": true}
+{"n": 562, "sent": 93.669, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 563, "sent": 93.834, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 564, "sent": 94.001, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 565, "sent": 94.17, "status": 200, "tokens": 20, "ttft": 22.123, "max_gap": 0.104, "seconds": 24.024, "result": "ok", "stream": true}
+{"n": 566, "sent": 94.337, "status": 200, "tokens": 20, "ttft": 23.46, "max_gap": 0.103, "seconds": 25.359, "result": "ok", "stream": true}
+{"n": 567, "sent": 94.503, "status": 200, "tokens": 20, "ttft": 23.463, "max_gap": 0.105, "seconds": 25.364, "result": "ok", "stream": true}
+{"n": 568, "sent": 94.672, "status": 200, "tokens": 20, "ttft": 23.454, "max_gap": 0.104, "seconds": 25.357, "result": "ok", "stream": true}
+{"n": 569, "sent": 94.837, "status": 200, "tokens": 20, "ttft": 23.462, "max_gap": 0.105, "seconds": 25.362, "result": "ok", "stream": true}
+{"n": 570, "sent": 95.005, "status": 200, "tokens": 20, "ttft": 29.965, "max_gap": 0.102, "seconds": 31.864, "result": "ok", "stream": true}
+{"n": 571, "sent": 95.169, "status": 200, "tokens": 20, "ttft": 29.805, "max_gap": 0.105, "seconds": 31.707, "result": "ok", "stream": true}
+{"n": 572, "sent": 95.338, "status": 200, "tokens": 20, "ttft": 29.687, "max_gap": 0.104, "seconds": 31.591, "result": "ok", "stream": true}
+{"n": 573, "sent": 95.501, "status": 200, "tokens": 20, "ttft": 29.565, "max_gap": 0.104, "seconds": 31.466, "result": "ok", "stream": true}
+{"n": 574, "sent": 95.669, "status": 200, "tokens": 20, "ttft": 24.133, "max_gap": 0.104, "seconds": 26.032, "result": "ok", "stream": true}
+{"n": 575, "sent": 95.839, "status": 200, "tokens": 20, "ttft": 24.133, "max_gap": 0.103, "seconds": 26.031, "result": "ok", "stream": true}
+{"n": 576, "sent": 96.002, "status": 200, "tokens": 20, "ttft": 24.132, "max_gap": 0.104, "seconds": 26.03, "result": "ok", "stream": true}
+{"n": 577, "sent": 96.17, "status": 200, "tokens": 20, "ttft": 24.13, "max_gap": 0.104, "seconds": 26.034, "result": "ok", "stream": true}
+{"n": 578, "sent": 96.339, "status": 200, "tokens": 20, "ttft": 25.462, "max_gap": 0.104, "seconds": 27.367, "result": "ok", "stream": true}
+{"n": 579, "sent": 96.501, "status": 200, "tokens": 20, "ttft": 25.47, "max_gap": 0.104, "seconds": 27.374, "result": "ok", "stream": true}
+{"n": 580, "sent": 96.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 581, "sent": 96.837, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 582, "sent": 97.001, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 583, "sent": 97.169, "status": 200, "tokens": 20, "ttft": 29.903, "max_gap": 0.104, "seconds": 31.801, "result": "ok", "stream": true}
+{"n": 584, "sent": 97.335, "status": 200, "tokens": 20, "ttft": 29.843, "max_gap": 0.104, "seconds": 31.742, "result": "ok", "stream": true}
+{"n": 585, "sent": 97.501, "status": 200, "tokens": 20, "ttft": 29.684, "max_gap": 0.103, "seconds": 31.586, "result": "ok", "stream": true}
+{"n": 586, "sent": 97.671, "status": 200, "tokens": 20, "ttft": 29.568, "max_gap": 0.103, "seconds": 31.466, "result": "ok", "stream": true}
+{"n": 587, "sent": 97.834, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 588, "sent": 98.001, "status": 200, "tokens": 20, "ttft": 24.137, "max_gap": 0.104, "seconds": 26.037, "result": "ok", "stream": true}
+{"n": 589, "sent": 98.172, "status": 200, "tokens": 20, "ttft": 24.135, "max_gap": 0.103, "seconds": 26.036, "result": "ok", "stream": true}
+{"n": 590, "sent": 98.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 591, "sent": 98.504, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 592, "sent": 98.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 593, "sent": 98.839, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 594, "sent": 99.004, "status": 200, "tokens": 20, "ttft": 24.806, "max_gap": 0.104, "seconds": 26.706, "result": "ok", "stream": true}
+{"n": 595, "sent": 99.169, "status": 200, "tokens": 20, "ttft": 24.808, "max_gap": 0.104, "seconds": 26.707, "result": "ok", "stream": true}
+{"n": 596, "sent": 99.339, "status": 200, "tokens": 20, "ttft": 24.801, "max_gap": 0.104, "seconds": 26.702, "result": "ok", "stream": true}
+{"n": 597, "sent": 99.505, "status": 200, "tokens": 20, "ttft": 24.809, "max_gap": 0.103, "seconds": 26.706, "result": "ok", "stream": true}
+{"n": 598, "sent": 99.672, "status": 200, "tokens": 20, "ttft": 26.141, "max_gap": 0.105, "seconds": 28.044, "result": "ok", "stream": true}
+{"n": 599, "sent": 99.839, "status": 200, "tokens": 20, "ttft": 26.139, "max_gap": 0.103, "seconds": 28.041, "result": "ok", "stream": true}
+{"n": 600, "sent": 100.005, "status": 200, "tokens": 20, "ttft": 29.381, "max_gap": 0.104, "seconds": 31.282, "result": "ok", "stream": true}
+{"n": 601, "sent": 100.169, "status": 200, "tokens": 20, "ttft": 29.226, "max_gap": 0.103, "seconds": 31.125, "result": "ok", "stream": true}
+{"n": 602, "sent": 100.339, "status": 200, "tokens": 20, "ttft": 29.105, "max_gap": 0.103, "seconds": 31.006, "result": "ok", "stream": true}
+{"n": 603, "sent": 100.503, "status": 200, "tokens": 20, "ttft": 28.978, "max_gap": 0.104, "seconds": 30.879, "result": "ok", "stream": true}
+{"n": 604, "sent": 100.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 605, "sent": 100.837, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 606, "sent": 101.005, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 607, "sent": 101.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 608, "sent": 101.337, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 609, "sent": 101.503, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 610, "sent": 101.672, "status": 200, "tokens": 20, "ttft": 29.98, "max_gap": 0.104, "seconds": 31.881, "result": "ok", "stream": true}
+{"n": 611, "sent": 101.839, "status": 200, "tokens": 20, "ttft": 29.853, "max_gap": 0.103, "seconds": 31.753, "result": "ok", "stream": true}
+{"n": 612, "sent": 102.004, "status": 200, "tokens": 20, "ttft": 24.142, "max_gap": 0.103, "seconds": 26.039, "result": "ok", "stream": true}
+{"n": 613, "sent": 102.17, "status": 200, "tokens": 20, "ttft": 24.145, "max_gap": 0.105, "seconds": 26.043, "result": "ok", "stream": true}
+{"n": 614, "sent": 102.338, "status": 200, "tokens": 20, "ttft": 25.481, "max_gap": 0.102, "seconds": 27.384, "result": "ok", "stream": true}
+{"n": 615, "sent": 102.503, "status": 200, "tokens": 20, "ttft": 25.483, "max_gap": 0.104, "seconds": 27.383, "result": "ok", "stream": true}
+{"n": 616, "sent": 102.669, "status": 200, "tokens": 20, "ttft": 25.478, "max_gap": 0.104, "seconds": 27.374, "result": "ok", "stream": true}
+{"n": 617, "sent": 102.835, "status": 200, "tokens": 20, "ttft": 25.483, "max_gap": 0.103, "seconds": 27.38, "result": "ok", "stream": true}
+{"n": 618, "sent": 103.001, "status": 200, "tokens": 20, "ttft": 26.824, "max_gap": 0.104, "seconds": 28.723, "result": "ok", "stream": true}
+{"n": 619, "sent": 103.171, "status": 200, "tokens": 20, "ttft": 26.821, "max_gap": 0.105, "seconds": 28.719, "result": "ok", "stream": true}
+{"n": 620, "sent": 103.339, "status": 200, "tokens": 20, "ttft": 28.458, "max_gap": 0.104, "seconds": 30.361, "result": "ok", "stream": true}
+{"n": 621, "sent": 103.502, "status": 200, "tokens": 20, "ttft": 28.305, "max_gap": 0.104, "seconds": 30.206, "result": "ok", "stream": true}
+{"n": 622, "sent": 103.669, "status": 200, "tokens": 20, "ttft": 29.987, "max_gap": 0.103, "seconds": 31.887, "result": "ok", "stream": true}
+{"n": 623, "sent": 103.839, "status": 200, "tokens": 20, "ttft": 29.857, "max_gap": 0.105, "seconds": 31.758, "result": "ok", "stream": true}
+{"n": 624, "sent": 104.002, "status": 200, "tokens": 20, "ttft": 29.803, "max_gap": 0.105, "seconds": 31.702, "result": "ok", "stream": true}
+{"n": 625, "sent": 104.172, "status": 200, "tokens": 20, "ttft": 29.641, "max_gap": 0.103, "seconds": 31.54, "result": "ok", "stream": true}
+{"n": 626, "sent": 104.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 627, "sent": 104.501, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 628, "sent": 104.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 629, "sent": 104.837, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 630, "sent": 105.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 631, "sent": 105.17, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 632, "sent": 105.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 633, "sent": 105.503, "status": 200, "tokens": 20, "ttft": 24.644, "max_gap": 0.104, "seconds": 26.544, "result": "ok", "stream": true}
+{"n": 634, "sent": 105.672, "status": 200, "tokens": 20, "ttft": 24.644, "max_gap": 0.104, "seconds": 26.544, "result": "ok", "stream": true}
+{"n": 635, "sent": 105.839, "status": 200, "tokens": 20, "ttft": 25.989, "max_gap": 0.104, "seconds": 27.889, "result": "ok", "stream": true}
+{"n": 636, "sent": 106.005, "status": 200, "tokens": 20, "ttft": 25.989, "max_gap": 0.105, "seconds": 27.889, "result": "ok", "stream": true}
+{"n": 637, "sent": 106.169, "status": 200, "tokens": 20, "ttft": 25.984, "max_gap": 0.102, "seconds": 27.881, "result": "ok", "stream": true}
+{"n": 638, "sent": 106.335, "status": 200, "tokens": 20, "ttft": 25.986, "max_gap": 0.105, "seconds": 27.882, "result": "ok", "stream": true}
+{"n": 639, "sent": 106.501, "status": 200, "tokens": 20, "ttft": 27.331, "max_gap": 0.105, "seconds": 29.231, "result": "ok", "stream": true}
+{"n": 640, "sent": 106.669, "status": 200, "tokens": 20, "ttft": 29.353, "max_gap": 0.104, "seconds": 31.248, "result": "ok", "stream": true}
+{"n": 641, "sent": 106.838, "status": 200, "tokens": 20, "ttft": 29.234, "max_gap": 0.103, "seconds": 31.133, "result": "ok", "stream": true}
+{"n": 642, "sent": 107.002, "status": 200, "tokens": 20, "ttft": 29.104, "max_gap": 0.105, "seconds": 31.007, "result": "ok", "stream": true}
+{"n": 643, "sent": 107.172, "status": 200, "tokens": 20, "ttft": 29.048, "max_gap": 0.105, "seconds": 30.948, "result": "ok", "stream": true}
+{"n": 644, "sent": 107.338, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 645, "sent": 107.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 646, "sent": 107.669, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 647, "sent": 107.836, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 648, "sent": 108.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.01, "result": "failed", "stream": true}
+{"n": 649, "sent": 108.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 650, "sent": 108.339, "status": 200, "tokens": 20, "ttft": 29.972, "max_gap": 0.105, "seconds": 31.876, "result": "ok", "stream": true}
+{"n": 651, "sent": 108.504, "status": 200, "tokens": 20, "ttft": 25.496, "max_gap": 0.104, "seconds": 27.391, "result": "ok", "stream": true}
+{"n": 652, "sent": 108.671, "status": 200, "tokens": 20, "ttft": 25.484, "max_gap": 0.103, "seconds": 27.382, "result": "ok", "stream": true}
+{"n": 653, "sent": 108.835, "status": 200, "tokens": 20, "ttft": 25.487, "max_gap": 0.103, "seconds": 27.385, "result": "ok", "stream": true}
+{"n": 654, "sent": 109.001, "status": 200, "tokens": 20, "ttft": 26.836, "max_gap": 0.104, "seconds": 28.734, "result": "ok", "stream": true}
+{"n": 655, "sent": 109.172, "status": 200, "tokens": 20, "ttft": 26.827, "max_gap": 0.104, "seconds": 28.728, "result": "ok", "stream": true}
+{"n": 656, "sent": 109.339, "status": 200, "tokens": 20, "ttft": 26.819, "max_gap": 0.102, "seconds": 28.72, "result": "ok", "stream": true}
+{"n": 657, "sent": 109.505, "status": 200, "tokens": 20, "ttft": 26.818, "max_gap": 0.104, "seconds": 28.717, "result": "ok", "stream": true}
+{"n": 658, "sent": 109.671, "status": 200, "tokens": 20, "ttft": 28.167, "max_gap": 0.104, "seconds": 30.066, "result": "ok", "stream": true}
+{"n": 659, "sent": 109.839, "status": 200, "tokens": 20, "ttft": 28.162, "max_gap": 0.103, "seconds": 30.065, "result": "ok", "stream": true}
+{"n": 660, "sent": 110.005, "status": 200, "tokens": 20, "ttft": 28.424, "max_gap": 0.104, "seconds": 30.321, "result": "ok", "stream": true}
+{"n": 661, "sent": 110.172, "status": 200, "tokens": 20, "ttft": 28.256, "max_gap": 0.102, "seconds": 30.154, "result": "ok", "stream": true}
+{"n": 662, "sent": 110.339, "status": 200, "tokens": 20, "ttft": 28.146, "max_gap": 0.103, "seconds": 30.048, "result": "ok", "stream": true}
+{"n": 663, "sent": 110.505, "status": 200, "tokens": 20, "ttft": 29.813, "max_gap": 0.103, "seconds": 31.715, "result": "ok", "stream": true}
+{"n": 664, "sent": 110.669, "status": 200, "tokens": 20, "ttft": 29.759, "max_gap": 0.103, "seconds": 31.66, "result": "ok", "stream": true}
+{"n": 665, "sent": 110.835, "status": 200, "tokens": 20, "ttft": 29.595, "max_gap": 0.103, "seconds": 31.494, "result": "ok", "stream": true}
+{"n": 666, "sent": 111.002, "status": 200, "tokens": 20, "ttft": 29.488, "max_gap": 0.102, "seconds": 31.387, "result": "ok", "stream": true}
+{"n": 667, "sent": 111.167, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 668, "sent": 111.337, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 669, "sent": 111.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 670, "sent": 111.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 671, "sent": 111.835, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 672, "sent": 112.003, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 673, "sent": 112.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 674, "sent": 112.338, "status": 200, "tokens": 20, "ttft": 25.826, "max_gap": 0.102, "seconds": 27.726, "result": "ok", "stream": true}
+{"n": 675, "sent": 112.502, "status": 200, "tokens": 20, "ttft": 25.824, "max_gap": 0.105, "seconds": 27.725, "result": "ok", "stream": true}
+{"n": 676, "sent": 112.672, "status": 200, "tokens": 20, "ttft": 27.167, "max_gap": 0.103, "seconds": 29.07, "result": "ok", "stream": true}
+{"n": 677, "sent": 112.839, "status": 200, "tokens": 20, "ttft": 27.168, "max_gap": 0.104, "seconds": 29.069, "result": "ok", "stream": true}
+{"n": 678, "sent": 113.002, "status": 200, "tokens": 20, "ttft": 27.164, "max_gap": 0.104, "seconds": 29.066, "result": "ok", "stream": true}
+{"n": 679, "sent": 113.17, "status": 200, "tokens": 20, "ttft": 27.16, "max_gap": 0.105, "seconds": 29.063, "result": "ok", "stream": true}
+{"n": 680, "sent": 113.339, "status": 200, "tokens": 20, "ttft": 29.361, "max_gap": 0.105, "seconds": 31.261, "result": "ok", "stream": true}
+{"n": 681, "sent": 113.502, "status": 200, "tokens": 20, "ttft": 29.233, "max_gap": 0.104, "seconds": 31.133, "result": "ok", "stream": true}
+{"n": 682, "sent": 113.671, "status": 200, "tokens": 20, "ttft": 29.172, "max_gap": 0.103, "seconds": 31.069, "result": "ok", "stream": true}
+{"n": 683, "sent": 113.835, "status": 200, "tokens": 20, "ttft": 29.004, "max_gap": 0.104, "seconds": 30.908, "result": "ok", "stream": true}
+{"n": 684, "sent": 114.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.006, "result": "failed", "stream": true}
+{"n": 685, "sent": 114.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 686, "sent": 114.336, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 687, "sent": 114.505, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 688, "sent": 114.672, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 689, "sent": 114.838, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 690, "sent": 115.004, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 691, "sent": 115.172, "status": 200, "tokens": 20, "ttft": 29.883, "max_gap": 0.103, "seconds": 31.78, "result": "ok", "stream": true}
+{"n": 692, "sent": 115.338, "status": 200, "tokens": 20, "ttft": 29.773, "max_gap": 0.103, "seconds": 31.676, "result": "ok", "stream": true}
+{"n": 693, "sent": 115.502, "status": 200, "tokens": 20, "ttft": 29.642, "max_gap": 0.103, "seconds": 31.544, "result": "ok", "stream": true}
+{"n": 694, "sent": 115.672, "status": 200, "tokens": 20, "ttft": 29.581, "max_gap": 0.104, "seconds": 31.48, "result": "ok", "stream": true}
+{"n": 695, "sent": 115.836, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 696, "sent": 116.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 697, "sent": 116.171, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 698, "sent": 116.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 699, "sent": 116.502, "status": 200, "tokens": 20, "ttft": 25.345, "max_gap": 0.103, "seconds": 27.242, "result": "ok", "stream": true}
+{"n": 700, "sent": 116.668, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 701, "sent": 116.835, "status": 200, "tokens": 20, "ttft": 25.176, "max_gap": 0.104, "seconds": 27.076, "result": "ok", "stream": true}
+{"n": 702, "sent": 117.003, "status": 200, "tokens": 20, "ttft": 25.17, "max_gap": 0.104, "seconds": 27.07, "result": "ok", "stream": true}
+{"n": 703, "sent": 117.172, "status": 200, "tokens": 20, "ttft": 25.163, "max_gap": 0.103, "seconds": 27.062, "result": "ok", "stream": true}
+{"n": 704, "sent": 117.335, "status": 200, "tokens": 20, "ttft": 26.511, "max_gap": 0.106, "seconds": 28.413, "result": "ok", "stream": true}
+{"n": 705, "sent": 117.504, "status": 200, "tokens": 20, "ttft": 26.512, "max_gap": 0.105, "seconds": 28.411, "result": "ok", "stream": true}
+{"n": 706, "sent": 117.672, "status": 200, "tokens": 20, "ttft": 26.506, "max_gap": 0.104, "seconds": 28.406, "result": "ok", "stream": true}
+{"n": 707, "sent": 117.838, "status": 200, "tokens": 20, "ttft": 26.498, "max_gap": 0.104, "seconds": 28.398, "result": "ok", "stream": true}
+{"n": 708, "sent": 118.003, "status": 200, "tokens": 20, "ttft": 27.85, "max_gap": 0.104, "seconds": 29.75, "result": "ok", "stream": true}
+{"n": 709, "sent": 118.169, "status": 200, "tokens": 20, "ttft": 27.851, "max_gap": 0.103, "seconds": 29.748, "result": "ok", "stream": true}
+{"n": 710, "sent": 118.336, "status": 200, "tokens": 20, "ttft": 28.987, "max_gap": 0.103, "seconds": 30.886, "result": "ok", "stream": true}
+{"n": 711, "sent": 118.502, "status": 200, "tokens": 20, "ttft": 28.851, "max_gap": 0.104, "seconds": 30.755, "result": "ok", "stream": true}
+{"n": 712, "sent": 118.672, "status": 200, "tokens": 20, "ttft": 28.787, "max_gap": 0.105, "seconds": 30.686, "result": "ok", "stream": true}
+{"n": 713, "sent": 118.836, "status": 200, "tokens": 20, "ttft": 28.63, "max_gap": 0.103, "seconds": 30.528, "result": "ok", "stream": true}
+{"n": 714, "sent": 119.002, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.007, "result": "failed", "stream": true}
+{"n": 715, "sent": 119.172, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.008, "result": "failed", "stream": true}
+{"n": 716, "sent": 119.339, "status": 200, "tokens": 0, "ttft": null, "max_gap": 0.0, "error": "timeout: timed out", "seconds": 30.009, "result": "failed", "stream": true}
+{"n": 717, "sent": 119.505, "status": 200, "tokens": 20, "ttft": 29.965, "max_gap": 0.103, "seconds": 31.865, "result": "ok", "stream": true}
+{"n": 718, "sent": 119.672, "status": 200, "tokens": 20, "ttft": 29.856, "max_gap": 0.103, "seconds": 31.756, "result": "ok", "stream": true}
+{"n": 719, "sent": 119.839, "status": 200, "tokens": 20, "ttft": 29.728, "max_gap": 0.104, "seconds": 31.627, "result": "ok", "stream": true}

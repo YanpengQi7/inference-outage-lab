@@ -1,0 +1,13 @@
+{"case": "lone-prefill", "args": "--worker-stall-timeout-secs 10", "sent": 12, "failed": 0, "hit": 0, "limit": 15, "per_replica": [0, 12], "owner": 1, "owner_share": 1.0, "prefix": {"prefix_hit": 11, "prefix_miss": 1}, "prefix_hit_share": 0.917, "status": {"200": 12}, "max_ttft": 13.044, "arrivals": [[], [0.0, 12.01, 24.01, 36.01, 48.01, 60.0, 72.01, 84.01, 96.0, 108.01, 120.01, 132.01]]}
+{"n": 0, "sent": 0.0, "status": 200, "tokens": 20, "ttft": 13.039, "max_gap": 0.038, "seconds": 13.708, "result": "ok", "stream": true}
+{"n": 1, "sent": 12.003, "status": 200, "tokens": 20, "ttft": 13.044, "max_gap": 0.039, "seconds": 13.704, "result": "ok", "stream": true}
+{"n": 2, "sent": 24.004, "status": 200, "tokens": 20, "ttft": 13.044, "max_gap": 0.038, "seconds": 13.709, "result": "ok", "stream": true}
+{"n": 3, "sent": 36.005, "status": 200, "tokens": 20, "ttft": 13.044, "max_gap": 0.04, "seconds": 13.707, "result": "ok", "stream": true}
+{"n": 4, "sent": 48.003, "status": 200, "tokens": 20, "ttft": 13.04, "max_gap": 0.039, "seconds": 13.707, "result": "ok", "stream": true}
+{"n": 5, "sent": 60.001, "status": 200, "tokens": 20, "ttft": 13.043, "max_gap": 0.039, "seconds": 13.703, "result": "ok", "stream": true}
+{"n": 6, "sent": 72.005, "status": 200, "tokens": 20, "ttft": 13.041, "max_gap": 0.04, "seconds": 13.707, "result": "ok", "stream": true}
+{"n": 7, "sent": 84.003, "status": 200, "tokens": 20, "ttft": 13.042, "max_gap": 0.037, "seconds": 13.708, "result": "ok", "stream": true}
+{"n": 8, "sent": 96.001, "status": 200, "tokens": 20, "ttft": 13.042, "max_gap": 0.039, "seconds": 13.706, "result": "ok", "stream": true}
+{"n": 9, "sent": 108.003, "status": 200, "tokens": 20, "ttft": 13.039, "max_gap": 0.04, "seconds": 13.708, "result": "ok", "stream": true}
+{"n": 10, "sent": 120.005, "status": 200, "tokens": 20, "ttft": 13.04, "max_gap": 0.039, "seconds": 13.709, "result": "ok", "stream": true}
+{"n": 11, "sent": 132.003, "status": 200, "tokens": 20, "ttft": 13.043, "max_gap": 0.042, "seconds": 13.704, "result": "ok", "stream": true}
