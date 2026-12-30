@@ -1,12 +1,78 @@
-# Gateway comparison: results from the Linux + GPU machine
+# Gateway comparison: results
 
 Two replicas, 4 requests per second, one replica broken for 240 seconds: about 960 requests during the fault. "a / b" is repeat 1 /
 repeat 2. "not ok" is failed or cut. "same" means the same 400 word system prompt in every request. "about 1 s late" is a first
 token after 0.9 to 1.5 s.
 
-Machine: Ubuntu 26.04 in WSL2, Ryzen 7 9800X3D, RTX 5080. Gateways: LiteLLM 1.114.2, vLLM Router 0.1.18.1, production-stack router
-0.1.14, SGLang Router 0.3.2. The files say `df5dc37-dirty`: they were made with the script changes that are in the same commit as
-this file, before they were committed.
+Machines: `engine-standin` and `kill-standin` are from a Mac (M5 Pro). Everything else is from Ubuntu 26.04 in WSL2, Ryzen 7 9800X3D,
+RTX 5080. Gateways: LiteLLM 1.114.2, vLLM Router 0.1.18.1, production-stack router
+0.1.14, SGLang Router 0.3.2. The Linux files say `df5dc37-dirty`: they were made with the script changes of commit 7b088ff, before they
+were committed. The Mac files also name a commit with `-dirty`: they were made while the scripts were still changing. The commits of
+the later LiteLLM runs lack only the two new config files and the options for them in compare.py.
+
+## engine-standin: only the engine frozen, stand-in servers
+
+These two parts count the requests sent during the fault.
+
+| gateway | setup | system prompt | not ok | ok, first token after more than 2 s | ok, about 1 s late |
+|---|---|---|---|---|---|
+| litellm | default | different | 406 / 458 | 56 / 50 | 2 / 2 |
+| litellm | default | same | 401 / 436 | 59 / 61 | 0 / 3 |
+| litellm | tuned | different | 4 / 9 | 185 / 168 | 0 / 0 |
+| litellm | tuned | same | 6 / 5 | 170 / 173 | 0 / 0 |
+| litellm | checks | different | 11 / 19 | 0 / 0 | 0 / 0 |
+| litellm | checks | same | 15 / 11 | 0 / 0 | 0 / 0 |
+| litellm | tuned-checks | different | 3 / 2 | 11 / 9 | 0 / 0 |
+| litellm | tuned-checks | same | 0 / 2 | 8 / 16 | 0 / 0 |
+| production-stack | default | different | 420 / 420 | 56 / 56 | 1 / 1 |
+| production-stack | default | same | 420 / 420 | 56 / 56 | 1 / 1 |
+| production-stack | tuned | different | 11 / 12 | 0 / 0 | 0 / 0 |
+| production-stack | tuned | same | 12 / 13 | 0 / 0 | 0 / 0 |
+| sglang-router | default | different | 19 / 19 | 3 / 3 | 0 / 0 |
+| sglang-router | default | same | 526 / 526 | 41 / 41 | 0 / 0 |
+| sglang-router | tuned | different | 1 / 1 | 0 / 0 | 0 / 0 |
+| sglang-router | tuned | same | 64 / 64 | 0 / 0 | 0 / 0 |
+| vllm-router | default | different | 19 / 20 | 3 / 3 | 0 / 0 |
+| vllm-router | default | same | 20 / 19 | 3 / 3 | 0 / 0 |
+| vllm-router | tuned | different | 2 / 1 | 0 / 0 | 0 / 0 |
+| vllm-router | tuned | same | 1 / 1 | 0 / 0 | 0 / 0 |
+
+`tuned` for LiteLLM is a 2 second limit for the first token with 2 retries (`gateway-timeout.yaml`). `checks` is its background health
+check with routing, every 5 seconds with a 5 second limit (`gateway-checks.yaml`). `tuned-checks` is both. I added the last two
+later: the other gateways had a check in their `tuned` setup, and LiteLLM did not.
+
+`tuned` for vLLM Router and SGLang Router is `/health_generate` every 5 seconds. For production-stack it is a test request every 5
+seconds, and up to 2 tries on another server.
+
+The stand-in answers 403 on `/render`, as vLLM does by default from 0.32 on, so vLLM Router does not use the prompt here.
+
+## kill-standin: one server killed, stand-in servers
+
+| gateway | setup | system prompt | not ok | ok, first token after more than 2 s | ok, about 1 s late |
+|---|---|---|---|---|---|
+| litellm | default | different | 11 / 8 | 0 / 0 | 0 / 0 |
+| litellm | default | same | 7 / 6 | 0 / 0 | 0 / 0 |
+| litellm | tuned | different | 7 / 9 | 0 / 0 | 0 / 0 |
+| litellm | tuned | same | 4 / 7 | 0 / 0 | 0 / 0 |
+| litellm | checks | different | 0 / 0 | 0 / 0 | 0 / 0 |
+| litellm | checks | same | 1 / 2 | 0 / 0 | 0 / 0 |
+| litellm | tuned-checks | different | 0 / 1 | 0 / 0 | 0 / 0 |
+| litellm | tuned-checks | same | 2 / 1 | 0 / 0 | 0 / 0 |
+| production-stack | default | different | 480 / 480 | 0 / 0 | 0 / 0 |
+| production-stack | default | same | 480 / 480 | 0 / 0 | 0 / 0 |
+| production-stack | tuned | different | 0 / 0 | 0 / 0 | 0 / 0 |
+| production-stack | tuned | same | 0 / 0 | 0 / 0 | 0 / 0 |
+| sglang-router | default | different | 1 / 1 | 0 / 0 | 0 / 0 |
+| sglang-router | default | same | 1 / 1 | 0 / 0 | 0 / 0 |
+| sglang-router | tuned | different | 1 / 1 | 0 / 0 | 0 / 0 |
+| sglang-router | tuned | same | 1 / 1 | 0 / 0 | 0 / 0 |
+| vllm-router | default | different | 2 / 2 | 0 / 0 | 0 / 0 |
+| vllm-router | default | same | 1 / 2 | 0 / 0 | 0 / 0 |
+| vllm-router | tuned | different | 1 / 1 | 0 / 0 | 0 / 0 |
+| vllm-router | tuned | same | 1 / 1 | 0 / 0 | 0 / 0 |
+
+production-stack had a fixed list of servers and no checks in its default setup. On Kubernetes it can use readiness probes, which I did
+not test.
 
 ## hang-standin: the whole server frozen, stand-in servers
 
