@@ -4,6 +4,8 @@ What do users see when one of your model servers breaks? And why is a server tha
 
 This lab puts two [vLLM](https://github.com/vllm-project/vllm) replicas behind a [LiteLLM](https://github.com/BerriAI/litellm) gateway or a Kubernetes Service, breaks one of them under load, and records what each client got. It is for people who run vLLM and have to choose health checks, gateway settings and alerts.
 
+**You can also use it on your own setup:** [test your gateway](#test-your-own-gateway) without a GPU, or copy the [Prometheus alert rules](slo/README.md) for a vLLM server that hangs.
+
 | What breaks (1 of 2 replicas) | In front of it | What clients saw | With one setting changed |
 | --- | --- | --- | --- |
 | The engine freezes, its API server still answers | Kubernetes, `/health` as the readiness probe | 58, 58 of 120 failed, all with status 200 | `/health_generate` as a fast readiness probe: 8, 3 failed |
@@ -21,6 +23,43 @@ uv run demo.py
 ```
 
 It repeats the three LiteLLM rows with the real gateway and real signals, and also [freezes only the engine](#only-the-engine-frozen-behind-the-gateway). Only the two model servers are replaced, by [a small script](standin.py). On my Mac 29 of 60 requests waited when a server froze, and 30 of 252 were answered with cooldown on, against 102 with it off. GitHub Actions runs it on every push. To use real vLLM servers, see [Run it](#run-it).
+
+## Test your own gateway
+
+`fault.py` works with any gateway that has an OpenAI-compatible API. It needs Python 3.10 or later and no packages.
+
+1. Give your gateway two servers for one model: `http://127.0.0.1:8101/v1` and `http://127.0.0.1:8102/v1`. For LiteLLM, [gateway.yaml](gateway.yaml) already does this.
+2. Run this. It starts two stand-in servers on those ports, waits for your gateway, and breaks one of them in three ways, for a minute each:
+
+   ```sh
+   python fault.py --gateway http://127.0.0.1:4000 --model m
+   ```
+
+3. Read the table. This one is from GitHub Actions, for LiteLLM 1.114.2 with default settings, one run:
+
+   | Fault | Requests | Failed or cut | Answered, first token after 2s or more | Hit | Last hit |
+   | --- | --- | --- | --- | --- | --- |
+   | server killed | 240 | 2 | 0 | 0.8% | after 7s |
+   | whole server frozen | 240 | 61 | 53 | 47.5% | until it ended |
+   | only the engine frozen | 240 | 61 | 58 | 49.6% | until it ended |
+
+"Until it ended" means that the gateway never stopped using the broken server. With [background health checks](gateway-checks.yaml) every 5 seconds, 12 of 240 requests were hit in the last case, and none later than 6 seconds after the freeze.
+
+- If the gateway wants a key, set `GATEWAY_KEY`. If it runs in a container, add `--host 0.0.0.0` and use the address of your machine.
+- If the gateway checks its servers only once a minute, use `--fault-seconds 240`.
+- `--max-hit 5` exits with 1 if a fault hits more than 5% of the requests. So you can run this in CI and notice when a new version or setting makes it worse.
+
+**With your own model servers**, in a test system, give the command that breaks one of them and the command that repairs it. `docker pause vllm-1` and `docker unpause vllm-1` freeze a whole server. This freezes only the engine of a pod:
+
+```sh
+python fault.py --gateway https://gateway.test --model my-model \
+  --break "kubectl exec vllm-0 -- sh -c 'kill -STOP \$(grep -l [E]ngineCore /proc/[0-9]*/cmdline | cut -d/ -f3)'" \
+  --fix   "kubectl exec vllm-0 -- sh -c 'kill -CONT \$(grep -l [E]ngineCore /proc/[0-9]*/cmdline | cut -d/ -f3)'"
+```
+
+The `--fix` command also runs if you stop the test early. GitHub Actions tests `fault.py` with LiteLLM, with the stand-ins and with own commands. I have not run it with real vLLM yet.
+
+Did you test a gateway that is not in this README? [Send me the table](https://github.com/YanpengQi7/inference-outage-lab/issues/new?template=gateway-result.yml), good or bad.
 
 ## The two main findings
 
@@ -194,11 +233,13 @@ The script is `slo/probes.py` and the answers are in `slo/recorded/probes.jsonl`
 
 While its engine was frozen, a vLLM server reported `/health` 200, no waiting requests and only 2xx responses. It looked idle. Common alerts on 5xx errors, slow first tokens and long queues stayed silent. The one on slow first tokens fired only after the fault was over.
 
-`slo/` has an SLO, alert rules that find this fault in about a minute, and ten recordings from a real server to test them with. The three alerts for a broken replica stayed quiet when the KV cache was full, when prompts were very long, and when traffic stopped. [slo/DESIGN.md](slo/DESIGN.md) explains the choices: which probes to use, when to restart, and what to do when the page arrives.
+[slo/](slo/README.md) has an SLO, alert rules that find this fault in about a minute, and ten recordings from a real server to test them with. The three alerts for a broken replica stayed quiet when the KV cache was full, when prompts were very long, and when traffic stopped. [slo/DESIGN.md](slo/DESIGN.md) explains the choices: which probes to use, when to restart, and what to do when the page arrives.
 
 ## What was known before
 
 vLLM users have reported this before. [vLLM issue #36960](https://github.com/vllm-project/vllm/issues/36960) (March 2026) describes a GPU fault in production: inference failed, `/health` still returned 200, and Kubernetes kept sending traffic to the broken pod. The issue was closed for inactivity. vLLM later added `/health_generate` in [PR #60505](https://github.com/vllm-project/vllm/pull/60505), and its [Kubernetes guide](https://github.com/vllm-project/vllm/blob/v0.35.0/docs/deployment/k8s.md#generation-readiness-probe) says that `/health` only checks that the server processes are alive.
+
+Two other projects from December 2026 measure nearby things. I read their results and did not run them. [router-faults](https://github.com/axm0/router-faults) breaks one of four vLLM servers behind vLLM Router and SMG, with a 7B model and one GPU per server. [vllm-fault-injection](https://github.com/oladri-renuka/vllm-fault-injection) breaks a single vLLM server on an H100 in 21 ways, with no gateway.
 
 This lab adds measurements: how many client requests fail, how fast each probe setting acts, and alert rules with recordings to test them on.
 

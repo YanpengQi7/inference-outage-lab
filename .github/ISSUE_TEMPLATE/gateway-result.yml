@@ -1,0 +1,30 @@
+name: Result for a gateway
+description: You ran fault.py on a gateway. Share what you got, good or bad.
+title: "Result: "
+body:
+  - type: input
+    id: gateway
+    attributes:
+      label: Gateway and version
+      placeholder: LiteLLM 1.114.2
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: The table that fault.py printed
+      description: Please paste all of it, with the line above it.
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Settings of the gateway
+      description: Health checks, timeouts, retries, routing. Remove keys and private addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: servers
+    attributes:
+      label: Servers and machine
+      description: Stand-ins or real servers? Which version, which machine?
