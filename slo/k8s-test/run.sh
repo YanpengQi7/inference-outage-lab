@@ -4,7 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
-kubectl create configmap slo --from-file=slo/prometheus-kubernetes.yml --from-file=slo/vllm.rules.yml --from-file=slo/blackbox.yml
+# The stand-in does not know the option timeout_s of vLLM, so leave it out here.
+kubectl create configmap slo --from-file=slo/vllm.rules.yml --from-file=slo/blackbox.yml \
+  --from-file=prometheus-kubernetes.yml=<(sed 's/?timeout_s=5//' slo/prometheus-kubernetes.yml)
 kubectl create configmap standin --from-file=standin.py
 kubectl apply -f slo/k8s-test/monitoring.yaml
 for name in vllm blackbox prometheus; do kubectl rollout status "deployment/$name" --timeout=300s; done
