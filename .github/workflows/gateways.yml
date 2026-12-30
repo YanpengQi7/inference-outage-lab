@@ -8,20 +8,27 @@ on:
         description: Which ones, as a JSON list
         default: '["litellm", "vllm-router", "sglang-router", "nginx", "envoy"]'
       setups:
-        description: Which setups
+        description: Which setups, one after the other in random order on the same machine
         default: default tuned
+      servers:
+        description: standin, vllm or both, as a JSON list
+        default: '["standin", "vllm"]'
+      repeats:
+        description: A JSON list with one entry per repeat
+        default: '[1]'
 permissions:
   contents: read
 jobs:
   fault:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 5  # leave room for other jobs of the account
       matrix:
         gateway: ${{ fromJSON(inputs.gateways) }}
-        servers: [standin, vllm]
+        servers: ${{ fromJSON(inputs.servers) }}
+        repeat: ${{ fromJSON(inputs.repeats) }}
     env:
       ENVOY: 1.40.2
       ENVOY_SHA256: 1d64506e25c1844f146162ddb2ece7010fa4e784faddb40a079021491f1f03cc
@@ -53,10 +60,10 @@ jobs:
           SETUPS: ${{ inputs.setups }}
         run: |
           failed=0
-          for setup in $SETUPS; do gateways/run.sh ${{ matrix.gateway }} "$setup" ${{ matrix.servers }} || failed=1; done
+          for setup in $(shuf -e $SETUPS); do gateways/run.sh ${{ matrix.gateway }} "$setup" ${{ matrix.servers }} || failed=1; done
           exit $failed
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ${{ matrix.gateway }}-${{ matrix.servers }}
+          name: ${{ matrix.gateway }}-${{ matrix.servers }}-${{ matrix.repeat }}
           path: logs/gateways

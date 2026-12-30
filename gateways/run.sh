@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run fault.py against one gateway, with stand-in servers or with real vLLM.
 #
-#   gateways/run.sh litellm|vllm-router|sglang-router|nginx|envoy default|tuned standin|vllm    (envoy also has the setup "reuse")
+#   gateways/run.sh litellm|vllm-router|sglang-router|nginx|envoy default|tuned standin|vllm    (envoy has more setups, see below)
 #
 # The gateway must be installed. For vllm it needs Docker on an x86 Linux machine with 4 cores and 16 GB, but no GPU: it starts two
 # CPU servers with a very small model. The raw data goes to logs/gateways/. Used by .github/workflows/gateways.yml.
@@ -15,7 +15,7 @@ rm -rf "$out"
 mkdir -p "$out" logs/nginx
 
 urls=(http://127.0.0.1:8101 http://127.0.0.1:8102)
-checks=()
+checks=() server_env=()
 [ "$setup" = tuned ] && checks=(--health-check-endpoint /health_generate --health-check-interval-secs 5 --health-check-timeout-secs 5)
 file=$([ "$setup" = tuned ] && echo -tuned || true)
 case $gateway in
@@ -34,16 +34,26 @@ case $gateway in
     command=(nginx -p "$PWD/logs/nginx/" -c "$PWD/gateways/nginx$file.conf" -g 'daemon off; error_log stderr;') ;;
   envoy)
     version="Envoy $(envoy --version | grep -o '[0-9]*\.[0-9]*\.[0-9]*' | head -1)"
-    if [ "$setup" = reuse ]; then  # like tuned, but the checks share a connection, which is Envoy's default
-      grep -v "reuse_connection: false" gateways/envoy-tuned.yaml >logs/envoy-reuse.yaml
-      command=(envoy -c logs/envoy-reuse.yaml)
-    else command=(envoy -c "gateways/envoy$file.yaml"); fi ;;
+    config=gateways/envoy$file.yaml
+    # reuse: like tuned, but the checks share a connection, which is Envoy's default
+    # reuse-keepalive: like reuse, but vLLM keeps an idle connection for 75 seconds instead of 5
+    # reuse-2-checks: like reuse, but a server is out only after 2 failed checks
+    if [[ $setup = reuse* ]]; then
+      config=logs/envoy-$setup.yaml
+      grep -v "reuse_connection: false" gateways/envoy-tuned.yaml >"$config"
+      case $setup in
+        reuse-keepalive) server_env=(-e VLLM_HTTP_TIMEOUT_KEEP_ALIVE=75) ;;
+        reuse-2-checks) sed -i 's/unhealthy_threshold: 1/unhealthy_threshold: 2/' "$config" ;;
+      esac
+    fi
+    rm -f logs/envoy-health.jsonl
+    command=(envoy -c "$config" --component-log-level hc:debug) ;;
   *) echo "unknown gateway $gateway" >&2; exit 2 ;;
 esac
 
 ready() { for _ in $(seq 200); do curl -sf -m 5 "$1/health" >/dev/null && return; sleep 2; done; echo "$1 is not ready" >&2; exit 1; }
 start_gateway() { "${command[@]}" >"logs/gateways/$gateway-$setup-$servers.log" 2>&1 & gateway_pid=$!; }
-clean() { kill "${gateway_pid:-}" 2>/dev/null || true; [ "$servers" = standin ] || docker rm -f vllm-1 vllm-2 >/dev/null 2>&1 || true; }
+clean() { kill "${gateway_pid:-}" 2>/dev/null || true; mv logs/envoy-health.jsonl "$out/health.jsonl" 2>/dev/null || true; [ "$servers" = standin ] || docker rm -f vllm-1 vllm-2 >/dev/null 2>&1 || true; }
 trap clean EXIT
 
 # The same load for both kinds of servers. 2 minutes, because some gateways look at a server only once a minute.
@@ -59,7 +69,7 @@ fi
 for n in 1 2; do  # one after the other, so that the second one finds the model on the disk
   docker run -d --name "vllm-$n" --shm-size 1g -p "127.0.0.1:810$n:8000" -v "$HOME/.cache/huggingface:/root/.cache/huggingface" \
     --cpuset-cpus "$((2 * n - 2)),$((2 * n - 1))" -e VLLM_CPU_OMP_THREADS_BIND=nobind -e OMP_NUM_THREADS=2 -e VLLM_CPU_KVCACHE_SPACE=1 \
-    "$vllm_image" "$model" --served-model-name m --max-model-len 2048 --dtype float32 --enforce-eager >/dev/null
+    "${server_env[@]}" "$vllm_image" "$model" --served-model-name m --max-model-len 2048 --dtype float32 --enforce-eager >/dev/null
   ready "http://127.0.0.1:810$n"
   # /health can say 200 more than a minute before the first answer is there, so wait for real answers
   python load.py --url "http://127.0.0.1:810$n" --rate 1 --seconds 5 --max-tokens 20 --timeout 300 --out "$out/warm-$n.jsonl"
