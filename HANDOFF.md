@@ -43,11 +43,13 @@ Then: `python compare_all.py --bins ~/gw --out ~/cmp --faults hang` (32 runs of 
 
 ## What to know when reading the results
 
-- vLLM Router asks **every** replica for `/v1/chat/completions/render` and then `/tokenize` before it picks one, and waits up to
-  1 second for all of them. With one frozen server, about 57 to 59% of requests were 1 s late in the void Mac runs, for
+- vLLM Router asks **every** replica for `/v1/chat/completions/render` before it picks one, and waits up to 1 second for all of
+  them. vLLM 0.32 and later answer 403 without `--enable-scale-out`. The router then has no tokens and takes the least loaded
+  replica. Only after a 404, 405 or 501 does it try `/tokenize`. So its cache-aware routing is off with a default vLLM. With the
+  first stand-in, which answered 404, it was on, and 83-84 requests were stuck with the same system prompt. With one frozen server, about 57 to 59% of requests were 1 s late in the void Mac runs, for
   about 145 s with default settings. Check this again here. With only the engine frozen it did not happen.
-- vLLM Router and SGLang Router are cache-aware by default. With the same system prompt in all requests, one replica got all of
-  them before the fault.
+- SGLang Router is cache-aware by default. With the same system prompt in all requests, one replica got all of them before the
+  fault.
 - Default health checks of those two: every 60 s, 3 failures, path `/health`. `/health` still answers 200 when only the engine is
   frozen, so "tuned" uses `/health_generate`, which asks the engine for a token. Both SGLang and vLLM have it.
 - production-stack has health checks and rerouting off with a static list. In Kubernetes, readiness probes do that work. Say
@@ -58,13 +60,13 @@ Then: `python compare_all.py --bins ~/gw --out ~/cmp --faults hang` (32 runs of 
 
 | gateway | default, different prompts | default, same system prompt | tuned, different | tuned, same |
 |---|---|---|---|---|
-| vLLM Router | 23-24 | 83-84 | 1-2 | 62 |
+| vLLM Router | 22-23 | 22-23 | 1-2 | 1 |
 | SGLang Router | 22 | 567 | 1 | 64 |
 | LiteLLM | 462-508 | 460-497 | 177-189 | 176-178 |
 | production-stack | 476 | 476 | 11-12 | 12-13 |
 
-  Tuned LiteLLM: nearly all of these were answered late; only 4-9 failed. Why the two Rust routers differ so much with
-  the same system prompt is not known yet.
+  Tuned LiteLLM: nearly all of these were answered late; only 4-9 failed. SGLang Router repeats the fault with the same system prompt: clients give up after 30 s,
+  the broken replica looks free again, and the router still names it as the owner of the prefix.
 
 ## Rules
 
