@@ -14,3 +14,13 @@
 {"build": "health", "round": 2, "hung": 10, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 11}
 {"build": "main", "round": 2, "hung": 5, "dead_noticed_s": 73.3, "last_hung_noticed_s": 78.3, "noticed": 6}
 {"build": "main", "round": 2, "hung": 10, "dead_noticed_s": 118.3, "last_hung_noticed_s": 153.3, "noticed": 11}
+{"build": "limit", "round": 1, "hung": 0, "dead_noticed_s": 13.3, "last_hung_noticed_s": null, "noticed": 1}
+{"build": "limit", "round": 1, "hung": 1, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 2}
+{"build": "limit", "round": 1, "hung": 5, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 6}
+{"build": "limit", "round": 1, "hung": 10, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 11}
+{"build": "limit", "round": 1, "hung": 200, "dead_noticed_s": 28.4, "last_hung_noticed_s": 33.4, "noticed": 201}
+{"build": "limit", "round": 2, "hung": 0, "dead_noticed_s": 13.3, "last_hung_noticed_s": null, "noticed": 1}
+{"build": "limit", "round": 2, "hung": 1, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 2}
+{"build": "limit", "round": 2, "hung": 5, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 6}
+{"build": "limit", "round": 2, "hung": 10, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 11}
+{"build": "limit", "round": 2, "hung": 200, "dead_noticed_s": 23.4, "last_hung_noticed_s": 33.3, "noticed": 201}

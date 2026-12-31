@@ -1,0 +1,6 @@
+{"round": 1, "binary": "router-main", "servers": 200, "ranks_per_server": 8, "open_files": 1024, "seconds": 45, "checks_answered": 421, "most_at_once": 200, "healthy_ranks_marked_unhealthy": 0}
+{"round": 1, "binary": "router-health", "servers": 200, "ranks_per_server": 8, "open_files": 1024, "seconds": 45, "checks_answered": 9317, "most_at_once": 1013, "healthy_ranks_marked_unhealthy": 587}
+{"round": 1, "binary": "router-limit", "servers": 200, "ranks_per_server": 8, "open_files": 1024, "seconds": 45, "checks_answered": 14600, "most_at_once": 200, "healthy_ranks_marked_unhealthy": 0}
+{"round": 2, "binary": "router-main", "servers": 200, "ranks_per_server": 8, "open_files": 1024, "seconds": 45, "checks_answered": 421, "most_at_once": 200, "healthy_ranks_marked_unhealthy": 0}
+{"round": 2, "binary": "router-health", "servers": 200, "ranks_per_server": 8, "open_files": 1024, "seconds": 45, "checks_answered": 9317, "most_at_once": 1013, "healthy_ranks_marked_unhealthy": 587}
+{"round": 2, "binary": "router-limit", "servers": 200, "ranks_per_server": 8, "open_files": 1024, "seconds": 45, "checks_answered": 14600, "most_at_once": 200, "healthy_ranks_marked_unhealthy": 0}
