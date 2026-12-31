@@ -1,0 +1,16 @@
+{"build": "health", "round": 1, "hung": 0, "dead_noticed_s": 13.4, "last_hung_noticed_s": null, "noticed": 1}
+{"build": "main", "round": 1, "hung": 0, "dead_noticed_s": 14.0, "last_hung_noticed_s": null, "noticed": 1}
+{"build": "health", "round": 1, "hung": 5, "dead_noticed_s": 13.2, "last_hung_noticed_s": 18.2, "noticed": 6}
+{"build": "health", "round": 1, "hung": 1, "dead_noticed_s": 13.4, "last_hung_noticed_s": 18.4, "noticed": 2}
+{"build": "health", "round": 1, "hung": 10, "dead_noticed_s": 13.4, "last_hung_noticed_s": 18.4, "noticed": 11}
+{"build": "main", "round": 1, "hung": 1, "dead_noticed_s": 14.0, "last_hung_noticed_s": 19.0, "noticed": 2}
+{"build": "main", "round": 1, "hung": 5, "dead_noticed_s": 78.9, "last_hung_noticed_s": 78.9, "noticed": 6}
+{"build": "main", "round": 1, "hung": 10, "dead_noticed_s": 119.0, "last_hung_noticed_s": 154.1, "noticed": 11}
+{"build": "main", "round": 2, "hung": 0, "dead_noticed_s": 13.3, "last_hung_noticed_s": null, "noticed": 1}
+{"build": "health", "round": 2, "hung": 0, "dead_noticed_s": 13.3, "last_hung_noticed_s": null, "noticed": 1}
+{"build": "main", "round": 2, "hung": 1, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 2}
+{"build": "health", "round": 2, "hung": 1, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 2}
+{"build": "health", "round": 2, "hung": 5, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 6}
+{"build": "health", "round": 2, "hung": 10, "dead_noticed_s": 13.3, "last_hung_noticed_s": 18.3, "noticed": 11}
+{"build": "main", "round": 2, "hung": 5, "dead_noticed_s": 73.3, "last_hung_noticed_s": 78.3, "noticed": 6}
+{"build": "main", "round": 2, "hung": 10, "dead_noticed_s": 118.3, "last_hung_noticed_s": 153.3, "noticed": 11}
