@@ -1,0 +1,28 @@
+default: failed 975 of 1648; 5 s or more after the burst: 308 of 680, status [503], last at 83 s
+    0- 10 s  refused   0 of  82   busy slots  41 %
+   10- 20 s  refused   0 of  92   busy slots  57 %
+   20- 30 s  refused 255 of 382   busy slots  88 %
+   30- 40 s  refused 375 of 375   busy slots   2 %
+   40- 50 s  refused  68 of  68   busy slots   0 %
+   50- 60 s  refused 104 of 104   busy slots   0 %
+   60- 70 s  refused  75 of  75   busy slots   0 %
+   70- 80 s  refused  72 of  72   busy slots   0 %
+   80- 90 s  refused  26 of  93   busy slots  29 %
+   90-100 s  refused   0 of  76   busy slots  52 %
+  100-110 s  refused   0 of  64   busy slots  39 %
+  110-120 s  refused   0 of  87   busy slots  50 %
+  120-130 s  refused   0 of  77   busy slots  51 %
+--disable-circuit-breaker: failed 365 of 1648; 5 s or more after the burst: 0 of 680
+    0- 10 s  refused   0 of  82   busy slots  41 %
+   10- 20 s  refused   0 of  92   busy slots  57 %
+   20- 30 s  refused 141 of 382   busy slots  96 %
+   30- 40 s  refused 224 of 375   busy slots 100 %
+   40- 50 s  refused   0 of  68   busy slots  93 %
+   50- 60 s  refused   0 of 104   busy slots  60 %
+   60- 70 s  refused   0 of  75   busy slots  53 %
+   70- 80 s  refused   0 of  72   busy slots  45 %
+   80- 90 s  refused   0 of  93   busy slots  52 %
+   90-100 s  refused   0 of  76   busy slots  52 %
+  100-110 s  refused   0 of  64   busy slots  39 %
+  110-120 s  refused   0 of  87   busy slots  50 %
+  120-130 s  refused   0 of  77   busy slots  51 %
