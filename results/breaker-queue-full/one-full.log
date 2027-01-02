@@ -1,0 +1,16 @@
+router-main-2492f96 round_robin /v1/chat/completions : client statuses {200: 200}; full worker asked 10, others 200
+router-main-2492f96 cache_aware /v1/chat/completions : client statuses {200: 200}; full worker asked 27, others 800
+router-main-2492f96 power_of_two /v1/chat/completions : client statuses {200: 200}; full worker asked 10, others 200
+router-main-2492f96 consistent_hash /v1/chat/completions : client statuses {503: 2, 200: 198}; full worker asked 10, others 198
+router-main-2492f96 rendezvous_hash /v1/chat/completions : client statuses {503: 2, 200: 198}; full worker asked 10, others 198
+router-main-2492f96 sticky_least_loaded /v1/chat/completions : client statuses {503: 2, 200: 198}; full worker asked 10, others 198
+router-main-2492f96 consistent_hash /v1/chat/completions --disable-retries: client statuses {503: 10, 200: 190}; full worker asked 10, others 190
+router-main-2492f96 round_robin /v1/custom : client statuses {200: 190, 503: 10}; full worker asked 10, others 190
+router-breaker-41ae1ab round_robin /v1/chat/completions : client statuses {200: 200}; full worker asked 66, others 200
+router-breaker-41ae1ab cache_aware /v1/chat/completions : client statuses {200: 200}; full worker asked 247, others 800
+router-breaker-41ae1ab power_of_two /v1/chat/completions : client statuses {200: 200}; full worker asked 53, others 200
+router-breaker-41ae1ab consistent_hash /v1/chat/completions : client statuses {200: 200}; full worker asked 200, others 200
+router-breaker-41ae1ab rendezvous_hash /v1/chat/completions : client statuses {200: 200}; full worker asked 200, others 200
+router-breaker-41ae1ab sticky_least_loaded /v1/chat/completions : client statuses {200: 200}; full worker asked 1, others 200
+router-breaker-41ae1ab consistent_hash /v1/chat/completions --disable-retries: client statuses {503: 200}; full worker asked 200, others 0
+router-breaker-41ae1ab round_robin /v1/custom : client statuses {200: 190, 503: 10}; full worker asked 10, others 190
