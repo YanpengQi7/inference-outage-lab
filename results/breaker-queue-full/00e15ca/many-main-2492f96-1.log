@@ -1,0 +1,9 @@
+router-main-2492f96 kv_aware K=8 conc=32 1 of 2 full | failed 0 of 1600, in the second half 0 | full server asked 80
+router-main-2492f96 cache_aware K=8 conc=32 --session-affinity soft 1 of 2 full | failed 0 of 1600, in the second half 0 | full server asked 81
+router-main-2492f96 round_robin K=8 conc=32 --session-affinity hard 1 of 2 full | failed 2 of 1600, in the second half 0 | full server asked 81
+router-main-2492f96 power_of_two K=8 conc=32 --session-affinity hard 1 of 2 full | failed 1 of 1600, in the second half 0 | full server asked 81
+router-main-2492f96 cache_aware K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 60
+router-main-2492f96 kv_aware K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 62
+router-main-2492f96 power_of_two K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 61
+router-main-2492f96 consistent_hash K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 62
+router-main-2492f96 round_robin K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 60

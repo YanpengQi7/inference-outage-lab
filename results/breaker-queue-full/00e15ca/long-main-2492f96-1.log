@@ -1,0 +1,7 @@
+router-main-2492f96 round_robin --disable-retries conc=32 65s {503: 14, 200: 25813} full asked 14
+router-main-2492f96 round_robin --disable-retries conc=1 65s {200: 994, 503: 11} full asked 11
+router-main-2492f96 power_of_two --disable-retries conc=32 65s {503: 19, 200: 25414} full asked 19
+router-main-2492f96 consistent_hash --disable-retries conc=32 65s {503: 17, 200: 25490} full asked 17
+router-main-2492f96 cache_aware --disable-retries conc=32 65s {503: 18, 200: 26534} full asked 18
+router-main-2492f96 cache_aware conc=32 30s {200: 16046} full asked 11
+router-main-2492f96 kv_aware conc=32 30s {200: 15938} full asked 10

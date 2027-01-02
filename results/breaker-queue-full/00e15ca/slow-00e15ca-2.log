@@ -1,0 +1,2 @@
+router-00e15ca kv_aware render on full 300ms 14s {200: 1452} full chat asked 32 2nd half p50 58 p99 408 ms
+router-00e15ca cache_aware render on full 300ms 14s {200: 320} full chat asked 0 2nd half p50 358 p99 363 ms

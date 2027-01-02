@@ -1,0 +1,7 @@
+router-00e15ca round_robin --disable-retries conc=32 65s {503: 125, 200: 25746} full asked 125
+router-00e15ca round_robin --disable-retries conc=1 65s {200: 980, 503: 58} full asked 58
+router-00e15ca consistent_hash --disable-retries conc=32 65s {503: 121, 200: 25135} full asked 121
+router-00e15ca power_of_two --disable-retries conc=32 65s {503: 221, 200: 25460} full asked 221
+router-00e15ca cache_aware --disable-retries conc=32 65s {503: 498, 200: 24342} full asked 498
+router-00e15ca cache_aware conc=32 30s {200: 16256} full asked 136
+router-00e15ca kv_aware conc=32 30s {200: 16231} full asked 136

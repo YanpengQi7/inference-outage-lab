@@ -1,0 +1,7 @@
+router-00e15ca round_robin /v1/chat/completions : client statuses {200: 200}; full worker asked 1, others 200
+router-00e15ca cache_aware /v1/chat/completions : client statuses {200: 200}; full worker asked 17, others 800
+router-00e15ca power_of_two /v1/chat/completions : client statuses {200: 200}; full worker asked 1, others 200
+router-00e15ca consistent_hash /v1/chat/completions : client statuses {200: 200}; full worker asked 1, others 200
+router-00e15ca rendezvous_hash /v1/chat/completions : client statuses {200: 200}; full worker asked 1, others 200
+router-00e15ca sticky_least_loaded /v1/chat/completions : client statuses {200: 200}; full worker asked 1, others 200
+router-00e15ca round_robin /v1/custom : client statuses {200: 199, 503: 1}; full worker asked 1, others 199

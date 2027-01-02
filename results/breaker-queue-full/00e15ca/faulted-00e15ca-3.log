@@ -1,0 +1,2 @@
+faulted: worker 1 asked 10 times, failed client requests 0 of 200
+busy: worker 1 asked 1 times, failed client requests 0 of 200

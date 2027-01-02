@@ -1,0 +1,5 @@
+router-00e15ca cache_aware slow 6/10 routers=1 conc=64 | {200: 3264} fail 0.0% | refusals 201 | p50 211 p99 1945 ms
+router-00e15ca power_of_two slow 6/10 routers=1 conc=64 | {200: 3428} fail 0.0% | refusals 114 | p50 203 p99 1909 ms
+router-00e15ca kv_aware slow 6/10 routers=1 conc=64 | {200: 3309} fail 0.0% | refusals 174 | p50 210 p99 1959 ms
+router-00e15ca cache_aware slow 3/10 routers=1 conc=64 | {200: 3900} fail 0.0% | refusals 97 | p50 211 p99 1592 ms
+router-00e15ca cache_aware slow 6/10 routers=4 conc=120 | {200: 6725} fail 0.0% | refusals 774 | p50 217 p99 1704 ms

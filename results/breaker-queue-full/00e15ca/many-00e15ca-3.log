@@ -1,0 +1,9 @@
+router-00e15ca kv_aware K=8 conc=32 1 of 2 full | failed 0 of 1600, in the second half 0 | full server asked 82
+router-00e15ca cache_aware K=8 conc=32 --session-affinity soft 1 of 2 full | failed 0 of 1600, in the second half 0 | full server asked 78
+router-00e15ca round_robin K=8 conc=32 --session-affinity hard 1 of 2 full | failed 0 of 1600, in the second half 0 | full server asked 48
+router-00e15ca power_of_two K=8 conc=32 --session-affinity hard 1 of 2 full | failed 0 of 1600, in the second half 0 | full server asked 10
+router-00e15ca cache_aware K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 150
+router-00e15ca kv_aware K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 119
+router-00e15ca power_of_two K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 91
+router-00e15ca consistent_hash K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 95
+router-00e15ca round_robin K=1 conc=32 6 of 10 full | failed 0 of 1600, in the second half 0 | full server asked 87

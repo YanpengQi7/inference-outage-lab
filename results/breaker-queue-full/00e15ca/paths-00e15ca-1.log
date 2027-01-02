@@ -1,0 +1,2 @@
+{(True, '/v1/chat/completions/render'): 2, (False, '/v1/chat/completions/render'): 600, (False, '/v1/chat/completions'): 200, (True, '/v1/chat/completions'): 1}
+router-00e15ca cache_aware /v1/chat/completions : client statuses {200: 200}; full worker asked 3, others 800

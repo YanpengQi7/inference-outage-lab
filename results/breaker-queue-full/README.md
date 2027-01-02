@@ -1,5 +1,7 @@
 # vLLM Router: a full queue opens the circuit breaker
 
+**The newest data, with real vLLM, is in [00e15ca](00e15ca).** The files here are from an earlier version of the fix.
+
 Data for [vllm-project/router#871](https://github.com/vllm-project/router/issues/871), measured on 2027-01-01 (macOS arm64).
 
 - `main-*.log`: router built from main 2492f96. `fix-*.log`: main plus the fix, commit 41ae1ab.

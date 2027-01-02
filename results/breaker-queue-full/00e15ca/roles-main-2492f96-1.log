@@ -1,0 +1,11 @@
+router-main-2492f96 consistent_hash ['full', 'ok', 'ok', 'ok'] | status {503: 2, 200: 198} first20 {503: 2, 200: 18} | asked [10, 0, 198, 0] | p50 2 ms p99 399 ms
+router-main-2492f96 round_robin ['full', 'ok', 'ok', 'ok'] --session-affinity hard | status {200: 200} first20 {200: 20} | asked [10, 3, 3, 194] | p50 1 ms p99 61 ms
+router-main-2492f96 round_robin ['full', 'ok', 'ok', 'ok'] --disable-retries | status {200: 190, 503: 10} first20 {200: 15, 503: 5} | asked [10, 63, 63, 64] | p50 1 ms p99 2 ms
+router-main-2492f96 power_of_two ['full', 'ok', 'ok', 'ok'] --disable-retries | status {200: 190, 503: 10} first20 {200: 12, 503: 8} | asked [10, 68, 65, 57] | p50 1 ms p99 2 ms
+router-main-2492f96 consistent_hash ['full', 'ok', 'ok', 'ok'] --disable-retries | status {503: 10, 200: 190} first20 {503: 10, 200: 10} | asked [10, 0, 0, 190] | p50 1 ms p99 2 ms
+router-main-2492f96 round_robin ['full', 'ok', 'ok', 'ok'] --session-affinity hard --disable-retries | status {503: 10, 200: 190} first20 {503: 10, 200: 10} | asked [10, 0, 0, 190] | p50 1 ms p99 2 ms
+router-main-2492f96 consistent_hash ['full', 'broken', 'ok'] | status {503: 2, 500: 2, 200: 196} first20 {503: 2, 500: 2, 200: 16} | asked [10, 10, 196] | p50 1 ms p99 424 ms
+router-main-2492f96 consistent_hash ['full', 'ok', 'broken'] | status {503: 2, 200: 198} first20 {503: 2, 200: 18} | asked [10, 198, 0] | p50 1 ms p99 419 ms
+router-main-2492f96 consistent_hash ['full', 'broken', 'ok', 'broken'] | status {503: 2, 200: 198} first20 {503: 2, 200: 18} | asked [10, 0, 198, 0] | p50 1 ms p99 441 ms
+router-main-2492f96 consistent_hash ['full', 'broken', 'broken', 'ok'] | status {503: 2, 200: 198} first20 {503: 2, 200: 18} | asked [10, 0, 0, 198] | p50 1 ms p99 414 ms
+router-main-2492f96 consistent_hash ['full', 'full', 'full', 'full'] | status {503: 200} first20 {503: 20} | asked [11, 11, 11, 11] | p50 413 ms p99 471 ms

@@ -1,0 +1,6 @@
+router-main-2492f96 cache_aware slow 6/10 routers=1 conc=64 | {200: 4221} fail 0.0% | refusals 60 | p50 212 p99 494 ms
+router-main-2492f96 power_of_two slow 6/10 routers=1 conc=64 | {200: 4540} fail 0.0% | refusals 60 | p50 204 p99 267 ms
+router-main-2492f96 kv_aware slow 6/10 routers=1 conc=64 | {200: 4300} fail 0.0% | refusals 63 | p50 210 p99 474 ms
+router-main-2492f96 cache_aware slow 3/10 routers=1 conc=64 | {200: 4288} fail 0.0% | refusals 31 | p50 214 p99 457 ms
+router-main-2492f96 cache_aware slow 6/10 routers=4 conc=120 | {200: 7360, 503: 4} fail 0.1% | refusals 243 | p50 225 p99 733 ms
+router-main-2492f96 cache_aware --disable-circuit-breaker slow 6/10 routers=1 conc=64 | {200: 1579, 503: 329} fail 17.2% | refusals 3607 | p50 349 p99 2265 ms

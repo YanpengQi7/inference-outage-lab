@@ -1,0 +1,11 @@
+router-00e15ca consistent_hash ['full', 'ok', 'ok', 'ok'] | status {200: 200} first20 {200: 20} | asked [1, 0, 0, 200] | p50 2 ms p99 3 ms
+router-00e15ca round_robin ['full', 'ok', 'ok', 'ok'] --session-affinity hard | status {200: 200} first20 {200: 20} | asked [1, 66, 67, 67] | p50 2 ms p99 3 ms
+router-00e15ca round_robin ['full', 'ok', 'ok', 'ok'] --disable-retries | status {200: 199, 503: 1} first20 {200: 19, 503: 1} | asked [1, 66, 67, 66] | p50 2 ms p99 2 ms
+router-00e15ca power_of_two ['full', 'ok', 'ok', 'ok'] --disable-retries | status {200: 199, 503: 1} first20 {200: 19, 503: 1} | asked [1, 76, 48, 75] | p50 2 ms p99 2 ms
+router-00e15ca consistent_hash ['full', 'ok', 'ok', 'ok'] --disable-retries | status {503: 1, 200: 199} first20 {503: 1, 200: 19} | asked [1, 0, 0, 199] | p50 1 ms p99 2 ms
+router-00e15ca round_robin ['full', 'ok', 'ok', 'ok'] --session-affinity hard --disable-retries | status {503: 1, 200: 199} first20 {503: 1, 200: 19} | asked [1, 66, 66, 67] | p50 2 ms p99 3 ms
+router-00e15ca consistent_hash ['full', 'broken', 'ok'] | status {200: 200} first20 {200: 20} | asked [1, 0, 200] | p50 2 ms p99 6 ms
+router-00e15ca consistent_hash ['full', 'ok', 'broken'] | status {200: 200} first20 {200: 20} | asked [1, 200, 0] | p50 2 ms p99 2 ms
+router-00e15ca consistent_hash ['full', 'broken', 'ok', 'broken'] | status {200: 200} first20 {200: 20} | asked [2, 10, 200, 10] | p50 2 ms p99 252 ms
+router-00e15ca consistent_hash ['full', 'broken', 'broken', 'ok'] | status {200: 200} first20 {200: 20} | asked [1, 0, 0, 200] | p50 1 ms p99 2 ms
+router-00e15ca consistent_hash ['full', 'full', 'full', 'full'] | status {503: 200} first20 {503: 20} | asked [400, 200, 200, 200] | p50 422 ms p99 482 ms
