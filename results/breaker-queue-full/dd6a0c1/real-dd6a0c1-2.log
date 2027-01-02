@@ -1,0 +1,12 @@
+router-dd6a0c1 round_robin burst on /v1/chat/completions stream=False: {200: 4, 503: 60} | engines idle again: chat {200: 20} responses {200: 20}
+router-dd6a0c1 round_robin burst on /v1/chat/completions stream=True: {200: 64} | engines idle again: chat {200: 20} responses {200: 20}
+router-dd6a0c1 round_robin burst on /v1/responses stream=False: {200: 4, 503: 60} | engines idle again: chat {200: 20} responses {200: 20}
+router-dd6a0c1 round_robin engine 1 full, 100 requests: {200: 100} | direct load: {503: 2355, 200: 5} | ['# HELP vllm_router_cb_outcomes_total Total number of circuit breaker outcomes by worker and outcome type (success/failure)']
+router-dd6a0c1 cache_aware burst on /v1/chat/completions stream=False: {200: 4, 503: 60} | engines idle again: chat {200: 20} responses {200: 20}
+router-dd6a0c1 cache_aware burst on /v1/chat/completions stream=True: {200: 56, 503: 8} | engines idle again: chat {200: 20} responses {200: 20}
+router-dd6a0c1 cache_aware burst on /v1/responses stream=False: {200: 4, 503: 60} | engines idle again: chat {200: 20} responses {200: 20}
+router-dd6a0c1 cache_aware engine 1 full, 100 requests: {200: 100} | direct load: {503: 2782, 200: 4} | ['# HELP vllm_router_cb_outcomes_total Total number of circuit breaker outcomes by worker and outcome type (success/failure)']
+router-dd6a0c1 consistent_hash burst on /v1/chat/completions stream=False: {200: 4, 503: 60} | engines idle again: chat {200: 20} responses {200: 20}
+router-dd6a0c1 consistent_hash burst on /v1/chat/completions stream=True: {200: 41, 503: 23} | engines idle again: chat {200: 20} responses {200: 20}
+router-dd6a0c1 consistent_hash burst on /v1/responses stream=False: {200: 4, 503: 60} | engines idle again: chat {200: 20} responses {200: 20}
+router-dd6a0c1 consistent_hash engine 1 full, 100 requests: {200: 100} | direct load: {503: 2491, 200: 4} | ['# HELP vllm_router_cb_outcomes_total Total number of circuit breaker outcomes by worker and outcome type (success/failure)']

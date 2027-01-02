@@ -1,0 +1,2 @@
+router-dd6a0c1 round_robin --disable-retries conc=32 65s {503: 70, 200: 37497} full asked 70
+router-dd6a0c1 cache_aware --disable-retries conc=32 65s {503: 426, 200: 29232} full asked 426
